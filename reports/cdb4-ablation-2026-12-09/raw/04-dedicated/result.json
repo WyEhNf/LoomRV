@@ -1,0 +1,1324 @@
+{
+  "id": "04-dedicated",
+  "kind": "comparison",
+  "overrides": {
+    "CDB_WIDTH": 4
+  },
+  "status": "PASS",
+  "started_at": "2026-12-09T20:11:30+08:00",
+  "finished_at": "2026-12-09T20:13:27+08:00",
+  "cases": [
+    {
+      "command": [
+        "F:\\CPU2026CourseRuns\\cdb4-ablation-2026-12-09\\v2\\04-dedicated\\obj\\sim_course.exe",
+        "E:\\Verilog_cpu\\reports\\cdb4-ablation-2026-12-09\\snapshot\\testcases\\correctness_add_to_100\\program.data",
+        "5050",
+        "10000000",
+        "10"
+      ],
+      "cwd": "E:\\Verilog_cpu\\reports\\cdb4-ablation-2026-12-09\\snapshot",
+      "start": "2026-12-09T20:12:37+08:00",
+      "end": "2026-12-09T20:12:38+08:00",
+      "elapsed_s": 0.774,
+      "exit_code": 0,
+      "case": "correctness_add_to_100",
+      "group": "correctness",
+      "expected": 5050,
+      "pass": true,
+      "cycles": 357,
+      "dynamic_instructions": null,
+      "ipc": null,
+      "counters": {
+        "external_cycles": 357,
+        "cycles": 357,
+        "instret": 421,
+        "perf_frontend_empty_cycles": 86,
+        "perf_backend_stall_cycles": 28,
+        "perf_no_commit_cycles": 142,
+        "perf_commit_active_cycles": 215,
+        "perf_issue_count": 335,
+        "perf_rob_full_cycles": 26,
+        "perf_rs_full_cycles": 2,
+        "perf_lsq_full_cycles": 0,
+        "perf_branch_pending_cycles": 3,
+        "perf_mdu_busy_cycles": 0,
+        "perf_d_misses": 8,
+        "perf_d_stalls": 1
+      },
+      "log": "correctness_add_to_100.log",
+      "cdb": {
+        "requested": [
+          125,
+          34,
+          194,
+          4,
+          0
+        ],
+        "delivered": [
+          125,
+          34,
+          194,
+          4,
+          0
+        ],
+        "blocked_packets": 0,
+        "recovery_cycles": 3
+      }
+    },
+    {
+      "command": [
+        "F:\\CPU2026CourseRuns\\cdb4-ablation-2026-12-09\\v2\\04-dedicated\\obj\\sim_course.exe",
+        "E:\\Verilog_cpu\\reports\\cdb4-ablation-2026-12-09\\snapshot\\testcases\\correctness_array_test1\\program.data",
+        "123",
+        "10000000",
+        "10"
+      ],
+      "cwd": "E:\\Verilog_cpu\\reports\\cdb4-ablation-2026-12-09\\snapshot",
+      "start": "2026-12-09T20:12:37+08:00",
+      "end": "2026-12-09T20:12:38+08:00",
+      "elapsed_s": 0.83,
+      "exit_code": 0,
+      "case": "correctness_array_test1",
+      "group": "correctness",
+      "expected": 123,
+      "pass": true,
+      "cycles": 433,
+      "dynamic_instructions": null,
+      "ipc": null,
+      "counters": {
+        "external_cycles": 433,
+        "cycles": 433,
+        "instret": 131,
+        "perf_frontend_empty_cycles": 272,
+        "perf_backend_stall_cycles": 14,
+        "perf_no_commit_cycles": 334,
+        "perf_commit_active_cycles": 99,
+        "perf_issue_count": 173,
+        "perf_rob_full_cycles": 13,
+        "perf_rs_full_cycles": 0,
+        "perf_lsq_full_cycles": 0,
+        "perf_branch_pending_cycles": 15,
+        "perf_mdu_busy_cycles": 35,
+        "perf_d_misses": 10,
+        "perf_d_stalls": 1
+      },
+      "log": "correctness_array_test1.log",
+      "cdb": {
+        "requested": [
+          306,
+          101,
+          26,
+          0,
+          0
+        ],
+        "delivered": [
+          306,
+          101,
+          26,
+          0,
+          0
+        ],
+        "blocked_packets": 0,
+        "recovery_cycles": 15
+      }
+    },
+    {
+      "command": [
+        "F:\\CPU2026CourseRuns\\cdb4-ablation-2026-12-09\\v2\\04-dedicated\\obj\\sim_course.exe",
+        "E:\\Verilog_cpu\\reports\\cdb4-ablation-2026-12-09\\snapshot\\testcases\\correctness_gcd\\program.data",
+        "178",
+        "10000000",
+        "10"
+      ],
+      "cwd": "E:\\Verilog_cpu\\reports\\cdb4-ablation-2026-12-09\\snapshot",
+      "start": "2026-12-09T20:12:37+08:00",
+      "end": "2026-12-09T20:12:38+08:00",
+      "elapsed_s": 0.819,
+      "exit_code": 0,
+      "case": "correctness_gcd",
+      "group": "correctness",
+      "expected": 178,
+      "pass": true,
+      "cycles": 427,
+      "dynamic_instructions": null,
+      "ipc": null,
+      "counters": {
+        "external_cycles": 427,
+        "cycles": 427,
+        "instret": 82,
+        "perf_frontend_empty_cycles": 134,
+        "perf_backend_stall_cycles": 165,
+        "perf_no_commit_cycles": 369,
+        "perf_commit_active_cycles": 58,
+        "perf_issue_count": 131,
+        "perf_rob_full_cycles": 13,
+        "perf_rs_full_cycles": 0,
+        "perf_lsq_full_cycles": 0,
+        "perf_branch_pending_cycles": 9,
+        "perf_mdu_busy_cycles": 212,
+        "perf_d_misses": 2,
+        "perf_d_stalls": 0
+      },
+      "log": "correctness_gcd.log",
+      "cdb": {
+        "requested": [
+          337,
+          71,
+          18,
+          1,
+          0
+        ],
+        "delivered": [
+          337,
+          71,
+          18,
+          1,
+          0
+        ],
+        "blocked_packets": 0,
+        "recovery_cycles": 9
+      }
+    },
+    {
+      "command": [
+        "F:\\CPU2026CourseRuns\\cdb4-ablation-2026-12-09\\v2\\04-dedicated\\obj\\sim_course.exe",
+        "E:\\Verilog_cpu\\reports\\cdb4-ablation-2026-12-09\\snapshot\\testcases\\correctness_manyarguments\\program.data",
+        "40",
+        "10000000",
+        "10"
+      ],
+      "cwd": "E:\\Verilog_cpu\\reports\\cdb4-ablation-2026-12-09\\snapshot",
+      "start": "2026-12-09T20:12:37+08:00",
+      "end": "2026-12-09T20:12:38+08:00",
+      "elapsed_s": 0.726,
+      "exit_code": 0,
+      "case": "correctness_manyarguments",
+      "group": "correctness",
+      "expected": 40,
+      "pass": true,
+      "cycles": 214,
+      "dynamic_instructions": null,
+      "ipc": null,
+      "counters": {
+        "external_cycles": 214,
+        "cycles": 214,
+        "instret": 37,
+        "perf_frontend_empty_cycles": 119,
+        "perf_backend_stall_cycles": 14,
+        "perf_no_commit_cycles": 186,
+        "perf_commit_active_cycles": 28,
+        "perf_issue_count": 72,
+        "perf_rob_full_cycles": 13,
+        "perf_rs_full_cycles": 0,
+        "perf_lsq_full_cycles": 0,
+        "perf_branch_pending_cycles": 5,
+        "perf_mdu_busy_cycles": 35,
+        "perf_d_misses": 2,
+        "perf_d_stalls": 0
+      },
+      "log": "correctness_manyarguments.log",
+      "cdb": {
+        "requested": [
+          160,
+          45,
+          8,
+          1,
+          0
+        ],
+        "delivered": [
+          160,
+          45,
+          8,
+          1,
+          0
+        ],
+        "blocked_packets": 0,
+        "recovery_cycles": 5
+      }
+    },
+    {
+      "command": [
+        "F:\\CPU2026CourseRuns\\cdb4-ablation-2026-12-09\\v2\\04-dedicated\\obj\\sim_course.exe",
+        "E:\\Verilog_cpu\\reports\\cdb4-ablation-2026-12-09\\snapshot\\testcases\\correctness_statement_test\\program.data",
+        "50",
+        "10000000",
+        "10"
+      ],
+      "cwd": "E:\\Verilog_cpu\\reports\\cdb4-ablation-2026-12-09\\snapshot",
+      "start": "2026-12-09T20:12:38+08:00",
+      "end": "2026-12-09T20:12:38+08:00",
+      "elapsed_s": 0.52,
+      "exit_code": 0,
+      "case": "correctness_statement_test",
+      "group": "correctness",
+      "expected": 50,
+      "pass": true,
+      "cycles": 1130,
+      "dynamic_instructions": null,
+      "ipc": null,
+      "counters": {
+        "external_cycles": 1130,
+        "cycles": 1130,
+        "instret": 546,
+        "perf_frontend_empty_cycles": 154,
+        "perf_backend_stall_cycles": 463,
+        "perf_no_commit_cycles": 819,
+        "perf_commit_active_cycles": 311,
+        "perf_issue_count": 647,
+        "perf_rob_full_cycles": 186,
+        "perf_rs_full_cycles": 91,
+        "perf_lsq_full_cycles": 0,
+        "perf_branch_pending_cycles": 29,
+        "perf_mdu_busy_cycles": 773,
+        "perf_d_misses": 33,
+        "perf_d_stalls": 7
+      },
+      "log": "correctness_statement_test.log",
+      "cdb": {
+        "requested": [
+          707,
+          216,
+          182,
+          25,
+          0
+        ],
+        "delivered": [
+          713,
+          210,
+          182,
+          25,
+          0
+        ],
+        "blocked_packets": 6,
+        "recovery_cycles": 29
+      }
+    },
+    {
+      "command": [
+        "F:\\CPU2026CourseRuns\\cdb4-ablation-2026-12-09\\v2\\04-dedicated\\obj\\sim_course.exe",
+        "E:\\Verilog_cpu\\reports\\cdb4-ablation-2026-12-09\\snapshot\\testcases\\correctness_hanoi\\program.data",
+        "184",
+        "10000000",
+        "10"
+      ],
+      "cwd": "E:\\Verilog_cpu\\reports\\cdb4-ablation-2026-12-09\\snapshot",
+      "start": "2026-12-09T20:12:38+08:00",
+      "end": "2026-12-09T20:12:39+08:00",
+      "elapsed_s": 1.366,
+      "exit_code": 0,
+      "case": "correctness_hanoi",
+      "group": "correctness",
+      "expected": 184,
+      "pass": true,
+      "cycles": 3313,
+      "dynamic_instructions": null,
+      "ipc": null,
+      "counters": {
+        "external_cycles": 3313,
+        "cycles": 3313,
+        "instret": 3674,
+        "perf_frontend_empty_cycles": 442,
+        "perf_backend_stall_cycles": 280,
+        "perf_no_commit_cycles": 1144,
+        "perf_commit_active_cycles": 2169,
+        "perf_issue_count": 3256,
+        "perf_rob_full_cycles": 13,
+        "perf_rs_full_cycles": 65,
+        "perf_lsq_full_cycles": 64,
+        "perf_branch_pending_cycles": 134,
+        "perf_mdu_busy_cycles": 35,
+        "perf_d_misses": 58,
+        "perf_d_stalls": 203
+      },
+      "log": "correctness_hanoi.log",
+      "cdb": {
+        "requested": [
+          1204,
+          733,
+          1301,
+          75,
+          0
+        ],
+        "delivered": [
+          1204,
+          733,
+          1301,
+          75,
+          0
+        ],
+        "blocked_packets": 0,
+        "recovery_cycles": 134
+      }
+    },
+    {
+      "command": [
+        "F:\\CPU2026CourseRuns\\cdb4-ablation-2026-12-09\\v2\\04-dedicated\\obj\\sim_course.exe",
+        "E:\\Verilog_cpu\\reports\\cdb4-ablation-2026-12-09\\snapshot\\directed\\rename\\program.bin",
+        "43",
+        "10000000",
+        "10"
+      ],
+      "cwd": "E:\\Verilog_cpu\\reports\\cdb4-ablation-2026-12-09\\snapshot",
+      "start": "2026-12-09T20:12:38+08:00",
+      "end": "2026-12-09T20:12:38+08:00",
+      "elapsed_s": 0.124,
+      "exit_code": 0,
+      "case": "rename",
+      "group": "directed",
+      "expected": 43,
+      "pass": true,
+      "cycles": 50,
+      "dynamic_instructions": null,
+      "ipc": null,
+      "counters": {
+        "external_cycles": 50,
+        "cycles": 50,
+        "instret": 6,
+        "perf_frontend_empty_cycles": 27,
+        "perf_backend_stall_cycles": 0,
+        "perf_no_commit_cycles": 45,
+        "perf_commit_active_cycles": 5,
+        "perf_issue_count": 14,
+        "perf_rob_full_cycles": 0,
+        "perf_rs_full_cycles": 0,
+        "perf_lsq_full_cycles": 0,
+        "perf_branch_pending_cycles": 0,
+        "perf_mdu_busy_cycles": 0,
+        "perf_d_misses": 0,
+        "perf_d_stalls": 0
+      },
+      "log": "rename.log",
+      "cdb": {
+        "requested": [
+          38,
+          10,
+          2,
+          0,
+          0
+        ],
+        "delivered": [
+          38,
+          10,
+          2,
+          0,
+          0
+        ],
+        "blocked_packets": 0,
+        "recovery_cycles": 0
+      }
+    },
+    {
+      "command": [
+        "F:\\CPU2026CourseRuns\\cdb4-ablation-2026-12-09\\v2\\04-dedicated\\obj\\sim_course.exe",
+        "E:\\Verilog_cpu\\reports\\cdb4-ablation-2026-12-09\\snapshot\\directed\\branch\\program.bin",
+        "13",
+        "10000000",
+        "10"
+      ],
+      "cwd": "E:\\Verilog_cpu\\reports\\cdb4-ablation-2026-12-09\\snapshot",
+      "start": "2026-12-09T20:12:38+08:00",
+      "end": "2026-12-09T20:12:38+08:00",
+      "elapsed_s": 0.159,
+      "exit_code": 0,
+      "case": "branch",
+      "group": "directed",
+      "expected": 13,
+      "pass": true,
+      "cycles": 132,
+      "dynamic_instructions": null,
+      "ipc": null,
+      "counters": {
+        "external_cycles": 132,
+        "cycles": 132,
+        "instret": 29,
+        "perf_frontend_empty_cycles": 50,
+        "perf_backend_stall_cycles": 6,
+        "perf_no_commit_cycles": 116,
+        "perf_commit_active_cycles": 16,
+        "perf_issue_count": 75,
+        "perf_rob_full_cycles": 7,
+        "perf_rs_full_cycles": 0,
+        "perf_lsq_full_cycles": 0,
+        "perf_branch_pending_cycles": 1,
+        "perf_mdu_busy_cycles": 0,
+        "perf_d_misses": 3,
+        "perf_d_stalls": 35
+      },
+      "log": "branch.log",
+      "cdb": {
+        "requested": [
+          72,
+          44,
+          16,
+          0,
+          0
+        ],
+        "delivered": [
+          72,
+          44,
+          16,
+          0,
+          0
+        ],
+        "blocked_packets": 0,
+        "recovery_cycles": 1
+      }
+    },
+    {
+      "command": [
+        "F:\\CPU2026CourseRuns\\cdb4-ablation-2026-12-09\\v2\\04-dedicated\\obj\\sim_course.exe",
+        "E:\\Verilog_cpu\\reports\\cdb4-ablation-2026-12-09\\snapshot\\directed\\wrap\\program.bin",
+        "13",
+        "10000000",
+        "10"
+      ],
+      "cwd": "E:\\Verilog_cpu\\reports\\cdb4-ablation-2026-12-09\\snapshot",
+      "start": "2026-12-09T20:12:38+08:00",
+      "end": "2026-12-09T20:12:38+08:00",
+      "elapsed_s": 0.16,
+      "exit_code": 0,
+      "case": "wrap",
+      "group": "directed",
+      "expected": 13,
+      "pass": true,
+      "cycles": 142,
+      "dynamic_instructions": null,
+      "ipc": null,
+      "counters": {
+        "external_cycles": 142,
+        "cycles": 142,
+        "instret": 34,
+        "perf_frontend_empty_cycles": 53,
+        "perf_backend_stall_cycles": 11,
+        "perf_no_commit_cycles": 124,
+        "perf_commit_active_cycles": 18,
+        "perf_issue_count": 81,
+        "perf_rob_full_cycles": 12,
+        "perf_rs_full_cycles": 0,
+        "perf_lsq_full_cycles": 0,
+        "perf_branch_pending_cycles": 1,
+        "perf_mdu_busy_cycles": 0,
+        "perf_d_misses": 3,
+        "perf_d_stalls": 36
+      },
+      "log": "wrap.log",
+      "cdb": {
+        "requested": [
+          81,
+          40,
+          21,
+          0,
+          0
+        ],
+        "delivered": [
+          81,
+          40,
+          21,
+          0,
+          0
+        ],
+        "blocked_packets": 0,
+        "recovery_cycles": 1
+      }
+    },
+    {
+      "command": [
+        "F:\\CPU2026CourseRuns\\cdb4-ablation-2026-12-09\\v2\\04-dedicated\\obj\\sim_course.exe",
+        "E:\\Verilog_cpu\\reports\\cdb4-ablation-2026-12-09\\snapshot\\directed\\wrong_store\\program.bin",
+        "15",
+        "10000000",
+        "10"
+      ],
+      "cwd": "E:\\Verilog_cpu\\reports\\cdb4-ablation-2026-12-09\\snapshot",
+      "start": "2026-12-09T20:12:38+08:00",
+      "end": "2026-12-09T20:12:38+08:00",
+      "elapsed_s": 0.154,
+      "exit_code": 0,
+      "case": "wrong_store",
+      "group": "directed",
+      "expected": 15,
+      "pass": true,
+      "cycles": 132,
+      "dynamic_instructions": null,
+      "ipc": null,
+      "counters": {
+        "external_cycles": 132,
+        "cycles": 132,
+        "instret": 29,
+        "perf_frontend_empty_cycles": 50,
+        "perf_backend_stall_cycles": 6,
+        "perf_no_commit_cycles": 116,
+        "perf_commit_active_cycles": 16,
+        "perf_issue_count": 75,
+        "perf_rob_full_cycles": 7,
+        "perf_rs_full_cycles": 0,
+        "perf_lsq_full_cycles": 0,
+        "perf_branch_pending_cycles": 1,
+        "perf_mdu_busy_cycles": 0,
+        "perf_d_misses": 4,
+        "perf_d_stalls": 35
+      },
+      "log": "wrong_store.log",
+      "cdb": {
+        "requested": [
+          72,
+          42,
+          18,
+          0,
+          0
+        ],
+        "delivered": [
+          72,
+          42,
+          18,
+          0,
+          0
+        ],
+        "blocked_packets": 0,
+        "recovery_cycles": 1
+      }
+    },
+    {
+      "command": [
+        "F:\\CPU2026CourseRuns\\cdb4-ablation-2026-12-09\\v2\\04-dedicated\\obj\\sim_course.exe",
+        "E:\\Verilog_cpu\\reports\\cdb4-ablation-2026-12-09\\snapshot\\directed\\jalr\\program.bin",
+        "104",
+        "10000000",
+        "10"
+      ],
+      "cwd": "E:\\Verilog_cpu\\reports\\cdb4-ablation-2026-12-09\\snapshot",
+      "start": "2026-12-09T20:12:38+08:00",
+      "end": "2026-12-09T20:12:38+08:00",
+      "elapsed_s": 0.14,
+      "exit_code": 0,
+      "case": "jalr",
+      "group": "directed",
+      "expected": 104,
+      "pass": true,
+      "cycles": 132,
+      "dynamic_instructions": null,
+      "ipc": null,
+      "counters": {
+        "external_cycles": 132,
+        "cycles": 132,
+        "instret": 29,
+        "perf_frontend_empty_cycles": 50,
+        "perf_backend_stall_cycles": 6,
+        "perf_no_commit_cycles": 116,
+        "perf_commit_active_cycles": 16,
+        "perf_issue_count": 79,
+        "perf_rob_full_cycles": 7,
+        "perf_rs_full_cycles": 0,
+        "perf_lsq_full_cycles": 0,
+        "perf_branch_pending_cycles": 1,
+        "perf_mdu_busy_cycles": 0,
+        "perf_d_misses": 2,
+        "perf_d_stalls": 0
+      },
+      "log": "jalr.log",
+      "cdb": {
+        "requested": [
+          71,
+          42,
+          19,
+          0,
+          0
+        ],
+        "delivered": [
+          71,
+          42,
+          19,
+          0,
+          0
+        ],
+        "blocked_packets": 0,
+        "recovery_cycles": 1
+      }
+    },
+    {
+      "command": [
+        "F:\\CPU2026CourseRuns\\cdb4-ablation-2026-12-09\\v2\\04-dedicated\\obj\\sim_course.exe",
+        "E:\\Verilog_cpu\\reports\\cdb4-ablation-2026-12-09\\snapshot\\directed\\bytes\\program.bin",
+        "1144245418",
+        "10000000",
+        "10"
+      ],
+      "cwd": "E:\\Verilog_cpu\\reports\\cdb4-ablation-2026-12-09\\snapshot",
+      "start": "2026-12-09T20:12:38+08:00",
+      "end": "2026-12-09T20:12:38+08:00",
+      "elapsed_s": 0.14,
+      "exit_code": 0,
+      "case": "bytes",
+      "group": "directed",
+      "expected": 1144245418,
+      "pass": true,
+      "cycles": 97,
+      "dynamic_instructions": null,
+      "ipc": null,
+      "counters": {
+        "external_cycles": 97,
+        "cycles": 97,
+        "instret": 12,
+        "perf_frontend_empty_cycles": 33,
+        "perf_backend_stall_cycles": 15,
+        "perf_no_commit_cycles": 89,
+        "perf_commit_active_cycles": 8,
+        "perf_issue_count": 40,
+        "perf_rob_full_cycles": 13,
+        "perf_rs_full_cycles": 0,
+        "perf_lsq_full_cycles": 0,
+        "perf_branch_pending_cycles": 0,
+        "perf_mdu_busy_cycles": 35,
+        "perf_d_misses": 1,
+        "perf_d_stalls": 7
+      },
+      "log": "bytes.log",
+      "cdb": {
+        "requested": [
+          62,
+          29,
+          6,
+          0,
+          0
+        ],
+        "delivered": [
+          62,
+          29,
+          6,
+          0,
+          0
+        ],
+        "blocked_packets": 0,
+        "recovery_cycles": 0
+      }
+    },
+    {
+      "command": [
+        "F:\\CPU2026CourseRuns\\cdb4-ablation-2026-12-09\\v2\\04-dedicated\\obj\\sim_course.exe",
+        "E:\\Verilog_cpu\\reports\\cdb4-ablation-2026-12-09\\snapshot\\directed\\lh\\program.bin",
+        "4294954154",
+        "10000000",
+        "10"
+      ],
+      "cwd": "E:\\Verilog_cpu\\reports\\cdb4-ablation-2026-12-09\\snapshot",
+      "start": "2026-12-09T20:12:38+08:00",
+      "end": "2026-12-09T20:12:38+08:00",
+      "elapsed_s": 0.122,
+      "exit_code": 0,
+      "case": "lh",
+      "group": "directed",
+      "expected": 4294954154,
+      "pass": true,
+      "cycles": 88,
+      "dynamic_instructions": null,
+      "ipc": null,
+      "counters": {
+        "external_cycles": 88,
+        "cycles": 88,
+        "instret": 12,
+        "perf_frontend_empty_cycles": 33,
+        "perf_backend_stall_cycles": 6,
+        "perf_no_commit_cycles": 80,
+        "perf_commit_active_cycles": 8,
+        "perf_issue_count": 40,
+        "perf_rob_full_cycles": 5,
+        "perf_rs_full_cycles": 0,
+        "perf_lsq_full_cycles": 0,
+        "perf_branch_pending_cycles": 0,
+        "perf_mdu_busy_cycles": 35,
+        "perf_d_misses": 2,
+        "perf_d_stalls": 0
+      },
+      "log": "lh.log",
+      "cdb": {
+        "requested": [
+          52,
+          31,
+          5,
+          0,
+          0
+        ],
+        "delivered": [
+          52,
+          31,
+          5,
+          0,
+          0
+        ],
+        "blocked_packets": 0,
+        "recovery_cycles": 0
+      }
+    },
+    {
+      "command": [
+        "F:\\CPU2026CourseRuns\\cdb4-ablation-2026-12-09\\v2\\04-dedicated\\obj\\sim_course.exe",
+        "E:\\Verilog_cpu\\reports\\cdb4-ablation-2026-12-09\\snapshot\\directed\\lhu\\program.bin",
+        "52394",
+        "10000000",
+        "10"
+      ],
+      "cwd": "E:\\Verilog_cpu\\reports\\cdb4-ablation-2026-12-09\\snapshot",
+      "start": "2026-12-09T20:12:38+08:00",
+      "end": "2026-12-09T20:12:38+08:00",
+      "elapsed_s": 0.125,
+      "exit_code": 0,
+      "case": "lhu",
+      "group": "directed",
+      "expected": 52394,
+      "pass": true,
+      "cycles": 88,
+      "dynamic_instructions": null,
+      "ipc": null,
+      "counters": {
+        "external_cycles": 88,
+        "cycles": 88,
+        "instret": 12,
+        "perf_frontend_empty_cycles": 33,
+        "perf_backend_stall_cycles": 6,
+        "perf_no_commit_cycles": 80,
+        "perf_commit_active_cycles": 8,
+        "perf_issue_count": 40,
+        "perf_rob_full_cycles": 5,
+        "perf_rs_full_cycles": 0,
+        "perf_lsq_full_cycles": 0,
+        "perf_branch_pending_cycles": 0,
+        "perf_mdu_busy_cycles": 35,
+        "perf_d_misses": 2,
+        "perf_d_stalls": 0
+      },
+      "log": "lhu.log",
+      "cdb": {
+        "requested": [
+          52,
+          31,
+          5,
+          0,
+          0
+        ],
+        "delivered": [
+          52,
+          31,
+          5,
+          0,
+          0
+        ],
+        "blocked_packets": 0,
+        "recovery_cycles": 0
+      }
+    },
+    {
+      "command": [
+        "F:\\CPU2026CourseRuns\\cdb4-ablation-2026-12-09\\v2\\04-dedicated\\obj\\sim_course.exe",
+        "E:\\Verilog_cpu\\reports\\cdb4-ablation-2026-12-09\\snapshot\\directed\\mdus\\program.bin",
+        "40",
+        "10000000",
+        "10"
+      ],
+      "cwd": "E:\\Verilog_cpu\\reports\\cdb4-ablation-2026-12-09\\snapshot",
+      "start": "2026-12-09T20:12:38+08:00",
+      "end": "2026-12-09T20:12:38+08:00",
+      "elapsed_s": 0.164,
+      "exit_code": 0,
+      "case": "mdus",
+      "group": "directed",
+      "expected": 40,
+      "pass": true,
+      "cycles": 115,
+      "dynamic_instructions": null,
+      "ipc": null,
+      "counters": {
+        "external_cycles": 115,
+        "cycles": 115,
+        "instret": 7,
+        "perf_frontend_empty_cycles": 26,
+        "perf_backend_stall_cycles": 43,
+        "perf_no_commit_cycles": 110,
+        "perf_commit_active_cycles": 5,
+        "perf_issue_count": 38,
+        "perf_rob_full_cycles": 41,
+        "perf_rs_full_cycles": 0,
+        "perf_lsq_full_cycles": 0,
+        "perf_branch_pending_cycles": 0,
+        "perf_mdu_busy_cycles": 69,
+        "perf_d_misses": 0,
+        "perf_d_stalls": 0
+      },
+      "log": "mdus.log",
+      "cdb": {
+        "requested": [
+          79,
+          34,
+          2,
+          0,
+          0
+        ],
+        "delivered": [
+          79,
+          34,
+          2,
+          0,
+          0
+        ],
+        "blocked_packets": 0,
+        "recovery_cycles": 0
+      }
+    },
+    {
+      "command": [
+        "F:\\CPU2026CourseRuns\\cdb4-ablation-2026-12-09\\v2\\04-dedicated\\obj\\sim_course.exe",
+        "E:\\Verilog_cpu\\reports\\cdb4-ablation-2026-12-09\\snapshot\\directed\\longchain\\program.bin",
+        "105",
+        "10000000",
+        "10"
+      ],
+      "cwd": "E:\\Verilog_cpu\\reports\\cdb4-ablation-2026-12-09\\snapshot",
+      "start": "2026-12-09T20:12:38+08:00",
+      "end": "2026-12-09T20:12:39+08:00",
+      "elapsed_s": 0.158,
+      "exit_code": 0,
+      "case": "longchain",
+      "group": "directed",
+      "expected": 105,
+      "pass": true,
+      "cycles": 170,
+      "dynamic_instructions": null,
+      "ipc": null,
+      "counters": {
+        "external_cycles": 170,
+        "cycles": 170,
+        "instret": 103,
+        "perf_frontend_empty_cycles": 99,
+        "perf_backend_stall_cycles": 0,
+        "perf_no_commit_cycles": 68,
+        "perf_commit_active_cycles": 102,
+        "perf_issue_count": 111,
+        "perf_rob_full_cycles": 0,
+        "perf_rs_full_cycles": 0,
+        "perf_lsq_full_cycles": 0,
+        "perf_branch_pending_cycles": 0,
+        "perf_mdu_busy_cycles": 0,
+        "perf_d_misses": 0,
+        "perf_d_stalls": 0
+      },
+      "log": "longchain.log",
+      "cdb": {
+        "requested": [
+          61,
+          107,
+          2,
+          0,
+          0
+        ],
+        "delivered": [
+          61,
+          107,
+          2,
+          0,
+          0
+        ],
+        "blocked_packets": 0,
+        "recovery_cycles": 0
+      }
+    },
+    {
+      "command": [
+        "F:\\CPU2026CourseRuns\\cdb4-ablation-2026-12-09\\v2\\04-dedicated\\obj\\sim_course.exe",
+        "E:\\Verilog_cpu\\reports\\cdb4-ablation-2026-12-09\\snapshot\\directed\\cdb_mix\\program.bin",
+        "22560",
+        "10000000",
+        "10"
+      ],
+      "cwd": "E:\\Verilog_cpu\\reports\\cdb4-ablation-2026-12-09\\snapshot",
+      "start": "2026-12-09T20:12:38+08:00",
+      "end": "2026-12-09T20:12:39+08:00",
+      "elapsed_s": 0.935,
+      "exit_code": 0,
+      "case": "cdb_mix",
+      "group": "directed",
+      "expected": 22560,
+      "pass": true,
+      "cycles": 2270,
+      "dynamic_instructions": null,
+      "ipc": null,
+      "counters": {
+        "external_cycles": 2270,
+        "cycles": 2270,
+        "instret": 953,
+        "perf_frontend_empty_cycles": 1044,
+        "perf_backend_stall_cycles": 988,
+        "perf_no_commit_cycles": 1787,
+        "perf_commit_active_cycles": 483,
+        "perf_issue_count": 785,
+        "perf_rob_full_cycles": 888,
+        "perf_rs_full_cycles": 173,
+        "perf_lsq_full_cycles": 0,
+        "perf_branch_pending_cycles": 0,
+        "perf_mdu_busy_cycles": 700,
+        "perf_d_misses": 200,
+        "perf_d_stalls": 1640
+      },
+      "log": "cdb_mix.log",
+      "cdb": {
+        "requested": [
+          1474,
+          615,
+          174,
+          7,
+          0
+        ],
+        "delivered": [
+          1474,
+          615,
+          174,
+          7,
+          0
+        ],
+        "blocked_packets": 0,
+        "recovery_cycles": 0
+      }
+    },
+    {
+      "command": [
+        "F:\\CPU2026CourseRuns\\cdb4-ablation-2026-12-09\\v2\\04-dedicated\\obj\\sim_course.exe",
+        "E:\\Verilog_cpu\\reports\\cdb4-ablation-2026-12-09\\snapshot\\testcases\\perf_median\\program.data",
+        "0",
+        "10000000",
+        "10"
+      ],
+      "cwd": "E:\\Verilog_cpu\\reports\\cdb4-ablation-2026-12-09\\snapshot",
+      "start": "2026-12-09T20:12:39+08:00",
+      "end": "2026-12-09T20:12:41+08:00",
+      "elapsed_s": 2.814,
+      "exit_code": 0,
+      "case": "perf_median",
+      "group": "perf",
+      "expected": 0,
+      "pass": true,
+      "cycles": 7384,
+      "dynamic_instructions": 6961,
+      "ipc": 0.9427139761646804,
+      "counters": {
+        "external_cycles": 7384,
+        "cycles": 7384,
+        "instret": 6961,
+        "perf_frontend_empty_cycles": 199,
+        "perf_backend_stall_cycles": 1356,
+        "perf_no_commit_cycles": 3156,
+        "perf_commit_active_cycles": 4228,
+        "perf_issue_count": 6777,
+        "perf_rob_full_cycles": 501,
+        "perf_rs_full_cycles": 134,
+        "perf_lsq_full_cycles": 0,
+        "perf_branch_pending_cycles": 319,
+        "perf_mdu_busy_cycles": 0,
+        "perf_d_misses": 854,
+        "perf_d_stalls": 27
+      },
+      "log": "perf_median.log",
+      "cdb": {
+        "requested": [
+          3105,
+          1948,
+          1785,
+          546,
+          0
+        ],
+        "delivered": [
+          3108,
+          1968,
+          1780,
+          528,
+          0
+        ],
+        "blocked_packets": 44,
+        "recovery_cycles": 319
+      }
+    },
+    {
+      "command": [
+        "F:\\CPU2026CourseRuns\\cdb4-ablation-2026-12-09\\v2\\04-dedicated\\obj\\sim_course.exe",
+        "E:\\Verilog_cpu\\reports\\cdb4-ablation-2026-12-09\\snapshot\\testcases\\perf_multiply\\program.data",
+        "0",
+        "10000000",
+        "10"
+      ],
+      "cwd": "E:\\Verilog_cpu\\reports\\cdb4-ablation-2026-12-09\\snapshot",
+      "start": "2026-12-09T20:12:39+08:00",
+      "end": "2026-12-09T20:12:45+08:00",
+      "elapsed_s": 6.358,
+      "exit_code": 0,
+      "case": "perf_multiply",
+      "group": "perf",
+      "expected": 0,
+      "pass": true,
+      "cycles": 17432,
+      "dynamic_instructions": 21722,
+      "ipc": 1.2460991280403855,
+      "counters": {
+        "external_cycles": 17432,
+        "cycles": 17432,
+        "instret": 21722,
+        "perf_frontend_empty_cycles": 366,
+        "perf_backend_stall_cycles": 347,
+        "perf_no_commit_cycles": 3377,
+        "perf_commit_active_cycles": 14055,
+        "perf_issue_count": 22854,
+        "perf_rob_full_cycles": 149,
+        "perf_rs_full_cycles": 17,
+        "perf_lsq_full_cycles": 0,
+        "perf_branch_pending_cycles": 666,
+        "perf_mdu_busy_cycles": 0,
+        "perf_d_misses": 121,
+        "perf_d_stalls": 62
+      },
+      "log": "perf_multiply.log",
+      "cdb": {
+        "requested": [
+          3593,
+          6666,
+          6947,
+          226,
+          0
+        ],
+        "delivered": [
+          3594,
+          6665,
+          6947,
+          226,
+          0
+        ],
+        "blocked_packets": 1,
+        "recovery_cycles": 666
+      }
+    },
+    {
+      "command": [
+        "F:\\CPU2026CourseRuns\\cdb4-ablation-2026-12-09\\v2\\04-dedicated\\obj\\sim_course.exe",
+        "E:\\Verilog_cpu\\reports\\cdb4-ablation-2026-12-09\\snapshot\\testcases\\perf_qsort\\program.data",
+        "0",
+        "10000000",
+        "10"
+      ],
+      "cwd": "E:\\Verilog_cpu\\reports\\cdb4-ablation-2026-12-09\\snapshot",
+      "start": "2026-12-09T20:12:39+08:00",
+      "end": "2026-12-09T20:13:24+08:00",
+      "elapsed_s": 44.966,
+      "exit_code": 0,
+      "case": "perf_qsort",
+      "group": "perf",
+      "expected": 0,
+      "pass": true,
+      "cycles": 141337,
+      "dynamic_instructions": 139900,
+      "ipc": 0.9898328109412255,
+      "counters": {
+        "external_cycles": 141337,
+        "cycles": 141337,
+        "instret": 139900,
+        "perf_frontend_empty_cycles": 3386,
+        "perf_backend_stall_cycles": 7492,
+        "perf_no_commit_cycles": 56178,
+        "perf_commit_active_cycles": 85159,
+        "perf_issue_count": 149729,
+        "perf_rob_full_cycles": 4934,
+        "perf_rs_full_cycles": 941,
+        "perf_lsq_full_cycles": 0,
+        "perf_branch_pending_cycles": 10337,
+        "perf_mdu_busy_cycles": 0,
+        "perf_d_misses": 2824,
+        "perf_d_stalls": 5538
+      },
+      "log": "perf_qsort.log",
+      "cdb": {
+        "requested": [
+          52976,
+          47583,
+          33453,
+          7325,
+          0
+        ],
+        "delivered": [
+          53061,
+          47595,
+          33374,
+          7307,
+          0
+        ],
+        "blocked_packets": 200,
+        "recovery_cycles": 10337
+      }
+    },
+    {
+      "command": [
+        "F:\\CPU2026CourseRuns\\cdb4-ablation-2026-12-09\\v2\\04-dedicated\\obj\\sim_course.exe",
+        "E:\\Verilog_cpu\\reports\\cdb4-ablation-2026-12-09\\snapshot\\testcases\\perf_rsort\\program.data",
+        "0",
+        "10000000",
+        "10"
+      ],
+      "cwd": "E:\\Verilog_cpu\\reports\\cdb4-ablation-2026-12-09\\snapshot",
+      "start": "2026-12-09T20:12:39+08:00",
+      "end": "2026-12-09T20:13:27+08:00",
+      "elapsed_s": 47.655,
+      "exit_code": 0,
+      "case": "perf_rsort",
+      "group": "perf",
+      "expected": 0,
+      "pass": true,
+      "cycles": 149023,
+      "dynamic_instructions": 195719,
+      "ipc": 1.313347604061118,
+      "counters": {
+        "external_cycles": 149023,
+        "cycles": 149023,
+        "instret": 195719,
+        "perf_frontend_empty_cycles": 234,
+        "perf_backend_stall_cycles": 44233,
+        "perf_no_commit_cycles": 41658,
+        "perf_commit_active_cycles": 107365,
+        "perf_issue_count": 178487,
+        "perf_rob_full_cycles": 15285,
+        "perf_rs_full_cycles": 854,
+        "perf_lsq_full_cycles": 729,
+        "perf_branch_pending_cycles": 25,
+        "perf_mdu_busy_cycles": 0,
+        "perf_d_misses": 6143,
+        "perf_d_stalls": 20354
+      },
+      "log": "perf_rsort.log",
+      "cdb": {
+        "requested": [
+          38799,
+          43438,
+          50330,
+          16456,
+          0
+        ],
+        "delivered": [
+          38799,
+          43439,
+          50330,
+          16455,
+          0
+        ],
+        "blocked_packets": 2,
+        "recovery_cycles": 25
+      }
+    },
+    {
+      "command": [
+        "F:\\CPU2026CourseRuns\\cdb4-ablation-2026-12-09\\v2\\04-dedicated\\obj\\sim_course.exe",
+        "E:\\Verilog_cpu\\reports\\cdb4-ablation-2026-12-09\\snapshot\\testcases\\perf_towers\\program.data",
+        "0",
+        "10000000",
+        "10"
+      ],
+      "cwd": "E:\\Verilog_cpu\\reports\\cdb4-ablation-2026-12-09\\snapshot",
+      "start": "2026-12-09T20:12:41+08:00",
+      "end": "2026-12-09T20:12:43+08:00",
+      "elapsed_s": 1.828,
+      "exit_code": 0,
+      "case": "perf_towers",
+      "group": "perf",
+      "expected": 0,
+      "pass": true,
+      "cycles": 4671,
+      "dynamic_instructions": 5278,
+      "ipc": 1.1299507600085634,
+      "counters": {
+        "external_cycles": 4671,
+        "cycles": 4671,
+        "instret": 5278,
+        "perf_frontend_empty_cycles": 387,
+        "perf_backend_stall_cycles": 1287,
+        "perf_no_commit_cycles": 1217,
+        "perf_commit_active_cycles": 3454,
+        "perf_issue_count": 4050,
+        "perf_rob_full_cycles": 0,
+        "perf_rs_full_cycles": 59,
+        "perf_lsq_full_cycles": 514,
+        "perf_branch_pending_cycles": 47,
+        "perf_mdu_busy_cycles": 0,
+        "perf_d_misses": 84,
+        "perf_d_stalls": 362
+      },
+      "log": "perf_towers.log",
+      "cdb": {
+        "requested": [
+          1840,
+          1152,
+          1250,
+          429,
+          0
+        ],
+        "delivered": [
+          1840,
+          1152,
+          1257,
+          422,
+          0
+        ],
+        "blocked_packets": 7,
+        "recovery_cycles": 47
+      }
+    },
+    {
+      "command": [
+        "F:\\CPU2026CourseRuns\\cdb4-ablation-2026-12-09\\v2\\04-dedicated\\obj\\sim_course.exe",
+        "E:\\Verilog_cpu\\reports\\cdb4-ablation-2026-12-09\\snapshot\\testcases\\perf_vvadd\\program.data",
+        "0",
+        "10000000",
+        "10"
+      ],
+      "cwd": "E:\\Verilog_cpu\\reports\\cdb4-ablation-2026-12-09\\snapshot",
+      "start": "2026-12-09T20:12:43+08:00",
+      "end": "2026-12-09T20:12:45+08:00",
+      "elapsed_s": 1.373,
+      "exit_code": 0,
+      "case": "perf_vvadd",
+      "group": "perf",
+      "expected": 0,
+      "pass": true,
+      "cycles": 3682,
+      "dynamic_instructions": 4524,
+      "ipc": 1.2286800651819663,
+      "counters": {
+        "external_cycles": 3682,
+        "cycles": 3682,
+        "instret": 4524,
+        "perf_frontend_empty_cycles": 120,
+        "perf_backend_stall_cycles": 1232,
+        "perf_no_commit_cycles": 1379,
+        "perf_commit_active_cycles": 2303,
+        "perf_issue_count": 3483,
+        "perf_rob_full_cycles": 851,
+        "perf_rs_full_cycles": 111,
+        "perf_lsq_full_cycles": 0,
+        "perf_branch_pending_cycles": 4,
+        "perf_mdu_busy_cycles": 0,
+        "perf_d_misses": 795,
+        "perf_d_stalls": 145
+      },
+      "log": "perf_vvadd.log",
+      "cdb": {
+        "requested": [
+          817,
+          1616,
+          834,
+          415,
+          0
+        ],
+        "delivered": [
+          817,
+          1616,
+          834,
+          415,
+          0
+        ],
+        "blocked_packets": 0,
+        "recovery_cycles": 4
+      }
+    }
+  ],
+  "geomean_ipc": 1.1334318178846576
+}

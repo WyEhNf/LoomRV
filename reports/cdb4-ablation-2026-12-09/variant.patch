@@ -1,0 +1,739 @@
+--- a/rtl/backend/rv32_completion_network.v
++++ b/rtl/backend/rv32_completion_network.v
+@@ -6,6 +6,7 @@
+ module rv32_completion_network #(
+     parameter integer BE_WIDTH = `RV32IM_BE_WIDTH_DEFAULT,
+     parameter integer CDB_WIDTH = BE_WIDTH,
++    parameter bit DEDICATED_PORTS = 0,
+     parameter integer SOURCES = 5,
+     parameter integer TAG_WIDTH = `RV32IM_ROB_TAG_WIDTH_DEFAULT,
+     parameter integer PHYS_ADDR_WIDTH = `RV32IM_PHYS_REG_ADDR_WIDTH_DEFAULT,
+@@ -172,9 +173,13 @@
+                 end
+                 assign held_source_mask[rank_lane][rank_source]=direct_hold_valid[rank_lane] &&
+                     direct_hold_source[rank_lane]==rank_source && direct_eligible[rank_source] && tag_equal;
+-                assign selected_mask[rank_lane][rank_source]=held_source_mask[rank_lane][rank_source] ||
++                // In the four-port experiment each source owns its port. Recovery
++                // can still apply backpressure through that port's ready bit.
++                assign selected_mask[rank_lane][rank_source] = DEDICATED_PORTS ?
++                    ((rank_lane == rank_source) && direct_eligible[rank_source]) :
++                    (held_source_mask[rank_lane][rank_source] ||
+                     (!held_lane_live[rank_lane] && direct_eligible[rank_source] && !direct_used[rank_source] &&
+-                     source_rank[rank_source]==lane_free_rank[rank_lane]);
++                     source_rank[rank_source]==lane_free_rank[rank_lane]));
+             end
+             assign held_lane_live[rank_lane]=|held_source_mask[rank_lane];
+             wire [RANK_WIDTH-1:0] free_prefix [0:rank_lane];
+@@ -409,7 +414,8 @@
+         end
+     end
+ 
+-    assign prf_write_valid_o = cdb_valid_o & cdb_rd_we_o;
++    assign prf_write_valid_o = cdb_valid_o & cdb_rd_we_o &
++        (DEDICATED_PORTS ? cdb_ready_i : {BE_WIDTH{1'b1}});
+     assign prf_write_tag_o = cdb_tag_o;
+     assign prf_write_phys_rd_o = cdb_phys_rd_o;
+     assign prf_write_value_o = cdb_value_o;
+@@ -421,6 +427,8 @@
+     assign wakeup_value_o = cdb_value_o;
+ 
+     initial begin
++        if (DEDICATED_PORTS && CDB_WIDTH != SOURCES)
++            $fatal(1, "Dedicated completion requires one port per source");
+         if (SOURCES < 1) begin
+             $display("ERROR: SOURCES must be positive");
+             $finish;
+--- a/rtl/backend/rv32_backend_joint.v
++++ b/rtl/backend/rv32_backend_joint.v
+@@ -152,6 +152,8 @@
+     // in every checkpoint was pure dead storage (1024 -> 192 bits per entry).
+     localparam integer CHECKPOINT_WIDTH = CHECK_RAT_WIDTH;
+     localparam integer PRODUCERS = BE_WIDTH + 2;
++    localparam integer COMPLETION_LANES = (CDB_WIDTH > BE_WIDTH) ? CDB_WIDTH : BE_WIDTH;
++    localparam bit DEDICATED_COMPLETION = (BE_WIDTH == 2) && (CDB_WIDTH == 4);
+     localparam integer MDU_SOURCE = BE_WIDTH;
+     localparam integer LSQ_SOURCE = BE_WIDTH + 1;
+ 
+@@ -211,13 +213,13 @@
+     wire rob_alloc_ready;
+     wire unused_rob_alloc_ready_bits = &{1'b0, rob_alloc_ready};
+ 
+-    wire [BE_WIDTH-1:0] rob_completion_valid;
+-    wire [(BE_WIDTH*TAG_WIDTH)-1:0] rob_completion_tag;
+-    wire [(BE_WIDTH*32)-1:0] rob_completion_value;
+-    wire [BE_WIDTH-1:0] rob_completion_done, rob_completion_error;
+-    wire [(BE_WIDTH*32)-1:0] rob_completion_store_addr;
+-    wire [(BE_WIDTH*4)-1:0] rob_completion_store_mask;
+-    wire [(BE_WIDTH*32)-1:0] rob_completion_store_data;
++    wire [COMPLETION_LANES-1:0] rob_completion_valid;
++    wire [(COMPLETION_LANES*TAG_WIDTH)-1:0] rob_completion_tag;
++    wire [(COMPLETION_LANES*32)-1:0] rob_completion_value;
++    wire [COMPLETION_LANES-1:0] rob_completion_done, rob_completion_error;
++    wire [(COMPLETION_LANES*32)-1:0] rob_completion_store_addr;
++    wire [(COMPLETION_LANES*4)-1:0] rob_completion_store_mask;
++    wire [(COMPLETION_LANES*32)-1:0] rob_completion_store_data;
+     wire [BE_WIDTH-1:0] rob_commit_valid, rob_commit_rd_we, rob_commit_is_store;
+     wire [(BE_WIDTH*5)-1:0] rob_commit_rd;
+     wire [(BE_WIDTH*32)-1:0] rob_commit_pc, rob_commit_inst, rob_commit_value;
+@@ -290,13 +292,13 @@
+     wire [(2*BE_WIDTH)-1:0] prf_read_ready;
+     wire [(BE_WIDTH*PAW)-1:0] prf_alloc_phys = rename_new_phys;
+     wire [BE_WIDTH-1:0] prf_alloc_valid = rename_valid;
+-    wire [(BE_WIDTH*PAW)-1:0] prf_write_phys;
+-    wire [(BE_WIDTH*32)-1:0] prf_write_data;
+-    wire [BE_WIDTH-1:0] prf_write_valid;
+-    wire [(BE_WIDTH*PAW)-1:0] completion_prf_write_phys;
+-    wire [(BE_WIDTH*32)-1:0] completion_prf_write_data;
+-    wire [BE_WIDTH-1:0] completion_prf_write_valid;
+-    wire [BE_WIDTH-1:0] completion_live_load_error;
++    wire [(COMPLETION_LANES*PAW)-1:0] prf_write_phys;
++    wire [(COMPLETION_LANES*32)-1:0] prf_write_data;
++    wire [COMPLETION_LANES-1:0] prf_write_valid;
++    wire [(COMPLETION_LANES*PAW)-1:0] completion_prf_write_phys;
++    wire [(COMPLETION_LANES*32)-1:0] completion_prf_write_data;
++    wire [COMPLETION_LANES-1:0] completion_prf_write_valid;
++    wire [COMPLETION_LANES-1:0] completion_live_load_error;
+ 
+     wire [BE_WIDTH-1:0] rs_alloc_valid;
+     wire rs_alloc_ready;
+@@ -337,7 +339,7 @@
+     // In direct completion modes every CDB packet is a view of a
+     // still-valid held producer. That producer already broadcasts to RS.
+     localparam RS_DIRECT_WAKE=(RS_PHYSICAL_WAKEUP!=0);
+-    localparam integer RS_BASE_WAKE_WIDTH=RS_DIRECT_WAKE?PRODUCERS:BE_WIDTH+PRODUCERS;
++    localparam integer RS_BASE_WAKE_WIDTH=RS_DIRECT_WAKE?PRODUCERS:COMPLETION_LANES+PRODUCERS;
+     localparam RS_LOAD_RETURN_WAKE=(LOAD_WAKE_BYPASS!=0) && RS_DIRECT_WAKE && (LOCAL_EXEC_RECOVERY!=0);
+     localparam integer RS_WAKE_WIDTH=RS_BASE_WAKE_WIDTH+32'(RS_LOAD_RETURN_WAKE);
+     wire [RS_BASE_WAKE_WIDTH-1:0] rs_base_wake_valid;
+@@ -400,24 +402,24 @@
+     wire [TAG_WIDTH-1:0] mdu_completion_tag;
+     wire [PAW-1:0] mdu_completion_phys;
+ 
+-    wire [BE_WIDTH-1:0] cdb_valid, cdb_rd_we, cdb_is_store, cdb_is_branch;
++    wire [COMPLETION_LANES-1:0] cdb_valid, cdb_rd_we, cdb_is_store, cdb_is_branch;
+     wire unused_cdb_valid_bits = &{1'b0, cdb_valid};
+ 
+     wire unused_cdb_rd_we_bits = &{1'b0, cdb_rd_we};
+ 
+     wire unused_cdb_is_branch_bits = &{1'b0, cdb_is_branch};
+ 
+-    wire [BE_WIDTH*TAG_WIDTH-1:0] cdb_tag;
+-    wire [BE_WIDTH*PAW-1:0] cdb_phys;
++    wire [COMPLETION_LANES*TAG_WIDTH-1:0] cdb_tag;
++    wire [COMPLETION_LANES*PAW-1:0] cdb_phys;
+     wire unused_cdb_phys_bits = &{1'b0, cdb_phys};
+ 
+-    wire [BE_WIDTH*32-1:0] cdb_value, cdb_addr, cdb_branch_target;
++    wire [COMPLETION_LANES*32-1:0] cdb_value, cdb_addr, cdb_branch_target;
+     wire unused_cdb_value_bits = &{1'b0, cdb_value};
+ 
+     wire unused_cdb_branch_target_bits = &{1'b0, cdb_branch_target};
+ 
+-    wire [BE_WIDTH*32-1:0] cdb_store_data;
+-    wire [BE_WIDTH-1:0] cdb_branch_taken, cdb_redirect_valid, cdb_is_memory, cdb_is_load;
++    wire [COMPLETION_LANES*32-1:0] cdb_store_data;
++    wire [COMPLETION_LANES-1:0] cdb_branch_taken, cdb_redirect_valid, cdb_is_memory, cdb_is_load;
+     wire unused_cdb_branch_taken_bits = &{1'b0, cdb_branch_taken};
+ 
+     wire unused_cdb_redirect_valid_bits = &{1'b0, cdb_redirect_valid};
+@@ -433,16 +435,16 @@
+     // The recovery cycle uses the ROB completion port for the resolving
+     // branch.  Hold queued CDB work for one cycle so an older completion is
+     // not popped without reaching the ROB.
+-    wire [BE_WIDTH-1:0] cdb_ready;
+-    wire [BE_WIDTH-1:0] rob_wb_valid, wake_wb_valid;
++    wire [COMPLETION_LANES-1:0] cdb_ready;
++    wire [COMPLETION_LANES-1:0] rob_wb_valid, wake_wb_valid;
+     wire unused_wake_wb_valid_bits = &{1'b0, wake_wb_valid};
+ 
+-    wire [BE_WIDTH*TAG_WIDTH-1:0] prf_wb_tag, rob_wb_tag, wake_wb_tag;
++    wire [COMPLETION_LANES*TAG_WIDTH-1:0] prf_wb_tag, rob_wb_tag, wake_wb_tag;
+     wire unused_prf_wb_tag_bits = &{1'b0, prf_wb_tag};
+ 
+     wire unused_wake_wb_tag_bits = &{1'b0, wake_wb_tag};
+ 
+-    wire [BE_WIDTH*32-1:0] rob_wb_value, wake_wb_value;
++    wire [COMPLETION_LANES*32-1:0] rob_wb_value, wake_wb_value;
+     wire unused_wake_wb_value_bits = &{1'b0, wake_wb_value};
+ 
+     wire [BE_WIDTH-1:0] lsq_alloc_valid;
+@@ -844,11 +846,11 @@
+     wire unused_producer_query_tags_bits = &{1'b0, producer_query_tags};
+ 
+     wire [PRODUCERS*ROB_LIVE_WIDTH-1:0] producer_live_reads;
+-    wire [BE_WIDTH*3-1:0] completion_state_reads;
++    wire [COMPLETION_LANES*3-1:0] completion_state_reads;
+     // Move the same current-table lookup before direct CDB selection.
+     // These are combinational views, never cached completion state.
+     wire [PRODUCERS*3-1:0] producer_completion_states;
+-    wire [BE_WIDTH*PRODUCERS-1:0] completion_source_masks;
++    wire [COMPLETION_LANES*PRODUCERS-1:0] completion_source_masks;
+     wire [2:0] lsq_report_completion_state;
+     initial if(COMPLETION_SOURCE_STATE_QUERY<0 || COMPLETION_SOURCE_STATE_QUERY>2)
+         $fatal(1,"Completion source state query must be 0, 1, or 2");
+@@ -1099,7 +1101,7 @@
+                     .value_o(producer_live_reads[status_source*ROB_LIVE_WIDTH +: ROB_LIVE_WIDTH]));
+             end
+         end
+-        for(status_lane=0;status_lane<BE_WIDTH;status_lane=status_lane+1) begin:g_completion_state_read
++        for(status_lane=0;status_lane<COMPLETION_LANES;status_lane=status_lane+1) begin:g_completion_state_read
+             if(COMPLETION_SOURCE_STATE_QUERY!=0) begin:g_source_state
+                 wire unused_write;
+                 rv32_frequency_event_select #(.WIDTH(3),.EVENTS(PRODUCERS),.PRIORITY(0)) selector (
+@@ -1206,7 +1208,7 @@
+     wire [31:0] branch_feedback_target_r;
+     wire branch_feedback_pred_taken_r;
+     wire [31:0] branch_feedback_pred_target_r;
+-    reg [BE_WIDTH-1:0] cdb_ready_r;
++    reg [COMPLETION_LANES-1:0] cdb_ready_r;
+     wire [ROB_SLOT_WIDTH-1:0] branch_feedback_slot;
+     integer ready_lane;
+     integer source_lane;
+@@ -1408,19 +1410,19 @@
+             lsq_credit<=bounded_credit(lsq_free_count,used_lsq_credit);
+         end
+     end
+-    wire [BE_WIDTH-1:0] completion_valid_r, completion_done_r, completion_error_r;
+-    wire [BE_WIDTH*TAG_WIDTH-1:0] completion_tag_r;
+-    wire [BE_WIDTH*32-1:0] completion_value_r, completion_store_addr_r;
+-    wire [BE_WIDTH*4-1:0] completion_store_mask_r;
+-    wire [BE_WIDTH*32-1:0] completion_store_data_r;
++    wire [COMPLETION_LANES-1:0] completion_valid_r, completion_done_r, completion_error_r;
++    wire [COMPLETION_LANES*TAG_WIDTH-1:0] completion_tag_r;
++    wire [COMPLETION_LANES*32-1:0] completion_value_r, completion_store_addr_r;
++    wire [COMPLETION_LANES*4-1:0] completion_store_mask_r;
++    wire [COMPLETION_LANES*32-1:0] completion_store_data_r;
+ 
+     // Recovery consumes one ROB completion lane. Keep the remaining CDB
+     // bandwidth live as a contiguous prefix instead of freezing the whole
+     // completion network until the redirect is accepted.
+     always @* begin
+-        cdb_ready_r = {BE_WIDTH{1'b1}};
++        cdb_ready_r = {COMPLETION_LANES{1'b1}};
+         if (branch_pending) begin
+-            for (cdb_ready_lane = 0; cdb_ready_lane < BE_WIDTH;
++            for (cdb_ready_lane = 0; cdb_ready_lane < COMPLETION_LANES;
+                  cdb_ready_lane = cdb_ready_lane + 1)
+                 cdb_ready_r[cdb_ready_lane] =
+                     (cdb_ready_lane < (CDB_WIDTH - 1));
+@@ -1428,17 +1430,48 @@
+     end
+     assign cdb_ready = cdb_ready_r;
+ 
+-    genvar io_lane,link_word;
+-    generate
+-        for (io_lane = 0; io_lane < BE_WIDTH; io_lane = io_lane + 1) begin : g_backend_lane_io
++    genvar completion_lane,link_word;
++    generate for(completion_lane=0;completion_lane<COMPLETION_LANES;completion_lane=completion_lane+1)
++        begin:g_completion_lane_io
+             // Direct completion can reach the ROB on the SAME edge that
+             // captures the LSQ error in load_error_mem. Carry this result's
+             // precise error alongside its value rather than reading the old
+             // flag. Full-tag qualification protects recycled ROB slots.
+-            assign completion_live_load_error[io_lane] =
+-                cdb_is_load[io_lane] &&
++            assign completion_live_load_error[completion_lane] =
++                cdb_is_load[completion_lane] &&
+                 lsq_load_complete_valid && lsq_load_complete_error &&
+-                (cdb_tag[io_lane*TAG_WIDTH +: TAG_WIDTH] == lsq_load_complete_tag);
++                (cdb_tag[completion_lane*TAG_WIDTH +: TAG_WIDTH] == lsq_load_complete_tag);
++            // Recovery reserves CDB slot CDB_WIDTH-1 for its direct ROB
++            // completion.  Reuse the corresponding idle PRF write slot so a
++            // redirecting JAL/JALR also publishes its link value.  An ordinary
++            // completion in this lane remains queued by cdb_ready.
++            if(completion_lane==CDB_WIDTH-1) begin:g_branch_link_route
++                localparam integer PHYS_WORDS=(PAW+15)/16;
++                wire [PHYS_WORDS+2:0] link_views;
++                rv32_frequency_control_tree #(.LEAVES(PHYS_WORDS+3)) link_tree (
++                    .signal_i(branch_pending && branch_pending_rd_we),.views_o(link_views));
++                assign prf_write_valid[completion_lane]=link_views[PHYS_WORDS+2] || completion_prf_write_valid[completion_lane];
++                for(link_word=0;link_word<PHYS_WORDS;link_word=link_word+1) begin:g_phys_word
++                    localparam integer LOW=link_word*16;
++                    localparam integer BITS=(PAW-LOW>=16)?16:PAW-LOW;
++                    assign prf_write_phys[completion_lane*PAW+LOW +: BITS]=link_views[link_word]?
++                        branch_pending_phys[LOW +: BITS]:completion_prf_write_phys[completion_lane*PAW+LOW +: BITS];
++                end
++                for(link_word=0;link_word<2;link_word=link_word+1) begin:g_value_word
++                    assign prf_write_data[completion_lane*32+link_word*16 +: 16]=link_views[PHYS_WORDS+link_word]?
++                        branch_pending_value[link_word*16 +: 16]:completion_prf_write_data[completion_lane*32+link_word*16 +: 16];
++                end
++            end else begin:g_normal_link_route
++                assign prf_write_valid[completion_lane]=completion_prf_write_valid[completion_lane];
++                assign prf_write_phys[completion_lane*PAW +: PAW]=completion_prf_write_phys[completion_lane*PAW +: PAW];
++                assign prf_write_data[completion_lane*32 +: 32]=completion_prf_write_data[completion_lane*32 +: 32];
++            end
++        end
++    endgenerate
++
++    genvar io_lane;
++    generate
++        for (io_lane = 0; io_lane < BE_WIDTH; io_lane = io_lane + 1) begin : g_backend_lane_io
+             // The public trace interface retains its legacy line-sized field,
+             // while the backend stores only the access-relative low word.
+             assign trace_store_data_relative[io_lane*32 +: 32] =
+@@ -1570,31 +1603,7 @@
+                 alu_exec_valid[io_lane] && alu_exec_is_store[io_lane];
+             assign lsq_data_update_tag[io_lane*TAG_WIDTH +: TAG_WIDTH] =
+                 alu_lsq_map_read[io_lane*TAG_WIDTH +: TAG_WIDTH];
+-            // Recovery reserves CDB slot CDB_WIDTH-1 for its direct ROB
+-            // completion.  Reuse the corresponding idle PRF write slot so a
+-            // redirecting JAL/JALR also publishes its link value.  An ordinary
+-            // completion in this lane remains queued by cdb_ready.
+-            if(io_lane==CDB_WIDTH-1) begin:g_branch_link_route
+-                localparam integer PHYS_WORDS=(PAW+15)/16;
+-                wire [PHYS_WORDS+2:0] link_views;
+-                rv32_frequency_control_tree #(.LEAVES(PHYS_WORDS+3)) link_tree (
+-                    .signal_i(branch_pending && branch_pending_rd_we),.views_o(link_views));
+-                assign prf_write_valid[io_lane]=link_views[PHYS_WORDS+2] || completion_prf_write_valid[io_lane];
+-                for(link_word=0;link_word<PHYS_WORDS;link_word=link_word+1) begin:g_phys_word
+-                    localparam integer LOW=link_word*16;
+-                    localparam integer BITS=(PAW-LOW>=16)?16:PAW-LOW;
+-                    assign prf_write_phys[io_lane*PAW+LOW +: BITS]=link_views[link_word]?
+-                        branch_pending_phys[LOW +: BITS]:completion_prf_write_phys[io_lane*PAW+LOW +: BITS];
+-                end
+-                for(link_word=0;link_word<2;link_word=link_word+1) begin:g_value_word
+-                    assign prf_write_data[io_lane*32+link_word*16 +: 16]=link_views[PHYS_WORDS+link_word]?
+-                        branch_pending_value[link_word*16 +: 16]:completion_prf_write_data[io_lane*32+link_word*16 +: 16];
+-                end
+-            end else begin:g_normal_link_route
+-                assign prf_write_valid[io_lane]=completion_prf_write_valid[io_lane];
+-                assign prf_write_phys[io_lane*PAW +: PAW]=completion_prf_write_phys[io_lane*PAW +: PAW];
+-                assign prf_write_data[io_lane*32 +: 32]=completion_prf_write_data[io_lane*32 +: 32];
+-            end
++
+         end
+     endgenerate
+ 
+@@ -2251,7 +2260,7 @@
+     generate for(genvar store_offset_lane=0;store_offset_lane<BE_WIDTH;store_offset_lane=store_offset_lane+1) begin:g_store_offset
+         assign prf_store_offsets[store_offset_lane*12 +: 12]=d_imm[store_offset_lane*32 +: 12];
+     end endgenerate
+-    rv32_physical_register_file #(.BE_WIDTH(BE_WIDTH), .PHYS_REGS(PHYS_REGS), .READ_MUX_IMPL(PRF_READ_MUX_IMPL), .LOCAL_VALUE_ROWS(1), .VALUE_SRAM(PRF_VALUE_SRAM), .SRAM_PORT_FORWARD(PRF_SRAM_PORT_FORWARD), .SRAM_RAW_WRITE(PRF_SRAM_RAW_WRITE), .STORE_ADDRESS_READ(PARALLEL_STORE_ADDRESS), .STORE_ADDRESS_FLAGS((FAST_STORE_ADDRESS_PREDECODE!=0) && FAST_STORE_COMPLETE_ACTIVE && PARALLEL_STORE_ADDRESS), .STORE_SAVED_QUERY(FAST_STORE_SAVED_ACTIVE), .STORE_CLASS_COMPARE((FAST_STORE_CLASS_COMPARE!=0) && FAST_STORE_SAVED_ACTIVE)) prf (
++    rv32_physical_register_file #(.BE_WIDTH(BE_WIDTH), .WRITE_WIDTH(COMPLETION_LANES), .PHYS_REGS(PHYS_REGS), .READ_MUX_IMPL(PRF_READ_MUX_IMPL), .LOCAL_VALUE_ROWS(1), .VALUE_SRAM(PRF_VALUE_SRAM), .SRAM_PORT_FORWARD(PRF_SRAM_PORT_FORWARD), .SRAM_RAW_WRITE(PRF_SRAM_RAW_WRITE), .STORE_ADDRESS_READ(PARALLEL_STORE_ADDRESS), .STORE_ADDRESS_FLAGS((FAST_STORE_ADDRESS_PREDECODE!=0) && FAST_STORE_COMPLETE_ACTIVE && PARALLEL_STORE_ADDRESS), .STORE_SAVED_QUERY(FAST_STORE_SAVED_ACTIVE), .STORE_CLASS_COMPARE((FAST_STORE_CLASS_COMPARE!=0) && FAST_STORE_SAVED_ACTIVE)) prf (
+         .clk_i(clk_i), .reset_i(reset_i), .read_phys_i(prf_read_phys), .read_data_o(prf_read_data), .read_ready_o(prf_read_ready),
+         .store_offset_i(prf_store_offsets), .store_address_o(prf_store_address), .store_address_flags_o(prf_store_address_flags),
+         .read_stored_ready_o(prf_read_stored_ready), .read_bypass_pending_o(prf_read_bypass_pending),
+@@ -2283,6 +2292,7 @@
+     end
+ 
+     rv32_rob #(
++        .COMPLETION_WIDTH(COMPLETION_LANES),
+         .STORE_RETIRE_ADMISSION_BYPASS(ROB_STORE_RETIRE_ADMISSION_BYPASS),
+         .COMPLETION_COMMIT_BYPASS(ROB_COMPLETION_COMMIT_BYPASS),
+         .SINGLE_GENERATION_OWNER(TAG_SINGLE_GENERATION_OWNER),
+@@ -2783,7 +2793,8 @@
+     end
+     assign alu_exec_ready = alu_exec_ready_r;
+ 
+-    rv32_completion_network #(.BE_WIDTH(BE_WIDTH), .CDB_WIDTH(CDB_WIDTH), .SOURCES(PRODUCERS), .TAG_WIDTH(TAG_WIDTH), .PHYS_ADDR_WIDTH(PAW), .SPLIT_DIRECT_SOURCE(COMPLETION_LOAD_PACKET_FOLD),.SPLIT_SOURCE_INDEX(LSQ_SOURCE),.DIRECT_BRANCH_PAYLOAD(0),
++    rv32_completion_network #(.BE_WIDTH(COMPLETION_LANES), .CDB_WIDTH(CDB_WIDTH),
++        .DEDICATED_PORTS(DEDICATED_COMPLETION), .SOURCES(PRODUCERS), .TAG_WIDTH(TAG_WIDTH), .PHYS_ADDR_WIDTH(PAW), .SPLIT_DIRECT_SOURCE(COMPLETION_LOAD_PACKET_FOLD),.SPLIT_SOURCE_INDEX(LSQ_SOURCE),.DIRECT_BRANCH_PAYLOAD(0),
+         .DIRECT_STORE_PAYLOAD((LIGHT_RETIRE_PAYLOAD==0) || (ROB_RETURN_VALUE_ENABLE!=0))) completion (
+         .clk_i(clk_i), .reset_i(reset_i), .flush_i(flush_i), .producer_valid_i(producer_valid), .producer_split_head_i(lsq_head_direct_payload),.producer_split_saved_i(lsq_saved_direct_payload),.producer_split_choice_i(lsq_report_identity_head),.producer_ready_o(producer_ready_r), .producer_tag_i(producer_tag), .producer_phys_rd_i(producer_phys), .producer_value_i(producer_value), .producer_addr_i(producer_addr), .producer_branch_target_i(producer_branch_target), .producer_store_data_i(producer_store_data), .producer_rd_we_i(producer_rd_we), .producer_is_store_i(producer_store), .producer_is_branch_i(producer_branch), .producer_branch_taken_i(producer_taken), .producer_redirect_valid_i(producer_redirect), .producer_is_memory_i(producer_memory), .producer_is_load_i(producer_load), .producer_target_live_i(producer_target_live_r), .live_tag_valid_i(1'b0), .live_tag_i({TAG_WIDTH{1'b0}}), .cdb_valid_o(cdb_valid), .cdb_ready_i(cdb_ready), .cdb_tag_o(cdb_tag), .cdb_phys_rd_o(cdb_phys), .cdb_value_o(cdb_value), .cdb_addr_o(cdb_addr), .cdb_branch_target_o(cdb_branch_target), .cdb_store_data_o(cdb_store_data), .cdb_rd_we_o(cdb_rd_we), .cdb_is_store_o(cdb_is_store), .cdb_is_branch_o(cdb_is_branch), .cdb_branch_taken_o(cdb_branch_taken), .cdb_redirect_valid_o(cdb_redirect_valid), .cdb_is_memory_o(cdb_is_memory), .cdb_is_load_o(cdb_is_load), .prf_write_valid_o(completion_prf_write_valid), .prf_write_tag_o(prf_wb_tag), .prf_write_phys_rd_o(completion_prf_write_phys), .prf_write_value_o(completion_prf_write_data), .rob_ready_valid_o(rob_wb_valid), .rob_ready_tag_o(rob_wb_tag), .rob_ready_value_o(rob_wb_value), .direct_source_mask_o(completion_source_masks), .wakeup_valid_o(wake_wb_valid), .wakeup_tag_o(wake_wb_tag), .wakeup_value_o(wake_wb_value)
+     );
+@@ -2846,11 +2857,11 @@
+                 assign phys=lsq_return_wake_phys;
+             end else if(RS_DIRECT_WAKE!=0) begin:g_direct_producer
+                 assign phys=producer_phys[wake_identity_lane*PAW +: PAW];
+-            end else if(wake_identity_lane<BE_WIDTH) begin:g_completed
++            end else if(wake_identity_lane<COMPLETION_LANES) begin:g_completed
+                 // Completion exports wake tag/value from this same CDB lane.
+                 assign phys=cdb_phys[wake_identity_lane*PAW +: PAW];
+             end else begin:g_held_producer
+-                assign phys=producer_phys[(wake_identity_lane-BE_WIDTH)*PAW +: PAW];
++                assign phys=producer_phys[(wake_identity_lane-COMPLETION_LANES)*PAW +: PAW];
+             end
+             assign rs_wake_tag[wake_identity_lane*RS_SOURCE_TAG_WIDTH +: RS_SOURCE_TAG_WIDTH]={phys,(phys!=0 && 32'(phys)<PHYS_REGS)};
+         end
+@@ -2860,11 +2871,11 @@
+ 
+     localparam integer ROB_COMPLETION_PACKET_WIDTH=TAG_WIDTH+103;
+     localparam integer ROB_COMPLETION_PACKET_WORDS=(ROB_COMPLETION_PACKET_WIDTH+15)/16;
+-    wire [BE_WIDTH-1:0] completion_recovery_modes;
+-    rv32_frequency_control_tree #(.LEAVES(BE_WIDTH)) completion_recovery_tree (
++    wire [COMPLETION_LANES-1:0] completion_recovery_modes;
++    rv32_frequency_control_tree #(.LEAVES(COMPLETION_LANES)) completion_recovery_tree (
+         .signal_i(branch_pending),.views_o(completion_recovery_modes));
+     genvar routed_lane,routed_word;
+-    generate for(routed_lane=0;routed_lane<BE_WIDTH;routed_lane=routed_lane+1) begin:g_rob_completion_route
++    generate for(routed_lane=0;routed_lane<COMPLETION_LANES;routed_lane=routed_lane+1) begin:g_rob_completion_route
+         wire [ROB_SLOT_WIDTH-1:0] normal_slot=rob_wb_tag[routed_lane*TAG_WIDTH+3 +: ROB_SLOT_WIDTH];
+         wire normal_in_range=32'(normal_slot)<ROB_ENTRIES;
+         wire normal_error=rob_wb_valid[routed_lane] && normal_in_range &&
+--- a/rtl/rv32_physical_register_file.v
++++ b/rtl/rv32_physical_register_file.v
+@@ -8,6 +8,7 @@
+ // writes target the same physical register in one cycle.
+ module rv32_physical_register_file #(
+     parameter integer BE_WIDTH = `RV32IM_BE_WIDTH_DEFAULT,
++    parameter integer WRITE_WIDTH = BE_WIDTH,
+     parameter integer PHYS_REGS = `RV32IM_PHYS_REGS_DEFAULT,
+     parameter integer READ_MUX_IMPL = 0,
+     parameter integer LOCAL_VALUE_ROWS = 0,
+@@ -32,9 +33,9 @@
+     output reg  [(2*BE_WIDTH)-1:0]      read_ready_o,
+     input  wire [(BE_WIDTH*PHYS_ADDR_WIDTH)-1:0] alloc_phys_i,
+     input  wire [BE_WIDTH-1:0]           alloc_valid_i,
+-    input  wire [(BE_WIDTH*PHYS_ADDR_WIDTH)-1:0] write_phys_i,
+-    input  wire [(BE_WIDTH*32)-1:0]      write_data_i,
+-    input  wire [BE_WIDTH-1:0]           write_valid_i,
++    input  wire [(WRITE_WIDTH*PHYS_ADDR_WIDTH)-1:0] write_phys_i,
++    input  wire [(WRITE_WIDTH*32)-1:0]      write_data_i,
++    input  wire [WRITE_WIDTH-1:0]           write_valid_i,
+     input  wire [BE_WIDTH*12-1:0]        store_offset_i,
+     output wire [BE_WIDTH*32-1:0]       store_address_o,
+     output wire [BE_WIDTH*3-1:0]        store_address_flags_o,
+@@ -89,27 +90,27 @@
+             .signal_i(read_phys_i),.views_o(read_phys_local));
+         assign read_domain_queries=0;
+     end endgenerate
+-    wire [4*BE_WIDTH-1:0] recent_valids;
+-    wire [4*BE_WIDTH*PHYS_ADDR_WIDTH-1:0] recent_addresses;
+-    wire [4*BE_WIDTH*32-1:0] recent_values;
++    wire [4*WRITE_WIDTH-1:0] recent_valids;
++    wire [4*WRITE_WIDTH*PHYS_ADDR_WIDTH-1:0] recent_addresses;
++    wire [4*WRITE_WIDTH*32-1:0] recent_values;
+     generate if(VALUE_SRAM!=0) begin:g_recent_writeback
+-        reg [BE_WIDTH-1:0] previous_valid;
+-        wire [BE_WIDTH*PHYS_ADDR_WIDTH-1:0] previous_ids;
+-        wire [BE_WIDTH*32-1:0] previous_values;
++        reg [WRITE_WIDTH-1:0] previous_valid;
++        wire [WRITE_WIDTH*PHYS_ADDR_WIDTH-1:0] previous_ids;
++        wire [WRITE_WIDTH*32-1:0] previous_values;
+         always @(posedge clk_i)
+             if(reset_i) previous_valid<=0;
+             else previous_valid<=write_valid_i;
+-        rv32_frequency_word_bank #(.WIDTH(BE_WIDTH*PHYS_ADDR_WIDTH)) id_capture (
++        rv32_frequency_word_bank #(.WIDTH(WRITE_WIDTH*PHYS_ADDR_WIDTH)) id_capture (
+             .clk_i(clk_i),.write_i(!reset_i && |write_valid_i),
+             .data_i(write_phys_i),.data_o(previous_ids));
+-        rv32_frequency_word_bank #(.WIDTH(BE_WIDTH*32)) value_capture (
++        rv32_frequency_word_bank #(.WIDTH(WRITE_WIDTH*32)) value_capture (
+             .clk_i(clk_i),.write_i(!reset_i && |write_valid_i),
+             .data_i(write_data_i),.data_o(previous_values));
+-        rv32_frequency_control_tree #(.WIDTH(BE_WIDTH),.LEAVES(4)) valid_tree (
++        rv32_frequency_control_tree #(.WIDTH(WRITE_WIDTH),.LEAVES(4)) valid_tree (
+             .signal_i(previous_valid),.views_o(recent_valids));
+-        rv32_frequency_control_tree #(.WIDTH(BE_WIDTH*PHYS_ADDR_WIDTH),.LEAVES(4)) id_tree (
++        rv32_frequency_control_tree #(.WIDTH(WRITE_WIDTH*PHYS_ADDR_WIDTH),.LEAVES(4)) id_tree (
+             .signal_i(previous_ids),.views_o(recent_addresses));
+-        rv32_frequency_control_tree #(.WIDTH(BE_WIDTH*32),.LEAVES(4)) value_tree (
++        rv32_frequency_control_tree #(.WIDTH(WRITE_WIDTH*32),.LEAVES(4)) value_tree (
+             .signal_i(previous_values),.views_o(recent_values));
+     end else begin:g_no_recent_writeback
+         assign recent_valids=0;assign recent_addresses=0;assign recent_values=0;
+@@ -136,7 +137,7 @@
+                             word_ready[alloc_phys_i[lane*6+:6]]<=1'b0;
+                     // Write-through completion wins over allocation, and
+                     // the highest numbered write lane wins duplicate writes.
+-                    for(lane=0;lane<BE_WIDTH;lane=lane+1)
++                    for(lane=0;lane<WRITE_WIDTH;lane=lane+1)
+                         if(write_valid_i[lane] && write_phys_i[lane*6+:6]!=0 && write_phys_i[lane*6+:6]<56) begin
+                             words[write_phys_i[lane*6+:6]]<=write_data_i[lane*32+:32];
+                             word_ready[write_phys_i[lane*6+:6]]<=1'b1;
+@@ -149,23 +150,25 @@
+         wire [PHYS_REGS-1:0] reset_views;
+         rv32_frequency_control_tree #(.LEAVES(PHYS_REGS)) reset_tree (
+             .signal_i(reset_i),.views_o(reset_views));
+-        wire [4*BE_WIDTH*32-1:0] write_values;
+-        wire [4*BE_WIDTH*PHYS_ADDR_WIDTH-1:0] write_addresses,alloc_addresses;
+-        wire [4*BE_WIDTH-1:0] write_valids,alloc_valids;
+-        rv32_frequency_control_tree #(.WIDTH(BE_WIDTH*32),.LEAVES(4)) value_tree (
++        wire [4*WRITE_WIDTH*32-1:0] write_values;
++        wire [4*WRITE_WIDTH*PHYS_ADDR_WIDTH-1:0] write_addresses;
++        wire [4*BE_WIDTH*PHYS_ADDR_WIDTH-1:0] alloc_addresses;
++        wire [4*WRITE_WIDTH-1:0] write_valids;
++        wire [4*BE_WIDTH-1:0] alloc_valids;
++        rv32_frequency_control_tree #(.WIDTH(WRITE_WIDTH*32),.LEAVES(4)) value_tree (
+             .signal_i(write_data_i),.views_o(write_values));
+-        localparam RAW_SINGLE_LANE_SRAM=VALUE_SRAM!=0 && SRAM_RAW_WRITE!=0 && BE_WIDTH==1;
+-        wire [(PHYS_REGS-1)*BE_WIDTH*32-1:0] sram_write_values;
++        localparam RAW_SINGLE_LANE_SRAM=VALUE_SRAM!=0 && SRAM_RAW_WRITE!=0 && WRITE_WIDTH==1;
++        wire [(PHYS_REGS-1)*WRITE_WIDTH*32-1:0] sram_write_values;
+         if(RAW_SINGLE_LANE_SRAM) begin:g_sram_write_pins
+             // One unmasked write-data bus drives every SRAM row in this mode.
+-            rv32_sram_pin_tree #(.WIDTH(BE_WIDTH*32),.LEAVES(PHYS_REGS-1),.ROOTED(1)) pins (
++            rv32_sram_pin_tree #(.WIDTH(WRITE_WIDTH*32),.LEAVES(PHYS_REGS-1),.ROOTED(1)) pins (
+                 .signal_i(write_data_i),.views_o(sram_write_values));
+         end
+-        rv32_frequency_control_tree #(.WIDTH(BE_WIDTH*PHYS_ADDR_WIDTH),.LEAVES(4)) write_address_tree (
++        rv32_frequency_control_tree #(.WIDTH(WRITE_WIDTH*PHYS_ADDR_WIDTH),.LEAVES(4)) write_address_tree (
+             .signal_i(write_phys_i),.views_o(write_addresses));
+         rv32_frequency_control_tree #(.WIDTH(BE_WIDTH*PHYS_ADDR_WIDTH),.LEAVES(4)) alloc_address_tree (
+             .signal_i(alloc_phys_i),.views_o(alloc_addresses));
+-        rv32_frequency_control_tree #(.WIDTH(BE_WIDTH),.LEAVES(4)) write_valid_tree (
++        rv32_frequency_control_tree #(.WIDTH(WRITE_WIDTH),.LEAVES(4)) write_valid_tree (
+             .signal_i(write_valid_i),.views_o(write_valids));
+         rv32_frequency_control_tree #(.WIDTH(BE_WIDTH),.LEAVES(4)) alloc_valid_tree (
+             .signal_i(alloc_valid_i),.views_o(alloc_valids));
+@@ -174,21 +177,24 @@
+                 assign value[owner_row]=0;assign ready[owner_row]=1;
+             end else begin:g_register
+                 localparam integer DOMAIN=(owner_row*4)/PHYS_REGS;
+-                wire [BE_WIDTH-1:0] writes,allocations,recent_matches;
+-                for(owner_lane=0;owner_lane<BE_WIDTH;owner_lane=owner_lane+1) begin:g_match
+-                    assign writes[owner_lane]=write_valids[DOMAIN*BE_WIDTH+owner_lane] &&
+-                        write_addresses[(DOMAIN*BE_WIDTH+owner_lane)*PHYS_ADDR_WIDTH +: PHYS_ADDR_WIDTH]==owner_row;
+-                    assign allocations[owner_lane]=alloc_valids[DOMAIN*BE_WIDTH+owner_lane] &&
+-                        alloc_addresses[(DOMAIN*BE_WIDTH+owner_lane)*PHYS_ADDR_WIDTH +: PHYS_ADDR_WIDTH]==owner_row;
+-                    assign recent_matches[owner_lane]=recent_valids[DOMAIN*BE_WIDTH+owner_lane] &&
+-                        recent_addresses[(DOMAIN*BE_WIDTH+owner_lane)*PHYS_ADDR_WIDTH +: PHYS_ADDR_WIDTH]==owner_row;
+-                end
+-                rv32_prf_value_row #(.LANES(BE_WIDTH),.VALUE_SRAM(VALUE_SRAM),.RAW_SRAM_OUTPUT(SRAM_PORT_FORWARD),.RAW_SRAM_WRITE(SRAM_RAW_WRITE)) contents (
++                wire [WRITE_WIDTH-1:0] writes,recent_matches;
++                wire [BE_WIDTH-1:0] allocations;
++                for(owner_lane=0;owner_lane<WRITE_WIDTH;owner_lane=owner_lane+1) begin:g_match
++                    assign writes[owner_lane]=write_valids[DOMAIN*WRITE_WIDTH+owner_lane] &&
++                        write_addresses[(DOMAIN*WRITE_WIDTH+owner_lane)*PHYS_ADDR_WIDTH +: PHYS_ADDR_WIDTH]==owner_row;
++                    assign recent_matches[owner_lane]=recent_valids[DOMAIN*WRITE_WIDTH+owner_lane] &&
++                        recent_addresses[(DOMAIN*WRITE_WIDTH+owner_lane)*PHYS_ADDR_WIDTH +: PHYS_ADDR_WIDTH]==owner_row;
++                end
++                for(genvar allocation_lane=0;allocation_lane<BE_WIDTH;allocation_lane=allocation_lane+1) begin:g_alloc
++                    assign allocations[allocation_lane]=alloc_valids[DOMAIN*BE_WIDTH+allocation_lane] &&
++                        alloc_addresses[(DOMAIN*BE_WIDTH+allocation_lane)*PHYS_ADDR_WIDTH +: PHYS_ADDR_WIDTH]==owner_row;
++                end
++                rv32_prf_value_row #(.LANES(WRITE_WIDTH),.VALUE_SRAM(VALUE_SRAM),.RAW_SRAM_OUTPUT(SRAM_PORT_FORWARD),.RAW_SRAM_WRITE(SRAM_RAW_WRITE)) contents (
+                     .clk_i(clk_i),.reset_i(reset_views[owner_row]),.alloc_i(|allocations),.write_matches_i(writes),
+                     .write_values_i(RAW_SINGLE_LANE_SRAM ?
+-                        sram_write_values[(owner_row-1)*BE_WIDTH*32 +: BE_WIDTH*32] :
+-                        write_values[DOMAIN*BE_WIDTH*32 +: BE_WIDTH*32]),
+-                    .recent_matches_i(recent_matches),.recent_values_i(recent_values[DOMAIN*BE_WIDTH*32 +: BE_WIDTH*32]),
++                        sram_write_values[(owner_row-1)*WRITE_WIDTH*32 +: WRITE_WIDTH*32] :
++                        write_values[DOMAIN*WRITE_WIDTH*32 +: WRITE_WIDTH*32]),
++                    .recent_matches_i(recent_matches),.recent_values_i(recent_values[DOMAIN*WRITE_WIDTH*32 +: WRITE_WIDTH*32]),
+                     .value_o(value[owner_row]),.ready_o(ready[owner_row]));
+             end
+         end
+@@ -213,7 +219,7 @@
+             wire legal=address!=0 && 32'(address)<PHYS_REGS;
+             wire [31:0] stored_tree [1:2*READ_ROWS-1];
+             wire ready_tree [1:2*READ_ROWS-1];
+-            wire [BE_WIDTH-1:0] bypass_match;
++            wire [WRITE_WIDTH-1:0] bypass_match;
+             wire [31:0] bypass_value;
+             wire bypass_write;
+             wire [1:0] bypass_select;
+@@ -247,16 +253,16 @@
+             wire [31:0] stored_value;
+             if(SRAM_PORT_FORWARD!=0) begin:g_recent_port
+                 localparam integer DOMAIN=(rp*READ_DOMAINS)/(2*BE_WIDTH);
+-                wire [BE_WIDTH-1:0] previous_matches;
++                wire [WRITE_WIDTH-1:0] previous_matches;
+                 wire [31:0] previous_value;
+                 wire previous_write;
+                 wire [1:0] previous_select;
+-                for(genvar recent_lane=0;recent_lane<BE_WIDTH;recent_lane=recent_lane+1) begin:g_match
+-                    assign previous_matches[recent_lane]=legal && recent_valids[DOMAIN*BE_WIDTH+recent_lane] &&
+-                        recent_addresses[(DOMAIN*BE_WIDTH+recent_lane)*PHYS_ADDR_WIDTH +: PHYS_ADDR_WIDTH]==address;
+-                end
+-                rv32_frequency_event_select #(.WIDTH(32),.EVENTS(BE_WIDTH)) previous_selector (
+-                    .events_i(previous_matches),.values_i(recent_values[DOMAIN*BE_WIDTH*32 +: BE_WIDTH*32]),
++                for(genvar recent_lane=0;recent_lane<WRITE_WIDTH;recent_lane=recent_lane+1) begin:g_match
++                    assign previous_matches[recent_lane]=legal && recent_valids[DOMAIN*WRITE_WIDTH+recent_lane] &&
++                        recent_addresses[(DOMAIN*WRITE_WIDTH+recent_lane)*PHYS_ADDR_WIDTH +: PHYS_ADDR_WIDTH]==address;
++                end
++                rv32_frequency_event_select #(.WIDTH(32),.EVENTS(WRITE_WIDTH)) previous_selector (
++                    .events_i(previous_matches),.values_i(recent_values[DOMAIN*WRITE_WIDTH*32 +: WRITE_WIDTH*32]),
+                     .write_o(previous_write),.value_o(previous_value));
+                 rv32_frequency_control_tree #(.LEAVES(2)) previous_choice_tree (
+                     .signal_i(previous_write),.views_o(previous_select));
+@@ -265,11 +271,11 @@
+             end else begin:g_recent_row
+                 assign stored_value=stored_tree[1];
+             end
+-            for(wl=0;wl<BE_WIDTH;wl=wl+1) begin:g_bypass
++            for(wl=0;wl<WRITE_WIDTH;wl=wl+1) begin:g_bypass
+                 assign bypass_match[wl]=legal && write_valid_i[wl] &&
+                     write_phys_i[wl*PHYS_ADDR_WIDTH +: PHYS_ADDR_WIDTH]==address;
+             end
+-            rv32_frequency_event_select #(.WIDTH(32),.EVENTS(BE_WIDTH)) bypass_selector (
++            rv32_frequency_event_select #(.WIDTH(32),.EVENTS(WRITE_WIDTH)) bypass_selector (
+                 .events_i(bypass_match),.values_i(write_data_i),.write_o(bypass_write),.value_o(bypass_value));
+             rv32_frequency_control_tree #(.LEAVES(2)) bypass_choice_tree (
+                 .signal_i(bypass_write),.views_o(bypass_select));
+@@ -282,8 +288,8 @@
+             end
+             if((rp%2)==0) begin:g_store_address_output
+                 if(STORE_ADDRESS_READ!=0) begin:g_parallel_calculation
+-                    wire [BE_WIDTH:0] address_events;
+-                    wire [(BE_WIDTH+1)*32-1:0] address_values;
++                    wire [WRITE_WIDTH:0] address_events;
++                    wire [(WRITE_WIDTH+1)*32-1:0] address_values;
+                     // The fallback is the SAME un-bypassed read-tree value.
+                     // P0 and out-of-range rows already read zero from this tree.
+                     assign address_events[0]=!bypass_write;
+@@ -304,7 +310,7 @@
+                     end else begin:g_no_saved_address_flags
+                         assign store_saved_flags_o[(rp/2)*3 +: 3]=0;
+                     end
+-                    for(genvar address_lane=0;address_lane<BE_WIDTH;address_lane=address_lane+1) begin:g_write_address
++                    for(genvar address_lane=0;address_lane<WRITE_WIDTH;address_lane=address_lane+1) begin:g_write_address
+                         // Reuse legal/write-valid/phys equality. Highest write
+                         // lane still wins, including the branch-link lane.
+                         assign address_events[address_lane+1]=bypass_match[address_lane];
+@@ -315,12 +321,12 @@
+                             .sum_o(address_values[(address_lane+1)*32 +: 32]), .class_flags_o(unused_write_address_class_flags_o));
+                     end
+                     wire  unused_address_selector_write_o;
+-                    rv32_frequency_event_select #(.WIDTH(32),.EVENTS(BE_WIDTH+1),.PRIORITY(1)) address_selector (
++                    rv32_frequency_event_select #(.WIDTH(32),.EVENTS(WRITE_WIDTH+1),.PRIORITY(1)) address_selector (
+                         .events_i(address_events),.values_i(address_values),.write_o(unused_address_selector_write_o),
+                         .value_o(store_address_o[(rp/2)*32 +: 32]));
+                     if(STORE_ADDRESS_FLAGS!=0) begin:g_address_flags
+-                        wire [(BE_WIDTH+1)*3-1:0] flag_values;
+-                        for(genvar flag_lane=0;flag_lane<BE_WIDTH+1;flag_lane=flag_lane+1) begin:g_candidate
++                        wire [(WRITE_WIDTH+1)*3-1:0] flag_values;
++                        for(genvar flag_lane=0;flag_lane<WRITE_WIDTH+1;flag_lane=flag_lane+1) begin:g_candidate
+                             wire [31:0] candidate_address=address_values[flag_lane*32 +: 32];
+                             wire unused_candidate_address_bits = &{1'b0, candidate_address};
+ 
+@@ -332,7 +338,7 @@
+                                 !candidate_address[0],candidate_address[31:28]==4'b0000};
+                         end
+                         wire  unused_flags_selector_write_o;
+-                        rv32_frequency_event_select #(.WIDTH(3),.EVENTS(BE_WIDTH+1),.PRIORITY(1)) flags_selector (
++                        rv32_frequency_event_select #(.WIDTH(3),.EVENTS(WRITE_WIDTH+1),.PRIORITY(1)) flags_selector (
+                             .events_i(address_events),.values_i(flag_values),.write_o(unused_flags_selector_write_o),
+                             .value_o(store_address_flags_o[(rp/2)*3 +: 3]));
+                     end else begin:g_no_address_flags
+@@ -373,7 +379,7 @@
+                     // When ready is low this data is architecturally don't-care;
+                     // consumers must wait for writeback rather than depend on a
+                     // reset value in the data array.
+-                    for (bypass_lane = 0; bypass_lane < BE_WIDTH; bypass_lane = bypass_lane + 1) begin
++                    for (bypass_lane = 0; bypass_lane < WRITE_WIDTH; bypass_lane = bypass_lane + 1) begin
+                         if (write_valid_i[bypass_lane] &&
+                             (write_phys_i[(bypass_lane*PHYS_ADDR_WIDTH) +: PHYS_ADDR_WIDTH] ==
+                              read_phys_local[(read_port*PHYS_ADDR_WIDTH) +: PHYS_ADDR_WIDTH])) begin
+@@ -408,7 +414,7 @@
+             end
+             // Iterating low-to-high makes the highest lane deterministic.
+             // P0 is hardwired and out-of-range encoded addresses are ignored.
+-            for (write_lane = 0; write_lane < BE_WIDTH; write_lane = write_lane + 1) begin
++            for (write_lane = 0; write_lane < WRITE_WIDTH; write_lane = write_lane + 1) begin
+                 if (write_valid_i[write_lane] &&
+                     (write_phys_i[(write_lane*PHYS_ADDR_WIDTH) +: PHYS_ADDR_WIDTH] != 0) &&
+                     (write_phys_i[(write_lane*PHYS_ADDR_WIDTH) +: PHYS_ADDR_WIDTH] < PHYS_REGS)) begin
+--- a/rtl/backend/rv32_rob.v
++++ b/rtl/backend/rv32_rob.v
+@@ -9,6 +9,7 @@
+     parameter integer COMPLETION_COMMIT_BYPASS = 0,
+     parameter integer STORE_RETIRE_ADMISSION_BYPASS = 0,
+     parameter integer BE_WIDTH = `RV32IM_BE_WIDTH_DEFAULT,
++    parameter integer COMPLETION_WIDTH = BE_WIDTH,
+     parameter integer ROB_ENTRIES = `RV32IM_ROB_ENTRIES_DEFAULT,
+     parameter integer PHYS_REGS = `RV32IM_PHYS_REGS_DEFAULT,
+     parameter integer PHYS_ADDR_WIDTH = `RV32IM_PHYS_REG_ADDR_WIDTH_DEFAULT,
+@@ -84,14 +85,14 @@
+ 
+     input  wire [BE_WIDTH-1:0]           fast_store_valid_i,
+     input  wire [(BE_WIDTH*TAG_WIDTH)-1:0] fast_store_tag_i,
+-    input  wire [BE_WIDTH-1:0]           completion_valid_i,
+-    input  wire [(BE_WIDTH*TAG_WIDTH)-1:0] completion_tag_i,
+-    input  wire [(BE_WIDTH*32)-1:0]      completion_value_i,
+-    input  wire [BE_WIDTH-1:0]           completion_done_i,
+-    input  wire [BE_WIDTH-1:0]           completion_error_i,
+-    input  wire [(BE_WIDTH*32)-1:0]      completion_store_addr_i,
+-    input  wire [(BE_WIDTH*4)-1:0]       completion_store_mask_i,
+-    input  wire [(BE_WIDTH*32)-1:0]      completion_store_data_i,
++    input  wire [COMPLETION_WIDTH-1:0]           completion_valid_i,
++    input  wire [(COMPLETION_WIDTH*TAG_WIDTH)-1:0] completion_tag_i,
++    input  wire [(COMPLETION_WIDTH*32)-1:0]      completion_value_i,
++    input  wire [COMPLETION_WIDTH-1:0]           completion_done_i,
++    input  wire [COMPLETION_WIDTH-1:0]           completion_error_i,
++    input  wire [(COMPLETION_WIDTH*32)-1:0]      completion_store_addr_i,
++    input  wire [(COMPLETION_WIDTH*4)-1:0]       completion_store_mask_i,
++    input  wire [(COMPLETION_WIDTH*32)-1:0]      completion_store_data_i,
+ 
+     input  wire                         commit_ready_i,
+     output reg  [BE_WIDTH-1:0]           commit_valid_o,
+@@ -1090,7 +1091,7 @@
+             reg [TAG_WIDTH-1:0] tag;
+             always @* begin
+                 matched=0;error_match=0;value=0;tag=0;
+-                for(source=0;source<BE_WIDTH;source=source+1) begin
++                for(source=0;source<COMPLETION_WIDTH;source=source+1) begin
+                     tag=completion_tag_i[source*TAG_WIDTH +: TAG_WIDTH];
+                     if(completion_valid_i[source] && completion_done_i[source] && tag[VALID_LSB] &&
+                        tag[SLOT_LSB +: SLOT_WIDTH]==slot &&
+@@ -1283,9 +1284,9 @@
+     localparam integer COMPLETION_VALUE_LSB = COMPLETION_ADDRESS_LSB + 32*KEEP_ADDRESS;
+     localparam integer LOCAL_COMPLETION_DATA_WIDTH = COMPLETION_VALUE_LSB + 32*KEEP_VALUE;
+     localparam integer LOCAL_COMPLETION_WIDTH=3+TAG_WIDTH+LOCAL_COMPLETION_DATA_WIDTH;
+-    localparam integer LOCAL_COMPLETION_LEAVES=1<<$clog2(BE_WIDTH);
+-    wire [BE_WIDTH*LOCAL_COMPLETION_WIDTH-1:0] local_completion_input;
+-    wire [WRITE_DOMAINS*BE_WIDTH*LOCAL_COMPLETION_WIDTH-1:0] local_completion_domains;
++    localparam integer LOCAL_COMPLETION_LEAVES=1<<$clog2(COMPLETION_WIDTH);
++    wire [COMPLETION_WIDTH*LOCAL_COMPLETION_WIDTH-1:0] local_completion_input;
++    wire [WRITE_DOMAINS*COMPLETION_WIDTH*LOCAL_COMPLETION_WIDTH-1:0] local_completion_domains;
+     wire [2*ROB_ENTRIES-1:0] local_modes;
+     wire [WRITE_DOMAINS*3*SLOT_WIDTH-1:0] local_indexes;
+     wire [WRITE_DOMAINS*BE_WIDTH-1:0] local_commits;
+@@ -1322,7 +1323,7 @@
+     genvar command_row,command_lane,command_node;
+     generate
+     begin:g_local_row_commands
+-        for(command_lane=0;command_lane<BE_WIDTH;command_lane=command_lane+1) begin:g_input
++        for(command_lane=0;command_lane<COMPLETION_WIDTH;command_lane=command_lane+1) begin:g_input
+             wire mmio=(completion_store_addr_i[command_lane*32 +: 32]==32'h80000000) &&
+                 (completion_store_mask_i[command_lane*4 +: 4]==4'hf);
+             wire [LOCAL_COMPLETION_DATA_WIDTH-1:0] compact_data;
+@@ -1339,7 +1340,7 @@
+                 completion_valid_i[command_lane],completion_done_i[command_lane],
+                 completion_error_i[command_lane],completion_tag_i[command_lane*TAG_WIDTH +: TAG_WIDTH],compact_data};
+         end
+-        rv32_frequency_control_tree #(.WIDTH(BE_WIDTH*LOCAL_COMPLETION_WIDTH),.LEAVES(WRITE_DOMAINS)) completion_tree (
++        rv32_frequency_control_tree #(.WIDTH(COMPLETION_WIDTH*LOCAL_COMPLETION_WIDTH),.LEAVES(WRITE_DOMAINS)) completion_tree (
+             .signal_i(local_completion_input),.views_o(local_completion_domains));
+         rv32_frequency_control_tree #(.WIDTH(2),.LEAVES(ROB_ENTRIES)) mode_tree (
+             .signal_i({recovery_domains[5],reset_i}),.views_o(local_modes));
+@@ -1378,23 +1379,24 @@
+                     .events_i(allocation_matches),.values_i(allocation_payload),.write_o(row_allocate),.value_o(allocation));
+             end
+             wire allocate = normal && row_allocate;
+-            wire [BE_WIDTH-1:0] completion_match,completion_grant,completion_errors,retire_match;
++            wire [COMPLETION_WIDTH-1:0] completion_match,completion_grant,completion_errors;
++            wire [BE_WIDTH-1:0] retire_match;
+             wire [LOCAL_COMPLETION_DATA_WIDTH-1:0] completion_mux [1:2*LOCAL_COMPLETION_LEAVES-1];
+             for(command_lane=0;command_lane<LOCAL_COMPLETION_LEAVES;command_lane=command_lane+1) begin:g_complete
+-                if(command_lane<BE_WIDTH) begin:g_present
++                if(command_lane<COMPLETION_WIDTH) begin:g_present
+                     wire c_valid,c_done,c_error;
+                     wire [TAG_WIDTH-1:0] c_tag;
+                     wire [LOCAL_COMPLETION_DATA_WIDTH-1:0] c_data;
+                     wire [(LOCAL_COMPLETION_DATA_WIDTH+15)/16-1:0] c_select;
+                     assign {c_valid,c_done,c_error,c_tag,c_data}=
+-                        local_completion_domains[(DOMAIN*BE_WIDTH+command_lane)*LOCAL_COMPLETION_WIDTH +: LOCAL_COMPLETION_WIDTH];
++                        local_completion_domains[(DOMAIN*COMPLETION_WIDTH+command_lane)*LOCAL_COMPLETION_WIDTH +: LOCAL_COMPLETION_WIDTH];
+                     assign completion_match[command_lane]=!row_reset && c_valid && c_done &&
+                         tag_matches(c_tag,command_row) && (!row_recovery || row_age<=row_branch_age);
+-                    if(command_lane==BE_WIDTH-1) begin:g_last
++                    if(command_lane==COMPLETION_WIDTH-1) begin:g_last
+                         assign completion_grant[command_lane]=completion_match[command_lane];
+                     end else begin:g_priority
+                         assign completion_grant[command_lane]=completion_match[command_lane] &&
+-                            !(|completion_match[BE_WIDTH-1:command_lane+1]);
++                            !(|completion_match[COMPLETION_WIDTH-1:command_lane+1]);
+                     end
+                     assign completion_errors[command_lane]=completion_match[command_lane] && c_error;
+                     rv32_frequency_control_tree #(.LEAVES((LOCAL_COMPLETION_DATA_WIDTH+15)/16)) select_tree (
+@@ -1406,13 +1408,15 @@
+                         assign completion_mux[LOCAL_COMPLETION_LEAVES+command_lane][LOW +: BITS]=
+                             {BITS{c_select[completion_word]}} & c_data[LOW +: BITS];
+                     end
+-                    wire [31:0] commit_offset=32'(row_commit_head)+command_lane;
+-                    wire [31:0] local_commit_slot=(commit_offset>=ROB_ENTRIES)?commit_offset-ROB_ENTRIES:commit_offset;
+-                    assign retire_match[command_lane]=normal &&
+-                        local_commits[DOMAIN*BE_WIDTH+command_lane] && local_commit_slot==command_row;
+                 end else begin:g_padding
+                     assign completion_mux[LOCAL_COMPLETION_LEAVES+command_lane]=0;
+                 end
++            end
++            for(genvar retire_lane=0;retire_lane<BE_WIDTH;retire_lane=retire_lane+1) begin:g_retire
++                    wire [31:0] commit_offset=32'(row_commit_head)+retire_lane;
++                    wire [31:0] local_commit_slot=(commit_offset>=ROB_ENTRIES)?commit_offset-ROB_ENTRIES:commit_offset;
++                    assign retire_match[retire_lane]=normal &&
++                        local_commits[DOMAIN*BE_WIDTH+retire_lane] && local_commit_slot==command_row;
+             end
+             for(command_node=1;command_node<LOCAL_COMPLETION_LEAVES;command_node=command_node+1) begin:g_or
+                 assign completion_mux[command_node]=completion_mux[2*command_node] | completion_mux[2*command_node+1];

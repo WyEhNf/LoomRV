@@ -1,0 +1,12 @@
+{
+  "command": [
+    "E:\\Verilog_cpu\\.deps\\oss-cad-suite-install\\oss-cad-suite\\bin\\vvp.exe",
+    "-N",
+    "F:\\CPU2026CourseRuns\\cdb4-ablation-2026-12-09\\unit\\cdb2.vvp"
+  ],
+  "cwd": "E:\\Verilog_cpu\\reports\\cdb4-ablation-2026-12-09\\snapshot",
+  "start": "2026-12-09T20:11:28+08:00",
+  "end": "2026-12-09T20:11:29+08:00",
+  "elapsed_s": 1.334,
+  "exit_code": 0
+}
