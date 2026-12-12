@@ -22,9 +22,6 @@ module rv32_completion_direct_tb #(
     wire [BE_WIDTH*6-1:0] out_phys;
     wire [BE_WIDTH*32-1:0] out_value, out_addr, out_target, out_data;
     wire [BE_WIDTH-1:0] prf_valid, rob_valid, wake_valid;
-    wire [7:0] entry_valid;
-    wire [127:0] entry_tag;
-    wire [3:0] occupancy;
     reg [SOURCES-1:0] handshakes, seen;
     reg [BE_WIDTH-1:0] stalled;
     reg [156:0] stalled_packet [0:BE_WIDTH-1];
@@ -38,10 +35,9 @@ module rv32_completion_direct_tb #(
 
     rv32_completion_network #(
         .BE_WIDTH(BE_WIDTH), .CDB_WIDTH(CDB_WIDTH), .SOURCES(SOURCES),
-        .FIFO_DEPTH(8), .TAG_WIDTH(16), .PHYS_ADDR_WIDTH(6), .BYPASS(2)
+        .TAG_WIDTH(16), .PHYS_ADDR_WIDTH(6)
     ) dut (
         .clk_i(clk), .reset_i(reset), .flush_i(flush),
-        .kill_valid_i(1'b0), .kill_mask_i(8'b0),
         .producer_valid_i(valid), .producer_ready_o(accepted),
         .producer_tag_i(tag), .producer_phys_rd_i(phys),
         .producer_value_i(value), .producer_addr_i(addr),
@@ -58,8 +54,7 @@ module rv32_completion_direct_tb #(
         .cdb_is_branch_o(out_branch), .cdb_branch_taken_o(out_taken),
         .cdb_redirect_valid_o(out_redirect), .cdb_is_memory_o(out_memory),
         .cdb_is_load_o(out_load), .prf_write_valid_o(prf_valid),
-        .rob_ready_valid_o(rob_valid), .wakeup_valid_o(wake_valid),
-        .entry_valid_o(entry_valid), .entry_tag_o(entry_tag), .occupancy_o(occupancy)
+        .rob_ready_valid_o(rob_valid), .wakeup_valid_o(wake_valid)
     );
 
     function eligible;
@@ -109,8 +104,6 @@ module rv32_completion_direct_tb #(
 
     task check_outputs;
         begin
-            if (occupancy !== 0 || entry_valid !== 0 || entry_tag !== 0)
-                $fatal(1, "Direct mode fabricated completion FIFO storage");
             if (prf_valid !== (out_valid & out_rd) || rob_valid !== out_valid ||
                 wake_valid !== (out_valid & out_rd)) $fatal(1, "Completion sideband mismatch");
             seen = 0; eligible_count = 0; granted_count = 0;

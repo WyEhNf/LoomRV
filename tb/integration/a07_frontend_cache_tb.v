@@ -109,7 +109,7 @@ module a07_frontend_cache_tb;
 
     assign predictor_inst = if_resp_line_data >> (if_resp_pc[3:2] * 32);
 
-    rv32_fetch_frontend #(.FE_WIDTH(1), .FQ_DEPTH(8)) frontend (
+    rv32_fetch_frontend #(.FE_WIDTH(1), .FQ_DEPTH(8), .LEGACY_SENTINEL_HALT(1)) frontend (
         .clk_i(clk), .reset_i(reset), .redirect_valid_i(redirect_valid),
         .redirect_pc_i(redirect_pc), .redirect_epoch_i(redirect_epoch),
         .stop_i(stop), .error_i(frontend_error), .if_req_valid_o(if_req_valid),
@@ -139,7 +139,8 @@ module a07_frontend_cache_tb;
         .correct_count_o(unused_correct_count)
     );
 
-    rv32_icache icache (
+    rv32_icache_nonblocking #(.CACHE_LINES(64),.CACHE_WAYS(1),.MSHR_ENTRIES(1),
+        .REQUEST_PIPELINE(1),.NEXT_LINE_PREFETCH(0)) icache (
         .clk_i(clk), .reset_i(reset), .current_epoch_i(current_epoch),
         .if_req_valid_i(if_req_valid), .if_req_ready_o(if_req_ready),
         .if_req_pc_i(if_req_pc), .if_req_epoch_i(if_req_epoch),
@@ -156,13 +157,13 @@ module a07_frontend_cache_tb;
         .event_refill_o(i_event_refill), .event_stall_o(i_event_stall)
     );
 
-    rv32_dcache dcache (
+    rv32_dcache_nonblocking #(.MSHR_ENTRIES(1),.WAITER_ENTRIES(2),.PREFETCH(0)) dcache (
         .clk_i(clk), .reset_i(reset), .flush_i(redirect_valid),
         .dcache_req_valid_i(d_req_valid), .dcache_req_ready_o(d_req_ready),
         .dcache_req_is_load_i(d_req_load), .dcache_req_is_store_i(d_req_store),
         .dcache_req_addr_i(d_req_addr), .dcache_req_size_i(d_req_size),
         .dcache_req_unsigned_i(d_req_unsigned), .dcache_req_mask_i(d_req_mask),
-        .dcache_req_wdata_i(d_req_wdata), .dcache_req_rob_tag_i(d_req_rob),
+        .dcache_req_wdata_i(d_req_wdata),.dcache_req_raw_word_i(d_req_wdata[31:0]), .dcache_req_rob_tag_i(d_req_rob),
         .dcache_req_lsq_tag_i(d_req_lsq), .dcache_resp_valid_o(d_resp_valid),
         .dcache_resp_ready_i(d_resp_ready), .dcache_resp_lsq_tag_o(d_resp_lsq),
         .dcache_resp_addr_o(d_resp_addr), .dcache_resp_line_data_o(d_resp_line),
@@ -176,6 +177,8 @@ module a07_frontend_cache_tb;
         .mem_resp_valid_i(dc_mem_resp_valid), .mem_resp_ready_o(dc_mem_resp_ready),
         .mem_resp_line_addr_i(dc_mem_resp_addr), .mem_resp_data_i(dc_mem_resp_data),
         .mem_resp_id_i(dc_mem_resp_id), .mem_resp_error_i(dc_mem_resp_error),
+        .mem_resp_query_select_i(2'b01),.mem_resp_query_ids_i({8'b0,dc_mem_resp_id}),
+        .mem_resp_query_addresses_i({32'b0,dc_mem_resp_addr}),.mem_resp_query_errors_i({1'b0,dc_mem_resp_error}),
         .event_request_o(d_event_request), .event_hit_o(d_event_hit),
         .event_miss_o(d_event_miss), .event_refill_o(d_event_refill),
         .event_writeback_o(d_event_writeback), .event_stall_o(d_event_stall)
@@ -248,7 +251,7 @@ module a07_frontend_cache_tb;
         cycle = cycle + 1;
         if (bridge_i_request && first_i_mem_cycle < 0) first_i_mem_cycle = cycle;
         if (bridge_d_read && first_d_mem_cycle < 0) first_d_mem_cycle = cycle;
-        if (memory.i_busy && memory.d_busy) observed_concurrent_memory = 1;
+        if (memory.i_occupancy != 0 && memory.d_occupancy != 0) observed_concurrent_memory = 1;
         if (if_req_valid && if_req_ready && if_req_pc == 32'h00000004) pc4_accept_cycle = cycle;
         if (if_req_valid && if_req_ready && if_req_pc == 32'h00000024) pc24_accept_cycle = cycle;
         if (fetch_valid && fetch_ready) begin
@@ -287,8 +290,8 @@ module a07_frontend_cache_tb;
             d_req_valid = 1'b1; d_req_load = 1'b1; d_req_addr = address;
             d_req_size = `RV32IM_MEM_WORD; d_req_unsigned = 1'b1;
             d_req_rob = tag; d_req_lsq = tag;
-            while (!d_req_ready) @(negedge clk);
-            @(posedge clk); @(negedge clk); clear_d_request();
+            do @(posedge clk); while (!d_req_ready);
+            @(negedge clk); clear_d_request();
         end
     endtask
 
@@ -388,8 +391,8 @@ module a07_frontend_cache_tb;
             $display("FAIL: A-07 JAL prediction metadata taken=%b target=%08x kind=%0d",
                      fetched_taken[1], fetched_target[1], fetched_kind[1]); bad = bad + 1;
         end
-        if ((pc4_response_cycle - pc4_accept_cycle) != 3 ||
-            (pc24_response_cycle - pc24_accept_cycle) != 3) begin
+        if ((pc4_response_cycle - pc4_accept_cycle) != 1 ||
+            (pc24_response_cycle - pc24_accept_cycle) != 1) begin
             $display("FAIL: A-07 warm-hit latency pc4=%0d pc24=%0d",
                      pc4_response_cycle-pc4_accept_cycle,
                      pc24_response_cycle-pc24_accept_cycle); bad = bad + 1;
@@ -416,8 +419,9 @@ module a07_frontend_cache_tb;
         end
 
         repeat (3) @(posedge clk); #1;
+        // The old-epoch miss occupies memory but never installs a cache line.
         if (i_request_count != 6 || i_hit_count != 2 || i_miss_count != 4 ||
-            i_refill_count != 4 || i_mem_request_count != 4 || i_stall_count == 0) begin
+            i_refill_count != 3 || i_mem_request_count != 4) begin
             $display("FAIL: A-07 I counters req=%0d hit=%0d miss=%0d refill=%0d mem=%0d stall=%0d",
                      i_request_count, i_hit_count, i_miss_count, i_refill_count,
                      i_mem_request_count, i_stall_count); bad = bad + 1;

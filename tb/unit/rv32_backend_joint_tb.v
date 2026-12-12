@@ -4,7 +4,6 @@
 module rv32_backend_joint_tb #(
     parameter integer BE_WIDTH = 1,
     parameter integer STORE_BUFFERED_RETIRE = 0,
-    parameter integer COMPLETION_BYPASS = 0,
     parameter integer LSQ_STORE_ADMISSION_BYPASS = 0,
     parameter integer PREDICTOR_META = 0,
     parameter integer ASAP7_FANOUT_BUFFERS = 0,
@@ -188,7 +187,7 @@ module rv32_backend_joint_tb #(
     end
 
     assign req_ready = 1'b1;
-    rv32_backend_joint #(.BE_WIDTH(BE_WIDTH), .PHYS_REGS(64), .ROB_ENTRIES(8), .RS_ENTRIES(4), .LSQ_ENTRIES(4), .LSQ_STORE_ADMISSION_BYPASS(LSQ_STORE_ADMISSION_BYPASS), .PREDICTOR_META(PREDICTOR_META), .ASAP7_FANOUT_BUFFERS(ASAP7_FANOUT_BUFFERS), .ROB_CONTROL_REGISTER_BANKS(ROB_CONTROL_REGISTER_BANKS), .CHECKPOINT_IMPL(CHECKPOINT_IMPL), .RAT_RECOVERY_IMPL(RAT_RECOVERY_IMPL), .EARLY_STORE_ADDRESS(EARLY_STORE_ADDRESS), .RS_ISSUE_METADATA(RS_ISSUE_METADATA), .STORE_BUFFERED_RETIRE(STORE_BUFFERED_RETIRE), .COMPLETION_BYPASS(COMPLETION_BYPASS), .TAG_WIDTH(TAGW)) dut (
+    rv32_backend_joint #(.BE_WIDTH(BE_WIDTH), .PHYS_REGS(64), .ROB_ENTRIES(8), .RS_ENTRIES(4), .LSQ_ENTRIES(4), .LSQ_STORE_ADMISSION_BYPASS(LSQ_STORE_ADMISSION_BYPASS), .PREDICTOR_META(PREDICTOR_META), .ASAP7_FANOUT_BUFFERS(ASAP7_FANOUT_BUFFERS), .ROB_CONTROL_REGISTER_BANKS(ROB_CONTROL_REGISTER_BANKS), .CHECKPOINT_IMPL(CHECKPOINT_IMPL), .RAT_RECOVERY_IMPL(RAT_RECOVERY_IMPL), .EARLY_STORE_ADDRESS(EARLY_STORE_ADDRESS), .RS_ISSUE_METADATA(RS_ISSUE_METADATA), .STORE_BUFFERED_RETIRE(STORE_BUFFERED_RETIRE), .TAG_WIDTH(TAGW)) dut (
         .trace_pred_metadata_i(metadata_for_pc(trace_pc)), .branch_feedback_valid_o(feedback_valid),
         .branch_feedback_metadata_o(feedback_metadata), .branch_recovery_history_o(recovery_history),
         .clk_i(clk), .reset_i(reset), .flush_i(flush), .trace_valid_i(trace_valid), .trace_ready_o(trace_ready), .trace_pc_i(trace_pc), .trace_inst_i(trace_inst), .trace_op_i(trace_op), .trace_imm_i(trace_imm), .trace_rd_i(trace_rd), .trace_rs1_i(trace_rs1), .trace_rs2_i(trace_rs2), .trace_rd_we_i(trace_rd_we), .trace_rs1_used_i(trace_rs1_used), .trace_rs2_used_i(trace_rs2_used), .trace_is_load_i(trace_load), .trace_is_store_i(trace_store), .trace_is_branch_i(trace_branch), .trace_is_halt_i(trace_halt), .trace_is_error_i(trace_error), .trace_mem_size_i(trace_size), .trace_mem_unsigned_i(trace_unsigned), .trace_store_data_i(trace_store_data), .trace_pred_taken_i(trace_pred_taken), .trace_pred_target_i(trace_pred_target), .trace_pred_kind_i(trace_pred_kind), .dcache_req_valid_o(req_valid), .dcache_req_ready_i(req_ready), .dcache_req_is_load_o(req_load), .dcache_req_is_store_o(req_store), .dcache_req_addr_o(req_addr), .dcache_req_size_o(req_size), .dcache_req_unsigned_o(req_unsigned), .dcache_req_mask_o(req_mask), .dcache_req_wdata_o(req_wdata), .dcache_req_rob_tag_o(req_rob_tag), .dcache_req_lsq_tag_o(req_lsq_tag), .dcache_resp_valid_i(resp_valid), .dcache_resp_ready_o(), .dcache_resp_lsq_tag_i(resp_lsq_tag), .dcache_resp_addr_i(resp_addr), .dcache_resp_line_data_i(resp_line), .dcache_resp_word_data_i(resp_word), .dcache_resp_line_valid_i(resp_line_valid), .dcache_resp_error_i(resp_error), .dcache_store_ack_valid_i(store_ack_valid), .dcache_store_ack_lsq_tag_i(store_ack_lsq_tag), .dcache_store_ack_error_i(store_ack_error), .commit_ready_i(commit_ready), .commit_valid_o(commit_valid_all), .commit_pc_o(commit_pc_all), .commit_inst_o(commit_inst), .commit_rd_o(commit_rd), .commit_rd_we_o(commit_rd_we_all), .commit_value_o(commit_value_all), .commit_is_store_o(commit_store), .commit_store_addr_o(commit_store_addr), .commit_store_mask_o(commit_store_mask), .commit_store_data_o(commit_store_data), .commit_tag_o(commit_tag), .redirect_valid_o(redirect_valid), .redirect_pc_o(redirect_pc), .halted_o(halted), .error_o(error), .return_value_o(return_value)
@@ -247,9 +246,7 @@ module rv32_backend_joint_tb #(
             redirect_seen <= 1'b1;
             redirect_pc_seen <= redirect_pc;
         end
-        if (dut.mdu_completion_valid && dut.lsq_load_complete_valid &&
-            ((COMPLETION_BYPASS == 2) ||
-             (dut.mdu_completion_ready && dut.lsq_load_complete_ready)))
+        if (dut.mdu_completion_valid && dut.lsq_load_complete_valid)
             completion_collision_seen <= 1'b1;
     end
 
@@ -308,20 +305,14 @@ module rv32_backend_joint_tb #(
             // Hold the multiplier result for one edge while the delayed load
             // response enters the LSQ.  This creates simultaneous producer
             // handshakes independent of the multiplier's pipeline depth.
-            if (COMPLETION_BYPASS == 2) begin
-                // Block the actual shared completion handshake, not only
-                // the MDU's private ready input. A direct CDB must never
-                // publish a result that its producer has not relinquished.
-                force dut.cdb_ready = 0;
-                while (!dut.mdu_completion_valid) begin @(posedge clk); #1; end
-            end else force dut.mdu_completion_ready = 1'b0;
+            force dut.cdb_ready = 0;
+            while (!dut.mdu_completion_valid) begin @(posedge clk); #1; end
             @(negedge clk);
             resp_valid=1'b1; resp_error=inject_load_error; resp_lsq_tag=held_load_lsq_tag;
             resp_addr=held_load_addr; resp_line_valid=1'b1; resp_line=held_load_line; resp_word=held_load_word;
             held_load_valid=1'b0;
             @(posedge clk); #1;
-            if (COMPLETION_BYPASS == 2) release dut.cdb_ready;
-            else release dut.mdu_completion_ready;
+            release dut.cdb_ready;
         end
     endtask
 

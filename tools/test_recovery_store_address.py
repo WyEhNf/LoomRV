@@ -43,11 +43,11 @@ def main():
     iverilog, vvp = suite / 'bin/iverilog.exe', suite / 'bin/vvp.exe'
     hashes[str(iverilog)], hashes[str(vvp)] = sha(iverilog), sha(vvp)
     configurations = [dict(BE_WIDTH=w, CHECKPOINT_IMPL=1, RAT_RECOVERY_IMPL=r, EARLY_STORE_ADDRESS=e,
-                           COMPLETION_BYPASS=c, STORE_BUFFERED_RETIRE=s, PREDICTOR_META=m)
+                           STORE_BUFFERED_RETIRE=s, PREDICTOR_META=m)
                       for w in (1, 2, 4) for r in (0, 1) for e in (0, 1, 2)
-                      for c in (0, 2) for s in (0, 1) for m in (0, 1)]
+                      for s in (0, 1) for m in (0, 1)]
     configurations += [dict(BE_WIDTH=w, CHECKPOINT_IMPL=0, RAT_RECOVERY_IMPL=1, EARLY_STORE_ADDRESS=e,
-                            COMPLETION_BYPASS=0, STORE_BUFFERED_RETIRE=s, PREDICTOR_META=0)
+                            STORE_BUFFERED_RETIRE=s, PREDICTOR_META=0)
                        for w in (1, 2, 4) for e in (0, 1, 2) for s in (0, 1)]
     results = []
     for config in configurations:

@@ -20,23 +20,20 @@ try {
             $result | Tee-Object -FilePath (Join-Path $Outdir "$case.log")
             if ($LASTEXITCODE -ne 0 -or $result -match 'FAIL|ERROR|FATAL' -or
                 -not ($result -match '^PASS: B-08')) { throw "Regression failed: $case" }
-            foreach ($completion in @(0, 2)) {
-                foreach ($postedStore in @(0, 1)) {
-                    $case = "backend_be${be}_admit${bypass}_cpl${completion}_store${postedStore}"
-                    $image = Join-Path $Outdir "$case.vvp"
-                    & iverilog.exe -g2012 -I rtl -s rv32_backend_joint_tb `
-                        -P "rv32_backend_joint_tb.BE_WIDTH=$be" `
-                        -P "rv32_backend_joint_tb.LSQ_STORE_ADMISSION_BYPASS=$bypass" `
-                        -P "rv32_backend_joint_tb.COMPLETION_BYPASS=$completion" `
-                        -P "rv32_backend_joint_tb.STORE_BUFFERED_RETIRE=$postedStore" -o $image `
-                        -c rtl/filelist.f .deps/RISC-V-CPU-2026/scripts/ram/sram_fakeram.sv `
-                        tb/unit/rv32_backend_joint_tb.v 2> (Join-Path $Outdir "$case.compile.log")
-                    if ($LASTEXITCODE -ne 0) { throw "Compile failed: $case" }
-                    $result = & vvp.exe -N $image
-                    $result | Tee-Object -FilePath (Join-Path $Outdir "$case.log")
-                    if ($LASTEXITCODE -ne 0 -or $result -match 'FAIL|ERROR|FATAL' -or
-                        -not ($result -match '^PASS: B-09')) { throw "Regression failed: $case" }
-                }
+            foreach ($postedStore in @(0, 1)) {
+                $case = "backend_be${be}_admit${bypass}_store${postedStore}"
+                $image = Join-Path $Outdir "$case.vvp"
+                & iverilog.exe -g2012 -I rtl -s rv32_backend_joint_tb `
+                    -P "rv32_backend_joint_tb.BE_WIDTH=$be" `
+                    -P "rv32_backend_joint_tb.LSQ_STORE_ADMISSION_BYPASS=$bypass" `
+                    -P "rv32_backend_joint_tb.STORE_BUFFERED_RETIRE=$postedStore" -o $image `
+                    -c rtl/filelist.f .deps/RISC-V-CPU-2026/scripts/ram/sram_fakeram.sv `
+                    tb/unit/rv32_backend_joint_tb.v 2> (Join-Path $Outdir "$case.compile.log")
+                if ($LASTEXITCODE -ne 0) { throw "Compile failed: $case" }
+                $result = & vvp.exe -N $image
+                $result | Tee-Object -FilePath (Join-Path $Outdir "$case.log")
+                if ($LASTEXITCODE -ne 0 -or $result -match 'FAIL|ERROR|FATAL' -or
+                    -not ($result -match '^PASS: B-09')) { throw "Regression failed: $case" }
             }
         }
     }

@@ -48,18 +48,18 @@ def main():
     iv,vv = [suite/'bin'/name for name in ('iverilog.exe','vvp.exe')]
     inputs[str(iv)],inputs[str(vv)] = sha(iv),sha(vv)
     configurations = [dict(BE_WIDTH=w,CHECKPOINT_IMPL=1,RAT_RECOVERY_IMPL=r,EARLY_STORE_ADDRESS=e,
-        COMPLETION_BYPASS=c,STORE_BUFFERED_RETIRE=s,PREDICTOR_META=p,RS_ISSUE_METADATA=m)
-        for w in (1,2,4) for r in (0,1) for e in (0,1,2) for c in (0,2)
+        STORE_BUFFERED_RETIRE=s,PREDICTOR_META=p,RS_ISSUE_METADATA=m)
+        for w in (1,2,4) for r in (0,1) for e in (0,1,2)
         for s in (0,1) for p in (0,1) for m in (0,1)]
     configurations += [dict(BE_WIDTH=w,CHECKPOINT_IMPL=0,RAT_RECOVERY_IMPL=1,EARLY_STORE_ADDRESS=e,
-        COMPLETION_BYPASS=0,STORE_BUFFERED_RETIRE=s,PREDICTOR_META=0,RS_ISSUE_METADATA=m)
+        STORE_BUFFERED_RETIRE=s,PREDICTOR_META=0,RS_ISSUE_METADATA=m)
         for w in (1,2,4) for e in (0,1,2) for s in (0,1) for m in (0,1)]
     configurations += [dict(BE_WIDTH=w,CHECKPOINT_IMPL=1,RAT_RECOVERY_IMPL=1,EARLY_STORE_ADDRESS=e,
-        COMPLETION_BYPASS=0,STORE_BUFFERED_RETIRE=0,PREDICTOR_META=0,RS_ISSUE_METADATA=m,
+        STORE_BUFFERED_RETIRE=0,PREDICTOR_META=0,RS_ISSUE_METADATA=m,
         SHARED_ADDRESS_DIRECTED=1) for w in (1,2,4) for e in (0,1,2) for m in (0,1)]
     if args.smoke:
         configurations = [dict(BE_WIDTH=w,CHECKPOINT_IMPL=1,RAT_RECOVERY_IMPL=1,
-            EARLY_STORE_ADDRESS=2,COMPLETION_BYPASS=0,STORE_BUFFERED_RETIRE=0,
+            EARLY_STORE_ADDRESS=2,STORE_BUFFERED_RETIRE=0,
             PREDICTOR_META=1,RS_ISSUE_METADATA=m,SHARED_ADDRESS_DIRECTED=1)
             for w in (1,2,4) for m in (0,1)]
     results = []

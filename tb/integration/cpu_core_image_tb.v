@@ -14,8 +14,6 @@ module cpu_core_image_tb #(
     parameter integer CDB_WIDTH = (BE_WIDTH < 2) ? BE_WIDTH : 2,
     parameter integer ENABLE_CACHE_STATS = 0,
     parameter integer ENABLE_CACHES = 1,
-    parameter integer ICACHE_FAST_HIT = 1,
-    parameter integer ICACHE_COMBINATIONAL_HIT = 0,
     parameter integer ICACHE_PREFETCH = 1,
     parameter integer ICACHE_MSHRS = 8,
     parameter integer ICACHE_LINES = 64,
@@ -32,16 +30,11 @@ module cpu_core_image_tb #(
     parameter integer D_MEMORY_OUTSTANDING = 4,
     parameter integer ENABLE_PREDICTOR = 1,
     parameter integer FETCH_QUEUE_DEPTH = 16,
-    parameter integer MUL_IMPL = 0,
     parameter integer SHIFT_IMPL = 0,
     parameter integer PHYS_TAG_IMPL = 0,
     parameter integer CHECKPOINT_IMPL = 0,
     parameter integer STORE_BUFFERED_RETIRE = 1,
-    parameter integer COMPLETION_BYPASS = 0,
-    parameter integer SERIAL_BACKEND = 0,
-    parameter integer GENERATION_WIDTH = `RV32IM_ROB_GENERATION_WIDTH,
-    parameter integer COMPLETION_DEPTH = (BE_WIDTH <= 1) ? 4 :
-                                         ((BE_WIDTH == 2) ? 8 : 16)
+    parameter integer GENERATION_WIDTH = `RV32IM_ROB_GENERATION_WIDTH
 );
     reg clk;
     reg reset;
@@ -100,8 +93,6 @@ module cpu_core_image_tb #(
         .CDB_WIDTH(CDB_WIDTH),
         .ENABLE_CACHE_STATS(ENABLE_CACHE_STATS),
         .ENABLE_CACHES(ENABLE_CACHES),
-        .ICACHE_FAST_HIT(ICACHE_FAST_HIT),
-        .ICACHE_COMBINATIONAL_HIT(ICACHE_COMBINATIONAL_HIT),
         .ICACHE_PREFETCH(ICACHE_PREFETCH),
         .ICACHE_MSHRS(ICACHE_MSHRS),
         .ICACHE_LINES(ICACHE_LINES),
@@ -115,15 +106,11 @@ module cpu_core_image_tb #(
         .LEGACY_SENTINEL_HALT(LEGACY_SENTINEL_HALT),
         .ENABLE_PREDICTOR(ENABLE_PREDICTOR),
         .FETCH_QUEUE_DEPTH(FETCH_QUEUE_DEPTH),
-        .MUL_IMPL(MUL_IMPL),
         .SHIFT_IMPL(SHIFT_IMPL),
         .PHYS_TAG_IMPL(PHYS_TAG_IMPL),
         .CHECKPOINT_IMPL(CHECKPOINT_IMPL),
         .STORE_BUFFERED_RETIRE(STORE_BUFFERED_RETIRE),
-        .COMPLETION_BYPASS(COMPLETION_BYPASS),
-        .SERIAL_BACKEND(SERIAL_BACKEND),
-        .GENERATION_WIDTH(GENERATION_WIDTH),
-        .COMPLETION_DEPTH(COMPLETION_DEPTH)
+        .GENERATION_WIDTH(GENERATION_WIDTH)
     ) dut (
         .clk(clk), .reset(reset), .halted(halted), .error(error),
         .return_value(return_value), .cycles(cycles), .instret(instret),
@@ -133,6 +120,7 @@ module cpu_core_image_tb #(
         .mem_i_resp_line_addr(mem_i_resp_line_addr), .mem_i_resp_data(mem_i_resp_data),
         .mem_i_resp_id(mem_i_resp_id), .mem_i_resp_error(mem_i_resp_error),
         .mem_d_req_valid(mem_d_req_valid), .mem_d_req_ready(mem_d_req_ready),
+        .mem_d_write_capacity_ready(mem_d_req_ready),
         .mem_d_req_write(mem_d_req_write), .mem_d_req_line_addr(mem_d_req_line_addr),
         .mem_d_req_wdata(mem_d_req_wdata), .mem_d_req_wmask(mem_d_req_wmask),
         .mem_d_req_id(mem_d_req_id), .mem_d_resp_valid(mem_d_resp_valid),
@@ -242,15 +230,12 @@ module cpu_core_image_tb #(
                      dut.perf_lsq_occupancy, dut.perf_issue_valid,
                      dut.perf_branch_pending,
                      dut.g_ooo_backend.backend.branch_pending_tag,
-                     dut.g_ooo_backend.backend.rob_recovery_accept,
+                     dut.g_ooo_backend.backend.rob_recovery_accept_source,
                      dut.perf_mdu_busy,
                      dut.commit_valid, dut.redirect_valid);
-            $display("STATE_ROB: head=%0d tail=%0d completion_head=%0d completion_tail=%0d completion_count=%0d",
+            $display("STATE_ROB: head=%0d tail=%0d",
                      dut.g_ooo_backend.backend.rob.head_reg,
-                     dut.g_ooo_backend.backend.rob.tail_reg,
-                     dut.g_ooo_backend.backend.completion.head_reg,
-                     dut.g_ooo_backend.backend.completion.tail_reg,
-                     dut.g_ooo_backend.backend.completion.count_reg);
+                     dut.g_ooo_backend.backend.rob.tail_reg);
             $display("STATE_RENAME: rat_x1=%0d free=%b ready=%b producer_tag=%04x free_count=%0d",
                      dut.g_ooo_backend.backend.rename.rat[1],
                      dut.g_ooo_backend.backend.rename.free_bitmap[
@@ -339,7 +324,7 @@ module cpu_core_image_tb #(
         $finish(finish_code);
     end
 
-    generate if (SERIAL_BACKEND == 0) begin : g_lsq_integrity_check
+    generate begin : g_lsq_integrity_check
         integer live_count, offset, slot_index;
         reg ring_error;
         reg previous_recovery;
@@ -371,7 +356,7 @@ module cpu_core_image_tb #(
                     $finish(1);
                 end
             end
-            previous_recovery <= dut.g_ooo_backend.backend.rob_recovery_accept;
+            previous_recovery <= dut.g_ooo_backend.backend.rob_recovery_accept_source;
             previous_recovery_tag <= dut.g_ooo_backend.backend.branch_pending_tag;
         end
     end endgenerate

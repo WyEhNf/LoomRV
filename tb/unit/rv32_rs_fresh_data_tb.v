@@ -28,7 +28,7 @@ module rv32_rs_fresh_data_case #(parameter integer W=1)(output reg done=0);
     for(genvar version=0;version<2;version=version+1) begin:g_version
         rv32_reservation_station #(.BE_WIDTH(W),.ENTRIES(E),.TAG_WIDTH(TW),.SOURCE_TAG_WIDTH(TW),
             .PHYS_ADDR_WIDTH(PW),.WAKE_WIDTH(W),.METADATA_WIDTH(MW),.AGE_WIDTH(8),.AGE_ORDER_MATRIX(2),
-            .ALLOC_STATIC_WRITE(1),.LOCAL_PAYLOAD_ROWS(1),.RELEASE_CREDITS(0),.ALLOC_EMPTY_BYPASS(1),
+            .ALLOC_STATIC_WRITE(1),.RELEASE_CREDITS(0),.ALLOC_EMPTY_BYPASS(1),
             .FRESH_DEFAULT_LANE_DATA(version),.ISSUE_RECOVERY_QUALIFICATION(1),.ISSUE_RECOVERY_CANCEL(1)) dut (
             .clk_i(clk),.reset_i(reset),.alloc_valid_i(alloc),.alloc_op_i(op),.alloc_pc_i(pc),
             .alloc_rob_tag_i(tag),.alloc_target_live_i(alloc),.alloc_phys_rd_i(phys),

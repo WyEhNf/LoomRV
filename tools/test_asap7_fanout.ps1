@@ -23,20 +23,17 @@ try {
                     '-P', "rv32_rob_tb.ASAP7_FANOUT_BUFFERS=$buffers")
             }
         }
-        foreach ($completion in @(0,2)) {
-            foreach ($posted in @(0,1)) {
-                foreach ($metadata in @(0,1)) {
-                    Run-Case rv32_backend_joint_tb "backend_be${width}_c${completion}_s${posted}_m${metadata}_buf1" @(
-                        '-P', "rv32_backend_joint_tb.BE_WIDTH=$width",
-                        '-P', "rv32_backend_joint_tb.COMPLETION_BYPASS=$completion",
-                        '-P', "rv32_backend_joint_tb.STORE_BUFFERED_RETIRE=$posted",
-                        '-P', "rv32_backend_joint_tb.PREDICTOR_META=$metadata",
-                        '-P', 'rv32_backend_joint_tb.ASAP7_FANOUT_BUFFERS=1')
-                }
+        foreach ($posted in @(0,1)) {
+            foreach ($metadata in @(0,1)) {
+                Run-Case rv32_backend_joint_tb "backend_be${width}_s${posted}_m${metadata}_buf1" @(
+                    '-P', "rv32_backend_joint_tb.BE_WIDTH=$width",
+                    '-P', "rv32_backend_joint_tb.STORE_BUFFERED_RETIRE=$posted",
+                    '-P', "rv32_backend_joint_tb.PREDICTOR_META=$metadata",
+                    '-P', 'rv32_backend_joint_tb.ASAP7_FANOUT_BUFFERS=1')
             }
         }
     }
-    Write-Output 'PASS: 36 buffered/unbuffered ROB and backend protocol configurations'
+    Write-Output 'PASS: 24 buffered/unbuffered ROB and backend protocol configurations'
 } finally {
     $env:PATH = $savedPath
     Pop-Location

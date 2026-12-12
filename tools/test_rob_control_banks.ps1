@@ -59,26 +59,23 @@ try {
                     '-P', "rv32_rob_tb.ROB_CONTROL_REGISTER_BANKS=$banks")
             }
         }
-        foreach ($completion in @(0,2)) {
-            foreach ($posted in @(0,1)) {
-                foreach ($metadata in @(0,1)) {
-                    Run-ControlCase rv32_backend_joint_tb "backend_be${width}_c${completion}_s${posted}_m${metadata}_banks1" @(
-                        '-P', "rv32_backend_joint_tb.BE_WIDTH=$width",
-                        '-P', "rv32_backend_joint_tb.COMPLETION_BYPASS=$completion",
-                        '-P', "rv32_backend_joint_tb.STORE_BUFFERED_RETIRE=$posted",
-                        '-P', "rv32_backend_joint_tb.PREDICTOR_META=$metadata",
-                        '-P', 'rv32_backend_joint_tb.ROB_CONTROL_REGISTER_BANKS=1')
-                }
+        foreach ($posted in @(0,1)) {
+            foreach ($metadata in @(0,1)) {
+                Run-ControlCase rv32_backend_joint_tb "backend_be${width}_s${posted}_m${metadata}_banks1" @(
+                    '-P', "rv32_backend_joint_tb.BE_WIDTH=$width",
+                    '-P', "rv32_backend_joint_tb.STORE_BUFFERED_RETIRE=$posted",
+                    '-P', "rv32_backend_joint_tb.PREDICTOR_META=$metadata",
+                    '-P', 'rv32_backend_joint_tb.ROB_CONTROL_REGISTER_BANKS=1')
             }
         }
     }
     Assert-Inputs
-    if ($results.Count -ne 36) { throw 'Incomplete ROB/backend parameter matrix' }
+    if ($results.Count -ne 24) { throw 'Incomplete ROB/backend parameter matrix' }
     $report = [ordered]@{ status = 'COMPLETE'; method = 'Pure RTL ROB control-register protocol matrix';
         source_sha256 = $hashes; results = @($results.ToArray()); total_cases = $results.Count }
     [IO.File]::WriteAllText((Join-Path $directory 'report.json'),
         (($report | ConvertTo-Json -Depth 8) + "`n"), [Text.UTF8Encoding]::new($false))
-    Write-Output 'PASS: all 36 pure RTL control-bank ROB/backend protocol configurations'
+    Write-Output 'PASS: all 24 pure RTL control-bank ROB/backend protocol configurations'
 } finally {
     $env:PATH = $savedPath
     Pop-Location

@@ -11,8 +11,9 @@ module rv32_rs_empty_bypass_tb;
     wire [63:0] issue_pc;
     wire [31:0] issue_tag;
     wire [2:0] occupancy;
+    wire [3:0] entry_valid;
     rv32_reservation_station #(.BE_WIDTH(2),.ENTRIES(4),.TAG_WIDTH(16),.SOURCE_TAG_WIDTH(16),
-        .AGE_WIDTH(8),.AGE_ORDER_MATRIX(2),.ALLOC_STATIC_WRITE(1),.LOCAL_PAYLOAD_ROWS(1),.RELEASE_CREDITS(0),.ALLOC_EMPTY_BYPASS(1)) dut (
+        .AGE_WIDTH(8),.AGE_ORDER_MATRIX(2),.ALLOC_STATIC_WRITE(1),.RELEASE_CREDITS(0),.ALLOC_EMPTY_BYPASS(1)) dut (
         .clk_i(clk),
         .reset_i(reset),
         .alloc_valid_i(alloc),
@@ -42,6 +43,7 @@ module rv32_rs_empty_bypass_tb;
         .issue_rob_tag_o(issue_tag),
         .flush_valid_i(flush),
         .flush_kill_mask_i('0),
+        .entry_valid_o(entry_valid),
         .occupancy_o(occupancy)
     );
     task tick;begin @(posedge clk);#1;end endtask
@@ -56,7 +58,7 @@ module rv32_rs_empty_bypass_tb;
         alloc=3;pc={32'd40,32'd30};tag={16'h119,16'h111};#1;
         if(issue_valid!=3 || issue_pc!={32'd40,32'd30}) $fatal(1,"empty RS fresh ready prefix not visible");
         tick;@(negedge clk);alloc=0;#1;
-        if(occupancy!=0 || issue_valid!=0) $fatal(1,"consumed fresh RS instruction queued twice");
+        if(occupancy!=0 || issue_valid!=0 || entry_valid!=0) $fatal(1,"consumed fresh RS instruction left a queued row");
         // Younger ready incoming lane may issue; older unready allocation
         // must stay queued with its original source tag until wakeup.
         alloc=3;source_ready=2;pc={32'd60,32'd50};tag={16'h129,16'h121};#1;

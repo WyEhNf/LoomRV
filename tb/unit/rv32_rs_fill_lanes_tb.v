@@ -12,7 +12,7 @@ module rv32_rs_fill_lanes_tb;
     wire [31:0] issue_tag;
     wire [2:0] occupancy;
     rv32_reservation_station #(.BE_WIDTH(2),.ENTRIES(4),.TAG_WIDTH(16),.SOURCE_TAG_WIDTH(16),
-        .AGE_WIDTH(8),.AGE_ORDER_MATRIX(2),.ALLOC_STATIC_WRITE(1),.LOCAL_PAYLOAD_ROWS(1),.RELEASE_CREDITS(0),.ALLOC_EMPTY_BYPASS(2)) dut (
+        .AGE_WIDTH(8),.AGE_ORDER_MATRIX(2),.ALLOC_STATIC_WRITE(1),.RELEASE_CREDITS(0),.ALLOC_EMPTY_BYPASS(2)) dut (
         .clk_i(clk),
         .reset_i(reset),
         .alloc_valid_i(alloc),

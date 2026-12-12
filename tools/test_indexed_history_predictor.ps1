@@ -32,22 +32,19 @@ try {
             if($LASTEXITCODE -ne 0 -or $result -match 'FAIL|FATAL|ERROR' -or
                 -not($result -match '^PASS: A-04')){throw "Failed: $case"}
         }
-        foreach($completion in 0,2) {
-            foreach($store in 0,1) {
-                $case="backend_w${width}_cpl${completion}_store${store}"
-                & iverilog.exe -g2012 -I rtl -s rv32_backend_joint_tb `
-                    -P "rv32_backend_joint_tb.BE_WIDTH=$width" -P rv32_backend_joint_tb.PREDICTOR_META=1 `
-                    -P "rv32_backend_joint_tb.COMPLETION_BYPASS=$completion" `
-                    -P "rv32_backend_joint_tb.STORE_BUFFERED_RETIRE=$store" `
-                    -o "$Outdir/$case.vvp" -c rtl/filelist.f `
-                    .deps/RISC-V-CPU-2026/scripts/ram/sram_fakeram.sv tb/unit/rv32_backend_joint_tb.v `
-                    2> "$Outdir/$case.compile.log"
-                if($LASTEXITCODE -ne 0){throw "Compile failed: $case"}
-                $result=& vvp.exe -N "$Outdir/$case.vvp"
-                $result | Tee-Object -FilePath "$Outdir/$case.log"
-                if($LASTEXITCODE -ne 0 -or $result -match 'FAIL|FATAL|ERROR' -or
-                    -not($result -match '^PASS: B-09')){throw "Failed: $case"}
-            }
+        foreach($store in 0,1) {
+            $case="backend_w${width}_store${store}"
+            & iverilog.exe -g2012 -I rtl -s rv32_backend_joint_tb `
+                -P "rv32_backend_joint_tb.BE_WIDTH=$width" -P rv32_backend_joint_tb.PREDICTOR_META=1 `
+                -P "rv32_backend_joint_tb.STORE_BUFFERED_RETIRE=$store" `
+                -o "$Outdir/$case.vvp" -c rtl/filelist.f `
+                .deps/RISC-V-CPU-2026/scripts/ram/sram_fakeram.sv tb/unit/rv32_backend_joint_tb.v `
+                2> "$Outdir/$case.compile.log"
+            if($LASTEXITCODE -ne 0){throw "Compile failed: $case"}
+            $result=& vvp.exe -N "$Outdir/$case.vvp"
+            $result | Tee-Object -FilePath "$Outdir/$case.log"
+            if($LASTEXITCODE -ne 0 -or $result -match 'FAIL|FATAL|ERROR' -or
+                -not($result -match '^PASS: B-09')){throw "Failed: $case"}
         }
     }
 } finally {

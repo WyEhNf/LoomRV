@@ -22,7 +22,7 @@ module rv32_icache_class_send_tb;
     integer demand_count,control_count,sequential_count;
     generate for(genvar policy=0;policy<2;policy=policy+1) begin:g_pair
         rv32_icache_nonblocking #(.EPOCH_WIDTH(4),.MSHR_ENTRIES(8),.CLASS_SEND_SELECT(policy),
-            .MSHR_STATIC_WRITES(1),.MSHR_STATE_BANKS(1),.CACHE_LINES(128),.CACHE_WAYS(2),
+            .CACHE_LINES(128),.CACHE_WAYS(2),
             .TAG_MATCH_PARALLEL(1),.TAG_REGION_BITS(12),.LOCAL_RESPONSE_READY(1),
             .REQUEST_PIPELINE(1),.OWNER_PAYLOAD_SELECT(1),.LOOP_BUFFER_LINES(16),.LOOP_BUFFER_SRAM(1),
             .NEXT_LINE_PREFETCH(1),.PREFETCH_DISTANCE(7)) dut (

@@ -1,10 +1,8 @@
 `timescale 1ns/1ps
 `include "rv32im_defs.vh"
 
-module rv32m_mdu_reservation_station_tb #(
-    parameter integer MUL_IMPL = 0
-);
-    localparam integer MUL_WAIT = (MUL_IMPL == 2) ? 40 : 24;
+module rv32m_mdu_reservation_station_tb;
+    localparam integer MUL_WAIT = 40;
     reg clk, reset, flush, issue_valid, completion_ready, live_tag_valid;
     reg [5:0] issue_op;
     reg [31:0] issue_src1, issue_src2;
@@ -16,7 +14,7 @@ module rv32m_mdu_reservation_station_tb #(
     wire [15:0] completion_tag;
     wire [5:0] completion_phys;
     integer bad, cycles;
-    rv32m_mdu_reservation_station #(.MUL_IMPL(MUL_IMPL)) dut (
+    rv32m_mdu_reservation_station dut (
         .clk_i(clk), .reset_i(reset), .flush_i(flush), .issue_valid_i(issue_valid), .issue_ready_o(issue_ready), .issue_op_i(issue_op),
         .issue_src1_i(issue_src1), .issue_src2_i(issue_src2), .issue_rob_tag_i(issue_tag), .issue_phys_rd_i(issue_phys), .issue_target_live_i(issue_live),
         .completion_valid_o(completion_valid), .completion_ready_i(completion_ready), .completion_value_o(completion_value), .completion_rob_tag_o(completion_tag), .completion_phys_rd_o(completion_phys), .completion_rd_we_o(completion_rd_we), .live_tag_valid_i(live_tag_valid), .live_tag_i(live_tag)
@@ -38,6 +36,6 @@ module rv32m_mdu_reservation_station_tb #(
         // A queued operation is killed by recovery before it reaches a unit.
         issue_op=`RV32IM_OP_MUL; issue_src1=8; issue_src2=8; issue_valid=1; @(posedge clk); #1; issue_valid=0; flush=1; @(posedge clk); #1; flush=0; repeat (5) @(posedge clk); if (completion_valid) bad=bad+1;
         if (bad != 0) begin $display("FAIL: B-06 MDU RS checks=%0d", bad); $finish(1); end
-        $display("PASS: B-06 MDU RS MUL_IMPL=%0d", MUL_IMPL); $finish(0);
+        $display("PASS: B-06 MDU RS shared iterative MDU"); $finish(0);
     end
 endmodule

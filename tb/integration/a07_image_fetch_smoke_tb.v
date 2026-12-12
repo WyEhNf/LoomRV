@@ -61,7 +61,8 @@ module a07_image_fetch_smoke_tb;
         .event_redirect_o(), .event_stall_o()
     );
 
-    rv32_icache icache (
+    rv32_icache_nonblocking #(.CACHE_LINES(64),.CACHE_WAYS(1),.MSHR_ENTRIES(1),
+        .REQUEST_PIPELINE(1),.NEXT_LINE_PREFETCH(0)) icache (
         .clk_i(clk), .reset_i(reset), .current_epoch_i(current_epoch),
         .if_req_valid_i(if_req_valid), .if_req_ready_o(if_req_ready),
         .if_req_pc_i(if_req_pc), .if_req_epoch_i(if_req_epoch),
