@@ -1,0 +1,8 @@
+{
+  "id": "04-prf-36",
+  "kind": "parameter",
+  "family": "prf",
+  "overrides": {
+    "PHYS_REGS": 36
+  }
+}

@@ -1,0 +1,135 @@
+[
+  {
+    "case": "correctness_add_to_100",
+    "status": "通过",
+    "cycles": 447,
+    "result": 5050,
+    "log": "raw\\00-base\\correctness_add_to_100.log"
+  },
+  {
+    "case": "correctness_array_test1",
+    "status": "通过",
+    "cycles": 433,
+    "result": 123,
+    "log": "raw\\00-base\\correctness_array_test1.log"
+  },
+  {
+    "case": "correctness_array_test2",
+    "status": "通过",
+    "cycles": 466,
+    "result": 43,
+    "log": "raw\\00-base\\correctness_array_test2.log"
+  },
+  {
+    "case": "correctness_basicopt1",
+    "status": "通过",
+    "cycles": 690965,
+    "result": 88,
+    "log": "raw\\00-base\\correctness_basicopt1.log"
+  },
+  {
+    "case": "correctness_bulgarian",
+    "status": "通过",
+    "cycles": 171316,
+    "result": 159,
+    "log": "raw\\00-base\\correctness_bulgarian.log"
+  },
+  {
+    "case": "correctness_expr",
+    "status": "通过",
+    "cycles": 414,
+    "result": 136,
+    "log": "raw\\00-base\\correctness_expr.log"
+  },
+  {
+    "case": "correctness_gcd",
+    "status": "通过",
+    "cycles": 427,
+    "result": 178,
+    "log": "raw\\00-base\\correctness_gcd.log"
+  },
+  {
+    "case": "correctness_hanoi",
+    "status": "通过",
+    "cycles": 3348,
+    "result": 184,
+    "log": "raw\\00-base\\correctness_hanoi.log"
+  },
+  {
+    "case": "correctness_lvalue2",
+    "status": "通过",
+    "cycles": 210,
+    "result": 175,
+    "log": "raw\\00-base\\correctness_lvalue2.log"
+  },
+  {
+    "case": "correctness_magic",
+    "status": "通过",
+    "cycles": 363712,
+    "result": 216,
+    "log": "raw\\00-base\\correctness_magic.log"
+  },
+  {
+    "case": "correctness_manyarguments",
+    "status": "通过",
+    "cycles": 215,
+    "result": 40,
+    "log": "raw\\00-base\\correctness_manyarguments.log"
+  },
+  {
+    "case": "correctness_multiarray",
+    "status": "通过",
+    "cycles": 1327,
+    "result": 115,
+    "log": "raw\\00-base\\correctness_multiarray.log"
+  },
+  {
+    "case": "correctness_naive",
+    "status": "通过",
+    "cycles": 214,
+    "result": 97,
+    "log": "raw\\00-base\\correctness_naive.log"
+  },
+  {
+    "case": "correctness_qsort",
+    "status": "通过",
+    "cycles": 897323,
+    "result": 81,
+    "log": "raw\\00-base\\correctness_qsort.log"
+  },
+  {
+    "case": "correctness_queens",
+    "status": "通过",
+    "cycles": 240705,
+    "result": 144,
+    "log": "raw\\00-base\\correctness_queens.log"
+  },
+  {
+    "case": "correctness_statement_test",
+    "status": "通过",
+    "cycles": 1137,
+    "result": 50,
+    "log": "raw\\00-base\\correctness_statement_test.log"
+  },
+  {
+    "case": "correctness_superloop",
+    "status": "通过",
+    "cycles": 341756,
+    "result": 134,
+    "log": "raw\\00-base\\correctness_superloop.log"
+  },
+  {
+    "case": "correctness_tak",
+    "status": "通过",
+    "cycles": 808003,
+    "result": 186,
+    "log": "raw\\00-base\\correctness_tak.log"
+  },
+  {
+    "case": "correctness_pi",
+    "status": "宿主机 3,600 秒超时，未取得退出响应",
+    "cycles": null,
+    "log": "raw/00-base/correctness_pi.log",
+    "elapsed_s": 3600.037
+  }
+]

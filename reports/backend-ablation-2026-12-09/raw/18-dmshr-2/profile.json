@@ -1,0 +1,8 @@
+{
+  "id": "18-dmshr-2",
+  "kind": "parameter",
+  "family": "dmshr",
+  "overrides": {
+    "DCACHE_MSHRS": 2
+  }
+}

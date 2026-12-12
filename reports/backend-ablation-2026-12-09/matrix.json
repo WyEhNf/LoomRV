@@ -1,0 +1,232 @@
+[
+  {
+    "id": "00-base",
+    "kind": "baseline",
+    "family": "default",
+    "overrides": {}
+  },
+  {
+    "id": "01-decode-2",
+    "kind": "parameter",
+    "family": "decode",
+    "overrides": {
+      "DECODE_QUEUE_DEPTH": 2
+    }
+  },
+  {
+    "id": "02-decode-8",
+    "kind": "parameter",
+    "family": "decode",
+    "overrides": {
+      "DECODE_QUEUE_DEPTH": 8
+    }
+  },
+  {
+    "id": "03-rename-pool-off",
+    "kind": "existence",
+    "family": "rename",
+    "overrides": {
+      "RENAME_REGISTERED_FREE_POOL": 0
+    }
+  },
+  {
+    "id": "04-prf-36",
+    "kind": "parameter",
+    "family": "prf",
+    "overrides": {
+      "PHYS_REGS": 36
+    }
+  },
+  {
+    "id": "05-prf-40",
+    "kind": "parameter",
+    "family": "prf",
+    "overrides": {
+      "PHYS_REGS": 40
+    }
+  },
+  {
+    "id": "06-prf-48",
+    "kind": "parameter",
+    "family": "prf",
+    "overrides": {
+      "PHYS_REGS": 48
+    }
+  },
+  {
+    "id": "07-prf-64",
+    "kind": "parameter",
+    "family": "prf",
+    "overrides": {
+      "PHYS_REGS": 64
+    }
+  },
+  {
+    "id": "08-rob-8",
+    "kind": "parameter",
+    "family": "rob",
+    "overrides": {
+      "ROB_ENTRIES": 8
+    }
+  },
+  {
+    "id": "09-rob-16",
+    "kind": "parameter",
+    "family": "rob",
+    "overrides": {
+      "ROB_ENTRIES": 16
+    }
+  },
+  {
+    "id": "10-rob-64",
+    "kind": "parameter",
+    "family": "rob",
+    "overrides": {
+      "ROB_ENTRIES": 64
+    }
+  },
+  {
+    "id": "11-rs-4",
+    "kind": "parameter",
+    "family": "rs",
+    "overrides": {
+      "RS_ENTRIES": 4
+    }
+  },
+  {
+    "id": "12-rs-6",
+    "kind": "parameter",
+    "family": "rs",
+    "overrides": {
+      "RS_ENTRIES": 6
+    }
+  },
+  {
+    "id": "13-rs-16",
+    "kind": "parameter",
+    "family": "rs",
+    "overrides": {
+      "RS_ENTRIES": 16
+    }
+  },
+  {
+    "id": "14-int-1",
+    "kind": "parameter",
+    "family": "issue",
+    "overrides": {
+      "INT_ISSUE_WIDTH": 1
+    }
+  },
+  {
+    "id": "15-lsq-4",
+    "kind": "parameter",
+    "family": "lsq",
+    "overrides": {
+      "LSQ_ENTRIES": 4
+    }
+  },
+  {
+    "id": "16-lsq-8",
+    "kind": "parameter",
+    "family": "lsq",
+    "overrides": {
+      "LSQ_ENTRIES": 8
+    }
+  },
+  {
+    "id": "17-lsq-32",
+    "kind": "parameter",
+    "family": "lsq",
+    "overrides": {
+      "LSQ_ENTRIES": 32
+    }
+  },
+  {
+    "id": "18-dmshr-2",
+    "kind": "parameter",
+    "family": "dmshr",
+    "overrides": {
+      "DCACHE_MSHRS": 2
+    }
+  },
+  {
+    "id": "19-dmshr-8",
+    "kind": "parameter",
+    "family": "dmshr",
+    "overrides": {
+      "DCACHE_MSHRS": 8
+    }
+  },
+  {
+    "id": "20-early-load-off",
+    "kind": "existence",
+    "family": "load-address",
+    "overrides": {
+      "EARLY_LOAD_ADDRESS": 0
+    }
+  },
+  {
+    "id": "21-load-wake-off",
+    "kind": "existence",
+    "family": "load-wake",
+    "overrides": {
+      "LOAD_WAKE_BYPASS": 0
+    }
+  },
+  {
+    "id": "22-load-completion-off",
+    "kind": "existence",
+    "family": "load-completion",
+    "overrides": {
+      "LOAD_COMPLETION_BYPASS": 0
+    }
+  },
+  {
+    "id": "23-cdb-1",
+    "kind": "parameter",
+    "family": "cdb",
+    "overrides": {
+      "CDB_WIDTH": 1
+    }
+  },
+  {
+    "id": "24-recovery-staged",
+    "kind": "existence",
+    "family": "recovery",
+    "overrides": {
+      "RECOVERY_DIRECT_APPLY": 0
+    }
+  },
+  {
+    "id": "25-store-prefix-off",
+    "kind": "existence",
+    "family": "retire",
+    "overrides": {
+      "ROB_STORE_PREFIX_ADMISSION": 0
+    }
+  },
+  {
+    "id": "26-axi-fifo-off",
+    "kind": "existence",
+    "family": "axi-response",
+    "overrides": {
+      "AXI_RESPONSE_FIFO_DEPTH": 0
+    }
+  },
+  {
+    "id": "27-axi-fifo-4",
+    "kind": "parameter",
+    "family": "axi-response",
+    "overrides": {
+      "AXI_RESPONSE_FIFO_DEPTH": 4
+    }
+  },
+  {
+    "id": "28-axi-fifo-8",
+    "kind": "parameter",
+    "family": "axi-response",
+    "overrides": {
+      "AXI_RESPONSE_FIFO_DEPTH": 8
+    }
+  }
+]

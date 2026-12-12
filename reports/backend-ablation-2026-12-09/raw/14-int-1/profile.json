@@ -1,0 +1,8 @@
+{
+  "id": "14-int-1",
+  "kind": "parameter",
+  "family": "issue",
+  "overrides": {
+    "INT_ISSUE_WIDTH": 1
+  }
+}

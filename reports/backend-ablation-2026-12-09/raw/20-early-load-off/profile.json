@@ -1,0 +1,8 @@
+{
+  "id": "20-early-load-off",
+  "kind": "existence",
+  "family": "load-address",
+  "overrides": {
+    "EARLY_LOAD_ADDRESS": 0
+  }
+}

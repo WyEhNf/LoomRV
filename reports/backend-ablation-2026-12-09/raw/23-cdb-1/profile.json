@@ -1,0 +1,8 @@
+{
+  "id": "23-cdb-1",
+  "kind": "parameter",
+  "family": "cdb",
+  "overrides": {
+    "CDB_WIDTH": 1
+  }
+}

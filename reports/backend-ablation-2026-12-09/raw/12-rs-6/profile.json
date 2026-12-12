@@ -1,0 +1,8 @@
+{
+  "id": "12-rs-6",
+  "kind": "parameter",
+  "family": "rs",
+  "overrides": {
+    "RS_ENTRIES": 6
+  }
+}

@@ -1,0 +1,12 @@
+Verilator 5.051 devel rev v5.050-243-g459711ba7 (mod)
+g++.exe (x86_64-win32-seh-rev0, Built by MinGW-Builds project) 15.2.0
+GNU Make 4.4.1
+GNU bash, version 5.2.37(1)-release (x86_64-pc-msys)
+Python 3.13.12
+Yosys 0.63 (git sha1 70a11c6bf, x86_64-w64-mingw32-g++ 16.2.0 -O3)
+======== ABC command line "version; quit"
+Cannot open file "abc.rc".
+Cannot open file "..\abc.rc".
+Cannot open file "..\..\abc.rc".
+UC Berkeley, ABC 1.01 (compiled Oct  3 2026 20:20:00)
+3.1.0

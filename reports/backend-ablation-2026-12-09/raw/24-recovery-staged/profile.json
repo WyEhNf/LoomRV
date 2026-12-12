@@ -1,0 +1,8 @@
+{
+  "id": "24-recovery-staged",
+  "kind": "existence",
+  "family": "recovery",
+  "overrides": {
+    "RECOVERY_DIRECT_APPLY": 0
+  }
+}

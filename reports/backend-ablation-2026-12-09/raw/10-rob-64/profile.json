@@ -1,0 +1,8 @@
+{
+  "id": "10-rob-64",
+  "kind": "parameter",
+  "family": "rob",
+  "overrides": {
+    "ROB_ENTRIES": 64
+  }
+}

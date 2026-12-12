@@ -1,0 +1,8 @@
+{
+  "id": "25-store-prefix-off",
+  "kind": "existence",
+  "family": "retire",
+  "overrides": {
+    "ROB_STORE_PREFIX_ADMISSION": 0
+  }
+}

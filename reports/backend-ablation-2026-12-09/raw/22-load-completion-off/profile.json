@@ -1,0 +1,8 @@
+{
+  "id": "22-load-completion-off",
+  "kind": "existence",
+  "family": "load-completion",
+  "overrides": {
+    "LOAD_COMPLETION_BYPASS": 0
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "id": "27-axi-fifo-4",
+  "kind": "parameter",
+  "family": "axi-response",
+  "overrides": {
+    "AXI_RESPONSE_FIFO_DEPTH": 4
+  }
+}

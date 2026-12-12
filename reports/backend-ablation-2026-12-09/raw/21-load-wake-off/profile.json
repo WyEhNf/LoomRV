@@ -1,0 +1,8 @@
+{
+  "id": "21-load-wake-off",
+  "kind": "existence",
+  "family": "load-wake",
+  "overrides": {
+    "LOAD_WAKE_BYPASS": 0
+  }
+}

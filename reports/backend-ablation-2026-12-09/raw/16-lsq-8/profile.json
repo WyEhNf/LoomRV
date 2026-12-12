@@ -1,0 +1,8 @@
+{
+  "id": "16-lsq-8",
+  "kind": "parameter",
+  "family": "lsq",
+  "overrides": {
+    "LSQ_ENTRIES": 8
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "id": "03-rename-pool-off",
+  "kind": "existence",
+  "family": "rename",
+  "overrides": {
+    "RENAME_REGISTERED_FREE_POOL": 0
+  }
+}

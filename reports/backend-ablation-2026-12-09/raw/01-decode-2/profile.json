@@ -1,0 +1,8 @@
+{
+  "id": "01-decode-2",
+  "kind": "parameter",
+  "family": "decode",
+  "overrides": {
+    "DECODE_QUEUE_DEPTH": 2
+  }
+}

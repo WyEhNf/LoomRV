@@ -1,0 +1,8 @@
+{
+  "id": "26-axi-fifo-off",
+  "kind": "existence",
+  "family": "axi-response",
+  "overrides": {
+    "AXI_RESPONSE_FIFO_DEPTH": 0
+  }
+}
