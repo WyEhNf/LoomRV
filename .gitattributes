@@ -11,3 +11,9 @@
 /rtl/** text eol=lf
 /verilog/filelist.f text eol=lf
 /tools/cpu2026_pgo_pi.txt -text
+# Keep the protocol, measurements and release archives byte-identical to the
+# SHA-256 records in the study, even when core.autocrlf is enabled.
+/experiments/heterogeneous/** text eol=lf
+/reports/heterogeneous/** -text whitespace=cr-at-eol
+/reports/backend-ablation-2026-12-09/** -text whitespace=cr-at-eol
+/reports/cdb4-ablation-2026-12-09/** -text whitespace=cr-at-eol
