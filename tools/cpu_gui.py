@@ -39,66 +39,40 @@ PARAMETERS = {
     "ENABLE_CACHES": {"label": "I/D Cache", "values": [0, 1], "group": "存储"},
     "ENABLE_PREDICTOR": {"label": "分支预测器", "values": [0, 1], "group": "前端"},
     "FETCH_QUEUE_DEPTH": {"label": "取指队列深度", "values": [1, 2, 4, 8, 16, 32, 64], "group": "前端"},
-    "MUL_IMPL": {"label": "乘法器实现", "values": [0, 1, 2], "group": "执行"},
     "SHIFT_IMPL": {"label": "移位器实现", "values": [0, 1], "group": "执行"},
     "PHYS_TAG_IMPL": {"label": "物理标签实现", "values": [0, 1], "group": "后端"},
     "CHECKPOINT_IMPL": {"label": "检查点实现", "values": [0, 1], "group": "后端"},
-    "COMPLETION_BYPASS": {"label": "完成旁路", "values": [0, 1], "group": "后端"},
-    "SERIAL_BACKEND": {"label": "串行后端", "values": [0, 1], "group": "后端"},
     "GENERATION_WIDTH": {"label": "代际位宽", "min": 1, "max": 16, "group": "后端"},
-    "COMPLETION_DEPTH": {"label": "完成队列深度", "min": 1, "max": 64, "group": "队列"},
 }
 
-AREA_PROFILE = {
-    "FE_WIDTH": 1, "BE_WIDTH": 1, "PHYS_REGS": 33, "ROB_ENTRIES": 2,
-    "RS_ENTRIES": 1, "LSQ_ENTRIES": 1, "ENABLE_CACHE_STATS": 0,
-    "ENABLE_CACHES": 0, "ENABLE_PREDICTOR": 0, "FETCH_QUEUE_DEPTH": 1,
-    "MUL_IMPL": 2, "SHIFT_IMPL": 1, "PHYS_TAG_IMPL": 1,
-    "CHECKPOINT_IMPL": 1, "COMPLETION_BYPASS": 1, "SERIAL_BACKEND": 1,
-    "GENERATION_WIDTH": 3, "COMPLETION_DEPTH": 1,
+SINGLE_ISSUE_PROFILE = {
+    "FE_WIDTH": 1, "BE_WIDTH": 1, "PHYS_REGS": 48, "ROB_ENTRIES": 16,
+    "RS_ENTRIES": 4, "LSQ_ENTRIES": 4, "ENABLE_CACHE_STATS": 0,
+    "ENABLE_CACHES": 1, "ENABLE_PREDICTOR": 1, "FETCH_QUEUE_DEPTH": 16,
+    "SHIFT_IMPL": 0, "PHYS_TAG_IMPL": 0,
+    "CHECKPOINT_IMPL": 0,
+    "GENERATION_WIDTH": 8,
 }
 
 PROFILES = {
-    "area": {
-        "label": "面积优先 · 1423.33 µm²",
-        "description": "当前最终面积配置，单指令串行后端。",
-        "params": AREA_PROFILE,
-        "area": 1423.32876,
-    },
     "ooo1": {
         "label": "乱序单发射",
         "description": "完整重命名、ROB、RS、LSQ 与完成网络。",
-        "params": {**AREA_PROFILE, "PHYS_REGS": 48, "ROB_ENTRIES": 16,
-                   "RS_ENTRIES": 4, "LSQ_ENTRIES": 4, "ENABLE_CACHES": 1,
-                   "ENABLE_PREDICTOR": 1, "FETCH_QUEUE_DEPTH": 16,
-                   "MUL_IMPL": 0, "SHIFT_IMPL": 0, "PHYS_TAG_IMPL": 0,
-                   "CHECKPOINT_IMPL": 0, "COMPLETION_BYPASS": 0,
-                   "SERIAL_BACKEND": 0, "GENERATION_WIDTH": 8,
-                   "COMPLETION_DEPTH": 4},
+        "params": SINGLE_ISSUE_PROFILE,
     },
     "ooo2": {
         "label": "乱序双发射",
         "description": "2 路取指、发射、执行与提交。",
-        "params": {**AREA_PROFILE, "FE_WIDTH": 2, "BE_WIDTH": 2,
+        "params": {**SINGLE_ISSUE_PROFILE, "FE_WIDTH": 2, "BE_WIDTH": 2,
                    "PHYS_REGS": 64, "ROB_ENTRIES": 32, "RS_ENTRIES": 8,
-                   "LSQ_ENTRIES": 8, "ENABLE_CACHES": 1,
-                   "ENABLE_PREDICTOR": 1, "FETCH_QUEUE_DEPTH": 16,
-                   "MUL_IMPL": 0, "SHIFT_IMPL": 0, "PHYS_TAG_IMPL": 0,
-                   "CHECKPOINT_IMPL": 0, "COMPLETION_BYPASS": 0,
-                   "SERIAL_BACKEND": 0, "GENERATION_WIDTH": 8,
-                   "COMPLETION_DEPTH": 8},
+                   "LSQ_ENTRIES": 8},
     },
     "ooo4": {
         "label": "乱序四发射",
         "description": "4 路配置，用于展示完整参数化扩展能力。",
-        "params": {**AREA_PROFILE, "FE_WIDTH": 4, "BE_WIDTH": 4,
+        "params": {**SINGLE_ISSUE_PROFILE, "FE_WIDTH": 4, "BE_WIDTH": 4,
                    "PHYS_REGS": 96, "ROB_ENTRIES": 64, "RS_ENTRIES": 16,
-                   "LSQ_ENTRIES": 16, "ENABLE_CACHES": 1,
-                   "ENABLE_PREDICTOR": 1, "FETCH_QUEUE_DEPTH": 16,
-                   "MUL_IMPL": 0, "SHIFT_IMPL": 0, "PHYS_TAG_IMPL": 0,
-                   "CHECKPOINT_IMPL": 0, "COMPLETION_BYPASS": 0,
-                   "SERIAL_BACKEND": 0, "GENERATION_WIDTH": 8,
-                   "COMPLETION_DEPTH": 16},
+                   "LSQ_ENTRIES": 16},
     },
 }
 
@@ -340,7 +314,7 @@ def checked_int(value, minimum, maximum, label):
 
 
 def validate_params(raw):
-    merged = {**AREA_PROFILE, **(raw if isinstance(raw, dict) else {})}
+    merged = {**SINGLE_ISSUE_PROFILE, **(raw if isinstance(raw, dict) else {})}
     result = {}
     for name, spec in PARAMETERS.items():
         if "values" in spec:
@@ -350,8 +324,6 @@ def validate_params(raw):
         else:
             value = checked_int(merged.get(name), spec["min"], spec["max"], name)
         result[name] = value
-    if result["SERIAL_BACKEND"] and (result["FE_WIDTH"] != 1 or result["BE_WIDTH"] != 1):
-        raise ValueError("串行后端要求 FE_WIDTH=1 且 BE_WIDTH=1")
     if result["ROB_ENTRIES"] & (result["ROB_ENTRIES"] - 1):
         raise ValueError("ROB_ENTRIES 必须是 2 的幂")
     return result
@@ -361,11 +333,11 @@ DECIMAL_FIELDS = {
     "cycle", "instret", "lane", "rd", "we", "store", "epoch", "stage",
     "op", "rs1", "rs2", "rob_occ", "rob_head", "rob_tail", "rs_occ",
     "lsq_occ", "free_phys", "branch_pending", "mdu_issue", "mdu_busy",
-    "completion_occ", "frontend_stall", "if_req", "if_resp", "d_req",
+    "frontend_stall", "if_req", "if_resp", "d_req",
     "d_resp", "load", "size", "error", "return", "expected", "fe", "be",
-    "phys", "rob", "rs", "lsq", "caches", "predictor", "fq", "mul",
-    "shift", "phys_tag", "checkpoint", "completion_bypass", "serial",
-    "generation", "completion", "cycles",
+    "phys", "rob", "rs", "lsq", "caches", "predictor", "fq",
+    "shift", "phys_tag", "checkpoint",
+    "generation", "cycles",
 }
 
 

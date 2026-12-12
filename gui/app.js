@@ -14,7 +14,6 @@ const ui = {
   running: false,
 };
 
-const stageNames = ["IDLE", "READ RS1", "READ RS2", "ISSUE", "EXEC", "LOAD", "STORE", "COMMIT"];
 const registerAliases = ["zero", "ra", "sp", "gp", "tp", "t0", "t1", "t2", "s0", "s1", "a0", "a1", "a2", "a3", "a4", "a5", "a6", "a7", "s2", "s3", "s4", "s5", "s6", "s7", "s8", "s9", "s10", "s11", "t3", "t4", "t5", "t6"];
 
 function hex(value, width = 8) {
@@ -56,7 +55,7 @@ function renderProfiles() {
   select.innerHTML = Object.entries(ui.config.profiles).map(([key, profile]) =>
     `<option value="${key}">${profile.label}</option>`).join("");
   select.addEventListener("change", () => applyProfile(select.value));
-  applyProfile("area");
+  applyProfile("ooo1");
 }
 
 function applyProfile(name) {
@@ -150,17 +149,11 @@ function renderRegisters() {
 }
 
 function updateBackendStatic() {
-  const serial = Number(ui.params.SERIAL_BACKEND) === 1;
-  $("#backendTitle").textContent = serial ? "SERIAL" : `${ui.params.BE_WIDTH}-W OOO`;
-  $("#backendMode").textContent = serial ? "SERIAL" : `OOO ×${ui.params.BE_WIDTH}`;
-  $("#serialView").classList.toggle("hidden", !serial);
-  $("#oooView").classList.toggle("hidden", serial);
-  if (!serial) {
-    setupQueue("rob", ui.params.ROB_ENTRIES);
-    setupQueue("rs", ui.params.RS_ENTRIES);
-    setupQueue("lsq", ui.params.LSQ_ENTRIES);
-    setupQueue("completion", ui.params.COMPLETION_DEPTH);
-  }
+  $("#backendTitle").textContent = `${ui.params.BE_WIDTH}-W OOO`;
+  $("#backendMode").textContent = `OOO ×${ui.params.BE_WIDTH}`;
+  setupQueue("rob", ui.params.ROB_ENTRIES);
+  setupQueue("rs", ui.params.RS_ENTRIES);
+  setupQueue("lsq", ui.params.LSQ_ENTRIES);
 }
 
 function setupQueue(name, max) {
@@ -242,7 +235,7 @@ function handleEvent(event) {
     case "memory": updateMemory(event); break;
     case "redirect": updateRedirect(event); break;
     case "result": updateResult(event); break;
-    case "meta": appendLog(`配置: FE${event.fe} BE${event.be} P${event.phys} ROB${event.rob} · ${event.serial ? "串行" : "乱序"}`, "build"); break;
+    case "meta": appendLog(`配置: FE${event.fe} BE${event.be} P${event.phys} ROB${event.rob} · 乱序`, "build"); break;
     case "error": appendLog(event.message, "error"); showToast(event.message); break;
     case "log": appendLog(event.message, event.level); break;
   }
@@ -263,23 +256,7 @@ function updateState(state) {
   activateUnit("decode", bitActive(state.trace_valid));
   activateUnit("memory", bitActive(state.d_req) || bitActive(state.d_resp));
 
-  if (state.mode === "serial") updateSerial(state);
-  else updateOoo(state);
-}
-
-function updateSerial(state) {
-  const stage = Number(state.stage || 0);
-  $("#backendDetail").textContent = stageNames[stage] || `stage ${stage}`;
-  $("#executeDetail").textContent = state.mdu_busy ? "MDU response" : (stage === 4 ? "ALU active" : "idle");
-  activateUnit("backend", stage !== 0);
-  activateUnit("execute", stage >= 3 && stage <= 6);
-  $$("#stageRail .stage").forEach((item, index) => item.classList.toggle("active", index === stage));
-  $("#serialInst").textContent = hex(state.inst);
-  $("#serialOp").textContent = String(state.op ?? "—");
-  $("#serialRs1").textContent = `x${state.rs1 ?? "—"} / ${hex(state.src1)}`;
-  $("#serialRs2").textContent = `x${state.rs2 ?? "—"} / ${hex(state.src2)}`;
-  $("#serialRd").textContent = `x${state.rd ?? "—"} / ${hex(state.result)}`;
-  $("#serialMdu").textContent = state.mdu_busy ? "完成有效" : "空闲";
+  updateOoo(state);
 }
 
 function updateOoo(state) {
@@ -290,7 +267,6 @@ function updateOoo(state) {
   updateQueue("rob", state.rob_occ, ui.params.ROB_ENTRIES);
   updateQueue("rs", state.rs_occ, ui.params.RS_ENTRIES);
   updateQueue("lsq", state.lsq_occ, ui.params.LSQ_ENTRIES);
-  updateQueue("completion", state.completion_occ, ui.params.COMPLETION_DEPTH);
   $("#robPointers").textContent = `head ${state.rob_head || 0} · tail ${state.rob_tail || 0}`;
   $("#freePhys").textContent = `free physical ${state.free_phys ?? "—"}`;
   signal("dispatchSignal", state.dispatch);
@@ -379,7 +355,6 @@ async function initialize() {
     restoreCurrentConfiguration(ui.config.status.current);
     renderTests();
     renderRegisters();
-    $("#stageRail").innerHTML = stageNames.map(name => `<div class="stage">${name}</div>`).join("");
     setStatus(ui.config.status.status || "idle");
     if (ui.config.status.last_event_id > 0) pollEvents();
   } catch (error) {
@@ -391,7 +366,7 @@ async function initialize() {
 $("#runButton").addEventListener("click", startRun);
 $("#stopButton").addEventListener("click", stopRun);
 $("#clearLog").addEventListener("click", () => $("#console").textContent = "");
-$("#resetView").addEventListener("click", () => applyProfile("area"));
+$("#resetView").addEventListener("click", () => applyProfile("ooo1"));
 $("#toggleParams").addEventListener("click", event => {
   const grid = $("#parameterGrid");
   grid.classList.toggle("collapsed");

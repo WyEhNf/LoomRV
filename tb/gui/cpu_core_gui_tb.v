@@ -7,28 +7,24 @@
 module cpu_core_gui_tb #(
     parameter integer FE_WIDTH = 1,
     parameter integer BE_WIDTH = 1,
-    parameter integer PHYS_REGS = 33,
-    parameter integer ROB_ENTRIES = 2,
-    parameter integer RS_ENTRIES = 1,
-    parameter integer LSQ_ENTRIES = 1,
+    parameter integer PHYS_REGS = 48,
+    parameter integer ROB_ENTRIES = 16,
+    parameter integer RS_ENTRIES = 4,
+    parameter integer LSQ_ENTRIES = 4,
     parameter integer ENABLE_CACHE_STATS = 0,
-    parameter integer ENABLE_CACHES = 0,
-    parameter integer ENABLE_PREDICTOR = 0,
-    parameter integer FETCH_QUEUE_DEPTH = 1,
-    parameter integer MUL_IMPL = 2,
-    parameter integer SHIFT_IMPL = 1,
-    parameter integer PHYS_TAG_IMPL = 1,
-    parameter integer CHECKPOINT_IMPL = 1,
-    parameter integer COMPLETION_BYPASS = 1,
-    parameter integer SERIAL_BACKEND = 1,
-    parameter integer GENERATION_WIDTH = 3,
-    parameter integer COMPLETION_DEPTH = 1
+    parameter integer ENABLE_CACHES = 1,
+    parameter integer ENABLE_PREDICTOR = 1,
+    parameter integer FETCH_QUEUE_DEPTH = 16,
+    parameter integer SHIFT_IMPL = 0,
+    parameter integer PHYS_TAG_IMPL = 0,
+    parameter integer CHECKPOINT_IMPL = 0,
+    parameter integer GENERATION_WIDTH = 8
 );
     reg clk;
     reg reset;
     wire halted;
     wire error;
-    wire [7:0] return_value;
+    wire [31:0] return_value;
     wire [31:0] cycles;
     wire [31:0] instret;
 
@@ -60,11 +56,8 @@ module cpu_core_gui_tb #(
         .ROB_ENTRIES(ROB_ENTRIES), .RS_ENTRIES(RS_ENTRIES),
         .LSQ_ENTRIES(LSQ_ENTRIES), .ENABLE_CACHE_STATS(ENABLE_CACHE_STATS),
         .ENABLE_CACHES(ENABLE_CACHES), .ENABLE_PREDICTOR(ENABLE_PREDICTOR),
-        .FETCH_QUEUE_DEPTH(FETCH_QUEUE_DEPTH), .MUL_IMPL(MUL_IMPL),
-        .SHIFT_IMPL(SHIFT_IMPL), .PHYS_TAG_IMPL(PHYS_TAG_IMPL),
-        .CHECKPOINT_IMPL(CHECKPOINT_IMPL), .COMPLETION_BYPASS(COMPLETION_BYPASS),
-        .SERIAL_BACKEND(SERIAL_BACKEND), .GENERATION_WIDTH(GENERATION_WIDTH),
-        .COMPLETION_DEPTH(COMPLETION_DEPTH)
+        .FETCH_QUEUE_DEPTH(FETCH_QUEUE_DEPTH), .SHIFT_IMPL(SHIFT_IMPL), .PHYS_TAG_IMPL(PHYS_TAG_IMPL),
+        .CHECKPOINT_IMPL(CHECKPOINT_IMPL), .GENERATION_WIDTH(GENERATION_WIDTH)
     ) dut (
         .clk(clk), .reset(reset), .halted(halted), .error(error),
         .return_value(return_value), .cycles(cycles), .instret(instret),
@@ -120,12 +113,11 @@ module cpu_core_gui_tb #(
         if ($value$plusargs("TEST=%s", test_name)) begin end
         if (trace_interval < 1) trace_interval = 1;
 
-        $display("GUI|meta|test=%0s|fe=%0d|be=%0d|phys=%0d|rob=%0d|rs=%0d|lsq=%0d|caches=%0d|predictor=%0d|fq=%0d|mul=%0d|shift=%0d|phys_tag=%0d|checkpoint=%0d|completion_bypass=%0d|serial=%0d|generation=%0d|completion=%0d",
+        $display("GUI|meta|test=%0s|fe=%0d|be=%0d|phys=%0d|rob=%0d|rs=%0d|lsq=%0d|caches=%0d|predictor=%0d|fq=%0d|shift=%0d|phys_tag=%0d|checkpoint=%0d|generation=%0d",
                  test_name, FE_WIDTH, BE_WIDTH, PHYS_REGS, ROB_ENTRIES,
                  RS_ENTRIES, LSQ_ENTRIES, ENABLE_CACHES, ENABLE_PREDICTOR,
-                 FETCH_QUEUE_DEPTH, MUL_IMPL, SHIFT_IMPL, PHYS_TAG_IMPL,
-                 CHECKPOINT_IMPL, COMPLETION_BYPASS, SERIAL_BACKEND,
-                 GENERATION_WIDTH, COMPLETION_DEPTH);
+                 FETCH_QUEUE_DEPTH, SHIFT_IMPL, PHYS_TAG_IMPL,
+                 CHECKPOINT_IMPL, GENERATION_WIDTH);
         reset = 1'b1;
         #12;
         reset = 1'b0;
@@ -188,51 +180,26 @@ module cpu_core_gui_tb #(
         end
     end
 
-    generate if (SERIAL_BACKEND != 0) begin : g_gui_serial
-        always @(posedge clk) begin
-            if (!reset && (((cycles % trace_interval) == 0) ||
-                           (|dut.commit_valid) || dut.redirect_valid ||
-                           dut.dcache_req_valid || halted || error))
-                $display("GUI|state|mode=serial|cycle=%0d|instret=%0d|pc=%08x|epoch=%0d|fetch_valid=%0h|fetch_ready=%0h|trace_valid=%0h|trace_ready=%0h|stage=%0d|op=%0d|inst=%08x|exec_pc=%08x|rs1=%0d|rs2=%0d|rd=%0d|src1=%08x|src2=%08x|result=%08x|mdu_busy=%0d|frontend_stall=%0d|if_req=%0d|if_resp=%0d|d_req=%0d|d_resp=%0d",
-                         cycles, instret, dut.frontend.pc_reg, dut.frontend.epoch_reg,
-                         dut.fetch_valid, dut.fetch_ready, dut.trace_valid, dut.trace_ready,
-                         dut.g_serial_backend.backend.state,
-                         dut.g_serial_backend.backend.op_reg,
-                         dut.g_serial_backend.backend.inst_reg,
-                         dut.g_serial_backend.backend.pc_reg,
-                         dut.g_serial_backend.backend.rs1_reg,
-                         dut.g_serial_backend.backend.rs2_reg,
-                         dut.g_serial_backend.backend.rd_reg,
-                         dut.g_serial_backend.backend.src1_reg,
-                         dut.g_serial_backend.backend.src2_reg,
-                         dut.g_serial_backend.backend.result_reg,
-                         dut.g_serial_backend.backend.mdu_resp_valid,
-                         dut.frontend_event_stall, mem_i_req_valid,
-                         mem_i_resp_valid, mem_d_req_valid, mem_d_resp_valid);
-        end
-    end else begin : g_gui_ooo
-        always @(posedge clk) begin
-            if (!reset && (((cycles % trace_interval) == 0) ||
-                           (|dut.commit_valid) || dut.redirect_valid ||
-                           dut.dcache_req_valid || halted || error))
-                $display("GUI|state|mode=ooo|cycle=%0d|instret=%0d|pc=%08x|epoch=%0d|fetch_valid=%0h|fetch_ready=%0h|trace_valid=%0h|trace_ready=%0h|rob_occ=%0d|rob_head=%0d|rob_tail=%0d|rs_occ=%0d|lsq_occ=%0d|free_phys=%0d|dispatch=%0h|issue=%0h|cdb=%0h|branch_pending=%0d|mdu_issue=%0d|mdu_busy=%0d|completion_occ=%0d|frontend_stall=%0d|if_req=%0d|if_resp=%0d|d_req=%0d|d_resp=%0d",
-                         cycles, instret, dut.frontend.pc_reg, dut.frontend.epoch_reg,
-                         dut.fetch_valid, dut.fetch_ready, dut.trace_valid, dut.trace_ready,
-                         dut.g_ooo_backend.backend.rob_occupancy,
-                         dut.g_ooo_backend.backend.rob_head,
-                         dut.g_ooo_backend.backend.rob_tail,
-                         dut.g_ooo_backend.backend.rs_occupancy,
-                         dut.g_ooo_backend.backend.lsq_occupancy,
-                         dut.g_ooo_backend.backend.free_count,
-                         dut.g_ooo_backend.backend.dispatch_valid,
-                         dut.g_ooo_backend.backend.rs_issue_valid,
-                         dut.g_ooo_backend.backend.cdb_valid,
-                         dut.g_ooo_backend.backend.branch_pending,
-                         dut.g_ooo_backend.backend.mdu_issue_valid,
-                         dut.g_ooo_backend.backend.mdu_completion_valid,
-                         dut.g_ooo_backend.backend.completion.count_reg,
-                         dut.frontend_event_stall, mem_i_req_valid,
-                         mem_i_resp_valid, mem_d_req_valid, mem_d_resp_valid);
-        end
-    end endgenerate
+    always @(posedge clk) begin
+        if (!reset && (((cycles % trace_interval) == 0) ||
+                       (|dut.commit_valid) || dut.redirect_valid ||
+                       dut.dcache_req_valid || halted || error))
+            $display("GUI|state|mode=ooo|cycle=%0d|instret=%0d|pc=%08x|epoch=%0d|fetch_valid=%0h|fetch_ready=%0h|trace_valid=%0h|trace_ready=%0h|rob_occ=%0d|rob_head=%0d|rob_tail=%0d|rs_occ=%0d|lsq_occ=%0d|free_phys=%0d|dispatch=%0h|issue=%0h|cdb=%0h|branch_pending=%0d|mdu_issue=%0d|mdu_busy=%0d|frontend_stall=%0d|if_req=%0d|if_resp=%0d|d_req=%0d|d_resp=%0d",
+                     cycles, instret, dut.frontend.pc_reg, dut.frontend.epoch_reg,
+                     dut.fetch_valid, dut.fetch_ready, dut.trace_valid, dut.trace_ready,
+                     dut.g_ooo_backend.backend.rob_occupancy,
+                     dut.g_ooo_backend.backend.rob_head,
+                     dut.g_ooo_backend.backend.rob_tail,
+                     dut.g_ooo_backend.backend.rs_occupancy,
+                     dut.g_ooo_backend.backend.lsq_occupancy,
+                     dut.g_ooo_backend.backend.free_count,
+                     dut.g_ooo_backend.backend.dispatch_valid,
+                     dut.g_ooo_backend.backend.rs_issue_valid,
+                     dut.g_ooo_backend.backend.cdb_valid,
+                     dut.g_ooo_backend.backend.branch_pending,
+                     dut.g_ooo_backend.backend.mdu_issue_valid,
+                     dut.g_ooo_backend.backend.mdu_completion_valid,
+                     dut.frontend_event_stall, mem_i_req_valid,
+                     mem_i_resp_valid, mem_d_req_valid, mem_d_resp_valid);
+    end
 endmodule

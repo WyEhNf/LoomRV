@@ -35,7 +35,7 @@
       <select id="profileSelect" class="select"></select>
       <p id="profileDescription" class="field-help"></p>
       <div id="areaBadge" class="area-badge">
-        <span>ASAP7 最终面积</span><strong>1,423.33</strong><small>µm²</small>
+        <span>面积数据</span><strong>需重新综合</strong><small></small>
       </div>
 
       <div class="section-title"><span>测试程序</span><button id="toggleTests" class="text-button">全部测试</button></div>
@@ -74,7 +74,7 @@
           <div class="wire"><i></i></div>
           <div class="unit" data-unit="decode"><span class="unit-index">D</span><strong>DECODE</strong><small id="decodeDetail">valid —</small></div>
           <div class="wire"><i></i></div>
-          <div class="unit featured" data-unit="backend"><span class="unit-index">B</span><strong id="backendTitle">SERIAL</strong><small id="backendDetail">stage —</small></div>
+          <div class="unit featured" data-unit="backend"><span class="unit-index">B</span><strong id="backendTitle">OOO</strong><small id="backendDetail">stage —</small></div>
           <div class="wire"><i></i></div>
           <div class="unit" data-unit="execute"><span class="unit-index">X</span><strong>ALU / MDU</strong><small id="executeDetail">idle</small></div>
           <div class="wire"><i></i></div>
@@ -95,25 +95,13 @@
         <article class="panel backend-panel">
           <div class="panel-heading inline">
             <div><span class="step">03</span><h2>后端状态</h2></div>
-            <span id="backendMode" class="micro-tag">SERIAL</span>
+            <span id="backendMode" class="micro-tag">OOO</span>
           </div>
-          <div id="serialView" class="serial-view">
-            <div id="stageRail" class="stage-rail"></div>
-            <div class="operand-grid">
-              <div><span>指令</span><strong id="serialInst">0x00000000</strong></div>
-              <div><span>操作码</span><strong id="serialOp">—</strong></div>
-              <div><span>rs1 / 数据</span><strong id="serialRs1">— / 0x00000000</strong></div>
-              <div><span>rs2 / 数据</span><strong id="serialRs2">— / 0x00000000</strong></div>
-              <div><span>rd / 结果</span><strong id="serialRd">— / 0x00000000</strong></div>
-              <div><span>乘除单元</span><strong id="serialMdu">空闲</strong></div>
-            </div>
-          </div>
-          <div id="oooView" class="ooo-view hidden">
+          <div id="oooView" class="ooo-view">
             <div class="queue-grid">
               <div class="queue"><div><span>ROB</span><b id="robText">0 / 0</b></div><progress id="robProgress" value="0" max="1"></progress><small id="robPointers">head 0 · tail 0</small></div>
               <div class="queue"><div><span>RS</span><b id="rsText">0 / 0</b></div><progress id="rsProgress" value="0" max="1"></progress><small>reservation station</small></div>
-              <div class="queue"><div><span>LSQ</span><b id="lsqText">0 / 0</b></div><progress id="lsqProgress" value="0" max="1"></progress><small>load / store queue</small></div>
-              <div class="queue"><div><span>完成队列</span><b id="completionText">0 / 0</b></div><progress id="completionProgress" value="0" max="1"></progress><small id="freePhys">free physical —</small></div>
+              <div class="queue"><div><span>LSQ</span><b id="lsqText">0 / 0</b></div><progress id="lsqProgress" value="0" max="1"></progress><small id="freePhys">free physical —</small></div>
             </div>
             <div class="signal-row"><span id="dispatchSignal">DISPATCH</span><span id="issueSignal">ISSUE</span><span id="cdbSignal">CDB</span><span id="branchSignal">BRANCH</span><span id="mduSignal">MDU</span></div>
           </div>
