@@ -1,0 +1,349 @@
+{
+  "topology": [
+    "Big",
+    "Big"
+  ],
+  "priority": 0,
+  "latency": 10,
+  "stress": false,
+  "foreground": 0,
+  "exe_sha256": "3dc8fa79fe766ffa752a95eae5b8cd698488e7d56e852ba670c598b28043b042",
+  "manifest": [
+    [
+      0,
+      0,
+      "towers",
+      "d11db70f511e791eee92b05e28cbbfddd5e99876caf130aece4a02b51b3e274a"
+    ],
+    [
+      0,
+      0,
+      "rsort",
+      "5f8be6b419b77f0119ab120050642641763fe44e5d0d9c6d262349cc99e84100"
+    ],
+    [
+      0,
+      0,
+      "rsort",
+      "5f8be6b419b77f0119ab120050642641763fe44e5d0d9c6d262349cc99e84100"
+    ],
+    [
+      0,
+      0,
+      "multiply",
+      "b0f919fb75b044c55eacaa6257e37cebbdb0fde0b89b9b6595c2a2b5045ed98a"
+    ],
+    [
+      0,
+      0,
+      "multiply",
+      "b0f919fb75b044c55eacaa6257e37cebbdb0fde0b89b9b6595c2a2b5045ed98a"
+    ],
+    [
+      0,
+      0,
+      "multiply",
+      "b0f919fb75b044c55eacaa6257e37cebbdb0fde0b89b9b6595c2a2b5045ed98a"
+    ],
+    [
+      0,
+      0,
+      "multiply",
+      "b0f919fb75b044c55eacaa6257e37cebbdb0fde0b89b9b6595c2a2b5045ed98a"
+    ],
+    [
+      0,
+      0,
+      "multiply",
+      "b0f919fb75b044c55eacaa6257e37cebbdb0fde0b89b9b6595c2a2b5045ed98a"
+    ],
+    [
+      0,
+      0,
+      "multiply",
+      "b0f919fb75b044c55eacaa6257e37cebbdb0fde0b89b9b6595c2a2b5045ed98a"
+    ],
+    [
+      0,
+      0,
+      "median",
+      "f744d083b624c0a4c6ffd11ecfc8d9bfa4150de0ef2dc4f712b55c80df2f9c7b"
+    ],
+    [
+      0,
+      0,
+      "median",
+      "f744d083b624c0a4c6ffd11ecfc8d9bfa4150de0ef2dc4f712b55c80df2f9c7b"
+    ],
+    [
+      0,
+      0,
+      "vvadd",
+      "88d3596214484a39f37f31100f1ca7a7e5f9953b61978da0c881b4069eb52f92"
+    ],
+    [
+      1,
+      0,
+      "qsort",
+      "7c16681f12753d7f65a34a19586f50dd11698b50c133a0f91198528a3c720d45"
+    ],
+    [
+      1,
+      0,
+      "qsort",
+      "7c16681f12753d7f65a34a19586f50dd11698b50c133a0f91198528a3c720d45"
+    ],
+    [
+      1,
+      0,
+      "multiply",
+      "b0f919fb75b044c55eacaa6257e37cebbdb0fde0b89b9b6595c2a2b5045ed98a"
+    ],
+    [
+      1,
+      0,
+      "multiply",
+      "b0f919fb75b044c55eacaa6257e37cebbdb0fde0b89b9b6595c2a2b5045ed98a"
+    ],
+    [
+      1,
+      0,
+      "multiply",
+      "b0f919fb75b044c55eacaa6257e37cebbdb0fde0b89b9b6595c2a2b5045ed98a"
+    ],
+    [
+      1,
+      0,
+      "multiply",
+      "b0f919fb75b044c55eacaa6257e37cebbdb0fde0b89b9b6595c2a2b5045ed98a"
+    ],
+    [
+      1,
+      0,
+      "multiply",
+      "b0f919fb75b044c55eacaa6257e37cebbdb0fde0b89b9b6595c2a2b5045ed98a"
+    ],
+    [
+      1,
+      0,
+      "multiply",
+      "b0f919fb75b044c55eacaa6257e37cebbdb0fde0b89b9b6595c2a2b5045ed98a"
+    ],
+    [
+      1,
+      0,
+      "multiply",
+      "b0f919fb75b044c55eacaa6257e37cebbdb0fde0b89b9b6595c2a2b5045ed98a"
+    ],
+    [
+      1,
+      0,
+      "multiply",
+      "b0f919fb75b044c55eacaa6257e37cebbdb0fde0b89b9b6595c2a2b5045ed98a"
+    ],
+    [
+      1,
+      0,
+      "towers",
+      "d11db70f511e791eee92b05e28cbbfddd5e99876caf130aece4a02b51b3e274a"
+    ],
+    [
+      1,
+      0,
+      "vvadd",
+      "88d3596214484a39f37f31100f1ca7a7e5f9953b61978da0c881b4069eb52f92"
+    ]
+  ],
+  "replay_scope": "1852f67e1d480c754bf4500397eab606c883465e498f9a7ff0e0d91f77dc880b-Big-Big-p0-shared@balanced-software-multiply-heavy",
+  "name": "software-multiply-heavy-balanced-501-towers",
+  "exit_code": 0,
+  "elapsed_s": 45.572,
+  "pass": true,
+  "measurement": {
+    "cycles": 436141,
+    "checked_output_words": 0,
+    "drained_cycles": 436142,
+    "reads": 37190,
+    "writes": 8240,
+    "jobs": [
+      {
+        "id": 0,
+        "core": 0,
+        "name": "towers",
+        "completed": 4947,
+        "result": 0
+      },
+      {
+        "id": 1,
+        "core": 0,
+        "name": "rsort",
+        "completed": 158756,
+        "result": 0
+      },
+      {
+        "id": 2,
+        "core": 0,
+        "name": "rsort",
+        "completed": 311988,
+        "result": 0
+      },
+      {
+        "id": 3,
+        "core": 0,
+        "name": "multiply",
+        "completed": 329507,
+        "result": 0
+      },
+      {
+        "id": 4,
+        "core": 0,
+        "name": "multiply",
+        "completed": 347026,
+        "result": 0
+      },
+      {
+        "id": 5,
+        "core": 0,
+        "name": "multiply",
+        "completed": 364545,
+        "result": 0
+      },
+      {
+        "id": 6,
+        "core": 0,
+        "name": "multiply",
+        "completed": 382064,
+        "result": 0
+      },
+      {
+        "id": 7,
+        "core": 0,
+        "name": "multiply",
+        "completed": 399583,
+        "result": 0
+      },
+      {
+        "id": 8,
+        "core": 0,
+        "name": "multiply",
+        "completed": 417102,
+        "result": 0
+      },
+      {
+        "id": 9,
+        "core": 0,
+        "name": "median",
+        "completed": 424645,
+        "result": 0
+      },
+      {
+        "id": 10,
+        "core": 0,
+        "name": "median",
+        "completed": 432191,
+        "result": 0
+      },
+      {
+        "id": 11,
+        "core": 0,
+        "name": "vvadd",
+        "completed": 436057,
+        "result": 0
+      },
+      {
+        "id": 12,
+        "core": 1,
+        "name": "qsort",
+        "completed": 143849,
+        "result": 0
+      },
+      {
+        "id": 13,
+        "core": 1,
+        "name": "qsort",
+        "completed": 287299,
+        "result": 0
+      },
+      {
+        "id": 14,
+        "core": 1,
+        "name": "multiply",
+        "completed": 304827,
+        "result": 0
+      },
+      {
+        "id": 15,
+        "core": 1,
+        "name": "multiply",
+        "completed": 322396,
+        "result": 0
+      },
+      {
+        "id": 16,
+        "core": 1,
+        "name": "multiply",
+        "completed": 339910,
+        "result": 0
+      },
+      {
+        "id": 17,
+        "core": 1,
+        "name": "multiply",
+        "completed": 357429,
+        "result": 0
+      },
+      {
+        "id": 18,
+        "core": 1,
+        "name": "multiply",
+        "completed": 374948,
+        "result": 0
+      },
+      {
+        "id": 19,
+        "core": 1,
+        "name": "multiply",
+        "completed": 392467,
+        "result": 0
+      },
+      {
+        "id": 20,
+        "core": 1,
+        "name": "multiply",
+        "completed": 409986,
+        "result": 0
+      },
+      {
+        "id": 21,
+        "core": 1,
+        "name": "multiply",
+        "completed": 427525,
+        "result": 0
+      },
+      {
+        "id": 22,
+        "core": 1,
+        "name": "towers",
+        "completed": 432295,
+        "result": 0
+      },
+      {
+        "id": 23,
+        "core": 1,
+        "name": "vvadd",
+        "completed": 436141,
+        "result": 0
+      }
+    ],
+    "cores": [
+      {
+        "busy": 435847,
+        "bus_wait": 1482
+      },
+      {
+        "busy": 435931,
+        "bus_wait": 1510
+      }
+    ]
+  }
+}

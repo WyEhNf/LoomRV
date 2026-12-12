@@ -1,0 +1,350 @@
+{
+  "topology": [
+    "BigQ8",
+    "BigQ8"
+  ],
+  "priority": 1,
+  "latency": 10,
+  "stress": false,
+  "foreground": 0,
+  "exe_sha256": "2056d96ddeba7531e34afcabe3fe59b6a9504c08dfab5a844d80581859a7a69c",
+  "manifest": [
+    [
+      0,
+      0,
+      "rsort",
+      "5f8be6b419b77f0119ab120050642641763fe44e5d0d9c6d262349cc99e84100"
+    ],
+    [
+      1,
+      0,
+      "median",
+      "f744d083b624c0a4c6ffd11ecfc8d9bfa4150de0ef2dc4f712b55c80df2f9c7b"
+    ],
+    [
+      0,
+      0,
+      "multiply",
+      "b0f919fb75b044c55eacaa6257e37cebbdb0fde0b89b9b6595c2a2b5045ed98a"
+    ],
+    [
+      1,
+      0,
+      "vvadd",
+      "88d3596214484a39f37f31100f1ca7a7e5f9953b61978da0c881b4069eb52f92"
+    ],
+    [
+      0,
+      0,
+      "median",
+      "f744d083b624c0a4c6ffd11ecfc8d9bfa4150de0ef2dc4f712b55c80df2f9c7b"
+    ],
+    [
+      1,
+      0,
+      "towers",
+      "d11db70f511e791eee92b05e28cbbfddd5e99876caf130aece4a02b51b3e274a"
+    ],
+    [
+      0,
+      0,
+      "qsort",
+      "7c16681f12753d7f65a34a19586f50dd11698b50c133a0f91198528a3c720d45"
+    ],
+    [
+      1,
+      0,
+      "median",
+      "f744d083b624c0a4c6ffd11ecfc8d9bfa4150de0ef2dc4f712b55c80df2f9c7b"
+    ],
+    [
+      0,
+      0,
+      "towers",
+      "d11db70f511e791eee92b05e28cbbfddd5e99876caf130aece4a02b51b3e274a"
+    ],
+    [
+      1,
+      0,
+      "median",
+      "f744d083b624c0a4c6ffd11ecfc8d9bfa4150de0ef2dc4f712b55c80df2f9c7b"
+    ],
+    [
+      0,
+      0,
+      "vvadd",
+      "88d3596214484a39f37f31100f1ca7a7e5f9953b61978da0c881b4069eb52f92"
+    ],
+    [
+      1,
+      0,
+      "vvadd",
+      "88d3596214484a39f37f31100f1ca7a7e5f9953b61978da0c881b4069eb52f92"
+    ],
+    [
+      0,
+      0,
+      "towers",
+      "d11db70f511e791eee92b05e28cbbfddd5e99876caf130aece4a02b51b3e274a"
+    ],
+    [
+      1,
+      0,
+      "median",
+      "f744d083b624c0a4c6ffd11ecfc8d9bfa4150de0ef2dc4f712b55c80df2f9c7b"
+    ],
+    [
+      0,
+      0,
+      "towers",
+      "d11db70f511e791eee92b05e28cbbfddd5e99876caf130aece4a02b51b3e274a"
+    ],
+    [
+      1,
+      0,
+      "median",
+      "f744d083b624c0a4c6ffd11ecfc8d9bfa4150de0ef2dc4f712b55c80df2f9c7b"
+    ],
+    [
+      0,
+      0,
+      "vvadd",
+      "88d3596214484a39f37f31100f1ca7a7e5f9953b61978da0c881b4069eb52f92"
+    ],
+    [
+      1,
+      0,
+      "vvadd",
+      "88d3596214484a39f37f31100f1ca7a7e5f9953b61978da0c881b4069eb52f92"
+    ],
+    [
+      0,
+      0,
+      "towers",
+      "d11db70f511e791eee92b05e28cbbfddd5e99876caf130aece4a02b51b3e274a"
+    ],
+    [
+      1,
+      0,
+      "multiply",
+      "b0f919fb75b044c55eacaa6257e37cebbdb0fde0b89b9b6595c2a2b5045ed98a"
+    ],
+    [
+      0,
+      0,
+      "towers",
+      "d11db70f511e791eee92b05e28cbbfddd5e99876caf130aece4a02b51b3e274a"
+    ],
+    [
+      1,
+      0,
+      "vvadd",
+      "88d3596214484a39f37f31100f1ca7a7e5f9953b61978da0c881b4069eb52f92"
+    ],
+    [
+      0,
+      0,
+      "towers",
+      "d11db70f511e791eee92b05e28cbbfddd5e99876caf130aece4a02b51b3e274a"
+    ],
+    [
+      1,
+      0,
+      "vvadd",
+      "88d3596214484a39f37f31100f1ca7a7e5f9953b61978da0c881b4069eb52f92"
+    ]
+  ],
+  "runtime_pool": true,
+  "replay_scope": "1852f67e1d480c754bf4500397eab606c883465e498f9a7ff0e0d91f77dc880b-BigQ8-BigQ8-p1-shared@runtime-fifo-short-heavy",
+  "name": "short-heavy-runtime-fifo-501-rsort",
+  "exit_code": 0,
+  "elapsed_s": 22.367,
+  "pass": true,
+  "measurement": {
+    "cycles": 219929,
+    "checked_output_words": 0,
+    "drained_cycles": 219930,
+    "reads": 31816,
+    "writes": 4132,
+    "jobs": [
+      {
+        "id": 0,
+        "core": 0,
+        "name": "rsort",
+        "completed": 153139,
+        "result": 0
+      },
+      {
+        "id": 1,
+        "core": 1,
+        "name": "median",
+        "completed": 7692,
+        "result": 0
+      },
+      {
+        "id": 2,
+        "core": 1,
+        "name": "multiply",
+        "completed": 25237,
+        "result": 0
+      },
+      {
+        "id": 3,
+        "core": 1,
+        "name": "vvadd",
+        "completed": 29023,
+        "result": 0
+      },
+      {
+        "id": 4,
+        "core": 1,
+        "name": "median",
+        "completed": 36615,
+        "result": 0
+      },
+      {
+        "id": 5,
+        "core": 1,
+        "name": "towers",
+        "completed": 41340,
+        "result": 0
+      },
+      {
+        "id": 6,
+        "core": 1,
+        "name": "qsort",
+        "completed": 184957,
+        "result": 0
+      },
+      {
+        "id": 7,
+        "core": 0,
+        "name": "median",
+        "completed": 160663,
+        "result": 0
+      },
+      {
+        "id": 8,
+        "core": 0,
+        "name": "towers",
+        "completed": 165388,
+        "result": 0
+      },
+      {
+        "id": 9,
+        "core": 0,
+        "name": "median",
+        "completed": 172962,
+        "result": 0
+      },
+      {
+        "id": 10,
+        "core": 0,
+        "name": "vvadd",
+        "completed": 176859,
+        "result": 0
+      },
+      {
+        "id": 11,
+        "core": 0,
+        "name": "vvadd",
+        "completed": 180756,
+        "result": 0
+      },
+      {
+        "id": 12,
+        "core": 0,
+        "name": "towers",
+        "completed": 185562,
+        "result": 0
+      },
+      {
+        "id": 13,
+        "core": 1,
+        "name": "median",
+        "completed": 192572,
+        "result": 0
+      },
+      {
+        "id": 14,
+        "core": 0,
+        "name": "towers",
+        "completed": 190355,
+        "result": 0
+      },
+      {
+        "id": 15,
+        "core": 0,
+        "name": "median",
+        "completed": 198106,
+        "result": 0
+      },
+      {
+        "id": 16,
+        "core": 1,
+        "name": "vvadd",
+        "completed": 196465,
+        "result": 0
+      },
+      {
+        "id": 17,
+        "core": 1,
+        "name": "vvadd",
+        "completed": 200343,
+        "result": 0
+      },
+      {
+        "id": 18,
+        "core": 0,
+        "name": "towers",
+        "completed": 202951,
+        "result": 0
+      },
+      {
+        "id": 19,
+        "core": 1,
+        "name": "multiply",
+        "completed": 217908,
+        "result": 0
+      },
+      {
+        "id": 20,
+        "core": 0,
+        "name": "towers",
+        "completed": 207686,
+        "result": 0
+      },
+      {
+        "id": 21,
+        "core": 0,
+        "name": "vvadd",
+        "completed": 211433,
+        "result": 0
+      },
+      {
+        "id": 22,
+        "core": 0,
+        "name": "towers",
+        "completed": 216170,
+        "result": 0
+      },
+      {
+        "id": 23,
+        "core": 0,
+        "name": "vvadd",
+        "completed": 219929,
+        "result": 0
+      }
+    ],
+    "cores": [
+      {
+        "busy": 219683,
+        "bus_wait": 1199
+      },
+      {
+        "busy": 217734,
+        "bus_wait": 1601
+      }
+    ]
+  }
+}

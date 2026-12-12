@@ -1,0 +1,359 @@
+{
+  "topology": [
+    "Big",
+    "LittleD256",
+    "LittleD256",
+    "LittleD256"
+  ],
+  "priority": 1,
+  "latency": 10,
+  "stress": false,
+  "foreground": 0,
+  "exe_sha256": "6ff543b5e19eaff4b47936afbe483a6d59df408bdf75951a151ed235f40bc6cd",
+  "manifest": [
+    [
+      0,
+      0,
+      "multiply",
+      "b0f919fb75b044c55eacaa6257e37cebbdb0fde0b89b9b6595c2a2b5045ed98a"
+    ],
+    [
+      0,
+      0,
+      "rsort",
+      "5f8be6b419b77f0119ab120050642641763fe44e5d0d9c6d262349cc99e84100"
+    ],
+    [
+      0,
+      0,
+      "rsort",
+      "5f8be6b419b77f0119ab120050642641763fe44e5d0d9c6d262349cc99e84100"
+    ],
+    [
+      1,
+      0,
+      "multiply",
+      "b0f919fb75b044c55eacaa6257e37cebbdb0fde0b89b9b6595c2a2b5045ed98a"
+    ],
+    [
+      1,
+      0,
+      "multiply",
+      "b0f919fb75b044c55eacaa6257e37cebbdb0fde0b89b9b6595c2a2b5045ed98a"
+    ],
+    [
+      1,
+      0,
+      "multiply",
+      "b0f919fb75b044c55eacaa6257e37cebbdb0fde0b89b9b6595c2a2b5045ed98a"
+    ],
+    [
+      1,
+      0,
+      "multiply",
+      "b0f919fb75b044c55eacaa6257e37cebbdb0fde0b89b9b6595c2a2b5045ed98a"
+    ],
+    [
+      1,
+      0,
+      "multiply",
+      "b0f919fb75b044c55eacaa6257e37cebbdb0fde0b89b9b6595c2a2b5045ed98a"
+    ],
+    [
+      1,
+      0,
+      "multiply",
+      "b0f919fb75b044c55eacaa6257e37cebbdb0fde0b89b9b6595c2a2b5045ed98a"
+    ],
+    [
+      1,
+      0,
+      "multiply",
+      "b0f919fb75b044c55eacaa6257e37cebbdb0fde0b89b9b6595c2a2b5045ed98a"
+    ],
+    [
+      1,
+      0,
+      "multiply",
+      "b0f919fb75b044c55eacaa6257e37cebbdb0fde0b89b9b6595c2a2b5045ed98a"
+    ],
+    [
+      1,
+      0,
+      "multiply",
+      "b0f919fb75b044c55eacaa6257e37cebbdb0fde0b89b9b6595c2a2b5045ed98a"
+    ],
+    [
+      1,
+      0,
+      "multiply",
+      "b0f919fb75b044c55eacaa6257e37cebbdb0fde0b89b9b6595c2a2b5045ed98a"
+    ],
+    [
+      1,
+      0,
+      "multiply",
+      "b0f919fb75b044c55eacaa6257e37cebbdb0fde0b89b9b6595c2a2b5045ed98a"
+    ],
+    [
+      1,
+      0,
+      "median",
+      "f744d083b624c0a4c6ffd11ecfc8d9bfa4150de0ef2dc4f712b55c80df2f9c7b"
+    ],
+    [
+      1,
+      0,
+      "median",
+      "f744d083b624c0a4c6ffd11ecfc8d9bfa4150de0ef2dc4f712b55c80df2f9c7b"
+    ],
+    [
+      2,
+      0,
+      "qsort",
+      "7c16681f12753d7f65a34a19586f50dd11698b50c133a0f91198528a3c720d45"
+    ],
+    [
+      2,
+      0,
+      "multiply",
+      "b0f919fb75b044c55eacaa6257e37cebbdb0fde0b89b9b6595c2a2b5045ed98a"
+    ],
+    [
+      2,
+      0,
+      "multiply",
+      "b0f919fb75b044c55eacaa6257e37cebbdb0fde0b89b9b6595c2a2b5045ed98a"
+    ],
+    [
+      2,
+      0,
+      "vvadd",
+      "88d3596214484a39f37f31100f1ca7a7e5f9953b61978da0c881b4069eb52f92"
+    ],
+    [
+      2,
+      0,
+      "vvadd",
+      "88d3596214484a39f37f31100f1ca7a7e5f9953b61978da0c881b4069eb52f92"
+    ],
+    [
+      3,
+      0,
+      "qsort",
+      "7c16681f12753d7f65a34a19586f50dd11698b50c133a0f91198528a3c720d45"
+    ],
+    [
+      3,
+      0,
+      "towers",
+      "d11db70f511e791eee92b05e28cbbfddd5e99876caf130aece4a02b51b3e274a"
+    ],
+    [
+      3,
+      0,
+      "towers",
+      "d11db70f511e791eee92b05e28cbbfddd5e99876caf130aece4a02b51b3e274a"
+    ]
+  ],
+  "replay_scope": "1852f67e1d480c754bf4500397eab606c883465e498f9a7ff0e0d91f77dc880b-Big-LittleD256-LittleD256-LittleD256-p1-shared@balanced-software-multiply-heavy",
+  "name": "software-multiply-heavy-balanced-501-multiply",
+  "exit_code": 0,
+  "elapsed_s": 34.793,
+  "pass": true,
+  "measurement": {
+    "cycles": 324489,
+    "checked_output_words": 0,
+    "drained_cycles": 324490,
+    "reads": 45528,
+    "writes": 16240,
+    "jobs": [
+      {
+        "id": 0,
+        "core": 0,
+        "name": "multiply",
+        "completed": 17506,
+        "result": 0
+      },
+      {
+        "id": 1,
+        "core": 0,
+        "name": "rsort",
+        "completed": 170911,
+        "result": 0
+      },
+      {
+        "id": 2,
+        "core": 0,
+        "name": "rsort",
+        "completed": 324489,
+        "result": 0
+      },
+      {
+        "id": 3,
+        "core": 1,
+        "name": "multiply",
+        "completed": 24155,
+        "result": 0
+      },
+      {
+        "id": 4,
+        "core": 1,
+        "name": "multiply",
+        "completed": 48194,
+        "result": 0
+      },
+      {
+        "id": 5,
+        "core": 1,
+        "name": "multiply",
+        "completed": 72206,
+        "result": 0
+      },
+      {
+        "id": 6,
+        "core": 1,
+        "name": "multiply",
+        "completed": 96197,
+        "result": 0
+      },
+      {
+        "id": 7,
+        "core": 1,
+        "name": "multiply",
+        "completed": 120195,
+        "result": 0
+      },
+      {
+        "id": 8,
+        "core": 1,
+        "name": "multiply",
+        "completed": 144195,
+        "result": 0
+      },
+      {
+        "id": 9,
+        "core": 1,
+        "name": "multiply",
+        "completed": 168192,
+        "result": 0
+      },
+      {
+        "id": 10,
+        "core": 1,
+        "name": "multiply",
+        "completed": 192217,
+        "result": 0
+      },
+      {
+        "id": 11,
+        "core": 1,
+        "name": "multiply",
+        "completed": 216278,
+        "result": 0
+      },
+      {
+        "id": 12,
+        "core": 1,
+        "name": "multiply",
+        "completed": 240280,
+        "result": 0
+      },
+      {
+        "id": 13,
+        "core": 1,
+        "name": "multiply",
+        "completed": 264285,
+        "result": 0
+      },
+      {
+        "id": 14,
+        "core": 1,
+        "name": "median",
+        "completed": 274419,
+        "result": 0
+      },
+      {
+        "id": 15,
+        "core": 1,
+        "name": "median",
+        "completed": 284467,
+        "result": 0
+      },
+      {
+        "id": 16,
+        "core": 2,
+        "name": "qsort",
+        "completed": 215271,
+        "result": 0
+      },
+      {
+        "id": 17,
+        "core": 2,
+        "name": "multiply",
+        "completed": 239282,
+        "result": 0
+      },
+      {
+        "id": 18,
+        "core": 2,
+        "name": "multiply",
+        "completed": 263278,
+        "result": 0
+      },
+      {
+        "id": 19,
+        "core": 2,
+        "name": "vvadd",
+        "completed": 271498,
+        "result": 0
+      },
+      {
+        "id": 20,
+        "core": 2,
+        "name": "vvadd",
+        "completed": 279696,
+        "result": 0
+      },
+      {
+        "id": 21,
+        "core": 3,
+        "name": "qsort",
+        "completed": 215395,
+        "result": 0
+      },
+      {
+        "id": 22,
+        "core": 3,
+        "name": "towers",
+        "completed": 222937,
+        "result": 0
+      },
+      {
+        "id": 23,
+        "core": 3,
+        "name": "towers",
+        "completed": 230466,
+        "result": 0
+      }
+    ],
+    "cores": [
+      {
+        "busy": 324441,
+        "bus_wait": 930
+      },
+      {
+        "busy": 284239,
+        "bus_wait": 1346
+      },
+      {
+        "busy": 279612,
+        "bus_wait": 2139
+      },
+      {
+        "busy": 230418,
+        "bus_wait": 1752
+      }
+    ]
+  }
+}
