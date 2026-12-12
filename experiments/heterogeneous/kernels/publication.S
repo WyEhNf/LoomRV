@@ -1,0 +1,41 @@
+.section .text
+.globl _start
+_start:
+  li s0,0x08000000
+#if PRODUCER
+  li t0,0x89
+  sb t0,0(s0)
+  li t0,0xab
+  sb t0,1(s0)
+  li t0,0xfedc
+  sh t0,2(s0)
+  li t0,1
+  sw t0,4(s0)
+  li a0,7
+#else
+1:lw t0,4(s0)
+  beqz t0,1b
+  lw t0,0(s0)
+  li t1,0xfedcab89
+  bne t0,t1,2f
+  lb t0,1(s0)
+  li t1,-85
+  bne t0,t1,2f
+  lbu t0,0(s0)
+  li t1,137
+  bne t0,t1,2f
+  lh t0,2(s0)
+  li t1,-292
+  bne t0,t1,2f
+  lhu t0,2(s0)
+  li t1,0xfedc
+  bne t0,t1,2f
+  li t1,0xc001c0de
+  sw t1,8(s0)
+  li a0,13
+  j 3f
+2:li a0,99
+#endif
+3:li t0,0x80000000
+  sw a0,0(t0)
+4:j 4b
