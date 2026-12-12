@@ -1,0 +1,12 @@
+{
+  "exe_sha256": "4a5ac95e85ae35abd4b3b34924b95ecae3c71acee3a7370550280c19e1d8266b",
+  "image_sha256": "d11db70f511e791eee92b05e28cbbfddd5e99876caf130aece4a02b51b3e274a",
+  "expected": 0,
+  "latency": 10,
+  "case": "perf_towers",
+  "profile": "Big",
+  "pass": true,
+  "cycles": 4719,
+  "elapsed_s": 0.184,
+  "log": "PASS cycles=4719 result=0 expected=0"
+}

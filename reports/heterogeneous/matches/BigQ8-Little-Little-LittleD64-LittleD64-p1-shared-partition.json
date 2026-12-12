@@ -1,0 +1,16 @@
+{
+  "verified": true,
+  "tag": "BigQ8-Little-Little-LittleD64-LittleD64-p1-shared",
+  "flow": "partition",
+  "cores": [
+    "BigQ8",
+    "Little",
+    "Little",
+    "LittleD64",
+    "LittleD64"
+  ],
+  "exe_sha256": "7a9a33a7429c6eb138232af4e2dfcc9476e0d13c3d904bf5713959868a45b445",
+  "netlist_sha256": "9eca3de07e9c66d663fc550df5b2b609b7104667ed100b48d29ed4ba9c5a7f8a",
+  "ppa_report_sha256": "6a2d05bd8de1b35ffe2695c76a162b424289a7292af54bbd15d4d49c8fdeb5ae",
+  "simulation_build_sha256": "faf89408cf5e5fc01b23516e175436d750663c0529ba20aa085548ed238cecd2"
+}

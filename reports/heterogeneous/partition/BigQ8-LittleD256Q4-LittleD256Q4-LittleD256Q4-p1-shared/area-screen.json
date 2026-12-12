@@ -1,0 +1,42 @@
+{
+  "topology": [
+    "BigQ8",
+    "LittleD256Q4",
+    "LittleD256Q4",
+    "LittleD256Q4"
+  ],
+  "priority": 1,
+  "area_um2": 62111.376891,
+  "shell_um2": 472.40658,
+  "tile_areas_um2": [
+    32285.280155987683,
+    9784.563385001169,
+    9784.563385001169,
+    9784.563385001169
+  ],
+  "complete_netlist_sha256": "22208540dfeb58a705d02e34f073f50601f939e465ff6b8d65510b29d2f9ebbe",
+  "library_hash": {
+    "asap7sc7p5t_AO_RVT_TT_nldm_211120.lib": "b1ece108c0a2acd8d01c05cee6daee2834425037b1d9aad625d6f1dd640f1940",
+    "asap7sc7p5t_INVBUF_RVT_TT_nldm_220122.lib": "a4ceb32e418e1aac8667e28fbd8e9e46baf520180be4db075598a4d7c681a56e",
+    "asap7sc7p5t_OA_RVT_TT_nldm_211120.lib": "6529c6c72465cd133dfbfb03952327ab2774bb6aa4be866d78fd7bc6c58c9f6f",
+    "asap7sc7p5t_SEQ_RVT_TT_nldm_220123.lib": "57a0b403485b99ebd676942af4673ac086b86c7c75fbdc3e5c0038501dd22ba3",
+    "asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib": "fa92e6ab1481810602811b1eea54bc016a341f11fb5188d7512c026599adf038",
+    "fakeram_asap7_128x16.lib": "5c11dedd4056840f41ffb44bd6d9cffd01ec9fed7f096de2fd3cadeacd48ff87",
+    "fakeram_asap7_1x32.lib": "a25cd082706abb08f88956038bd1454be65953637ece1cf24760166f63299320",
+    "fakeram_asap7_4x16.lib": "5fa947234976f886b9122e064b779db972d2fa4f66207ffb901bbf151dfbd4e3",
+    "fakeram_asap7_512x19.lib": "02217c356a74408903e708de1ad741c1a854db2da5e2353ca44b5908677245a8",
+    "fakeram_asap7_512x8.lib": "234bb1a292c2b13a02fb33f47ceb5bfe7c49bdbfd6264bfc036daf90f9d1a45e",
+    "fakeram_asap7_128x21.lib": "f1237699da0a42aefa6958d244765da28d4cd5a2d0a7d90be5876bcbec613043",
+    "fakeram_asap7_128x8.lib": "8e6be64ddab5f90a4e926e2eae4677d6d94a36d43e6a442109ba97d160e9afec",
+    "fakeram_asap7_32x16.lib": "117a89caa09a82d0091adc079a4096f87f7f2ee2f80367b568e47849c1bb2cd1"
+  },
+  "tile_hash": {
+    "BigQ8": "4109dc824bcc7b1f2b3a2bf607c2464f5f0ed8dd4335e52ffb855c2610c76e20",
+    "LittleD256Q4": "011907ffc65321b054c9641c0d2fdac0c17d1ca9ec493943b1eb27344f5ab898"
+  },
+  "shell_sources": {
+    "shell_input.sv": "a49688df3b4947d0b67580aa891d6eed38d6ea5bf9f059d299c825cccb678831",
+    "cluster_fabric.sv": "498d51206a89751c1c621c63c0249b4ef17863f95315cbb6ddbd8222d22d154c",
+    "cluster_sequencer.sv": "707b0aa8abe3c11ae0a4385e7da8d4f6bcafaa611ade34a936c4ee0899dee83a"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "exe_sha256": "47649cb1cf05b2f244e3566cd3c8c9c61453f8a520eaca4198bb04d67fac1b1c",
+  "image_sha256": "a8f378727a34303ed5f47854b6d864202e448c92b4036f8da4e558de329f70d9",
+  "expected": 178,
+  "latency": 10,
+  "case": "correctness_gcd",
+  "profile": "BigF2Q8",
+  "pass": true,
+  "cycles": 418,
+  "elapsed_s": 0.109,
+  "log": "PASS cycles=418 result=178 expected=178"
+}

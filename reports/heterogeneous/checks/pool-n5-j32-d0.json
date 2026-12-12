@@ -1,0 +1,14 @@
+{
+  "pass": true,
+  "counts": {
+    "dynamic": 0,
+    "cores": 5,
+    "jobs": 32,
+    "cycles": 94,
+    "concurrent_drains": 9
+  },
+  "source_sha256": {
+    "cluster_pool.sv": "28bf89793086c4c25704ba281cf03a733a3edaa62c8726159803aed84e6cfc83",
+    "pool_tb.sv": "3fcb81c457b606387598cb7030ef230ef3a7705e05a6f20374a62bd6ec5a4bb1"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "verified": true,
+  "tag": "Big-LittleD256-LittleD256-LittleD256-p1-shared",
+  "flow": "partition",
+  "cores": [
+    "Big",
+    "LittleD256",
+    "LittleD256",
+    "LittleD256"
+  ],
+  "exe_sha256": "6ff543b5e19eaff4b47936afbe483a6d59df408bdf75951a151ed235f40bc6cd",
+  "netlist_sha256": "2ed35de1485c1cd370db56b401a0951213d57272fb7eea62551c7c1537e1e120",
+  "ppa_report_sha256": "9e900075bdbcec5ba922f6524884fa4246a405506a4c3bdde1629766d7317369",
+  "simulation_build_sha256": "b71a98f396c62eb4cef56fae7e4caf49c169d2ca87966de1f59c7b83811718aa"
+}

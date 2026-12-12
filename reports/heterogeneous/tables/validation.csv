@@ -1,0 +1,9 @@
+topology,policy,scenarios,complete,unique_manifests,worst_foreground_ratio,geometric_cycles,phase,flat_area_um2,flat_fmax_mhz,flat_status,partition_area_um2,partition_fmax_mhz,partition_status
+Big-Big-p0-shared,balanced,60,True,6,1.0368423458426659,663454.6317543853,validation,65788.83595171086,455.92163846838827,feasible,65875.470312,486.6920152091255,feasible
+Big-LittleD256-LittleD256-LittleD256-p1-shared,balanced,60,True,6,1.0,498086.45339925244,validation,,,unmeasured hardware,62356.116771,418.9852700490998,feasible
+Big-p1-shared,aware,60,True,6,1.0,1319686.000000001,validation,,,unmeasured hardware,33030.974256,486.6920152091255,feasible
+BigQ8-BigQ8-p0-shared,balanced,60,True,6,1.0153020134228188,662216.669478007,validation,,,unmeasured hardware,64890.066432,459.19282511210764,feasible
+BigQ8-BigQ8-p1-shared,aware,60,True,6,1.000057123272021,662732.9029122863,validation,,,unmeasured hardware,64895.023632,459.19282511210764,feasible
+BigQ8-BigQ8-p1-shared,balanced,60,True,6,1.000057123272021,662091.2287843573,validation,,,unmeasured hardware,64895.023632,459.19282511210764,feasible
+BigQ8-BigQ8-p1-shared,runtime-fifo,60,True,60,1.000057123272021,681690.0331915201,validation,,,unmeasured hardware,64895.023632,459.19282511210764,feasible
+BigQ8-Little-Little-LittleD64-LittleD64-p1-shared,balanced,60,True,6,1.000057123272021,479515.77413733385,validation,65549.90947966256,416.260162601626,feasible,65659.08452,425.07264425072646,feasible

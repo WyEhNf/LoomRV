@@ -1,0 +1,13 @@
+{
+  "verified": true,
+  "tag": "Big-Big-p0-shared",
+  "flow": "flat",
+  "cores": [
+    "Big",
+    "Big"
+  ],
+  "exe_sha256": "3dc8fa79fe766ffa752a95eae5b8cd698488e7d56e852ba670c598b28043b042",
+  "netlist_sha256": "5cab4cb06222197933d5cb7cb857690459bd8de3268be1bf4d982e5ea02665cb",
+  "ppa_report_sha256": "e8d11bcbbe7cf1ecdfaf52cf85f1f08e6def9aeefee3bfecdd1e682720fae863",
+  "simulation_build_sha256": "6e54a655eddc281c28f471f602b85e2821b4eb47e194ee804ef251d5721e8761"
+}

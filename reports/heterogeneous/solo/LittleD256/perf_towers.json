@@ -1,0 +1,12 @@
+{
+  "exe_sha256": "82503484f79adbc98454035bc8b7b45e2251e1288ff6d5c8c8828e8ad2fcf878",
+  "image_sha256": "d11db70f511e791eee92b05e28cbbfddd5e99876caf130aece4a02b51b3e274a",
+  "expected": 0,
+  "latency": 10,
+  "case": "perf_towers",
+  "profile": "LittleD256",
+  "pass": true,
+  "cycles": 7515,
+  "elapsed_s": 0.142,
+  "log": "PASS cycles=7515 result=0 expected=0"
+}

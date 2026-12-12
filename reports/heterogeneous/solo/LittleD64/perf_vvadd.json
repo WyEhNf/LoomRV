@@ -1,0 +1,12 @@
+{
+  "exe_sha256": "cb0529d975f6bb33ef900e7e950b1a3fdeb49518afa6260e2c2cf57ff6e6ef5c",
+  "image_sha256": "88d3596214484a39f37f31100f1ca7a7e5f9953b61978da0c881b4069eb52f92",
+  "expected": 0,
+  "latency": 10,
+  "case": "perf_vvadd",
+  "profile": "LittleD64",
+  "pass": true,
+  "cycles": 9089,
+  "elapsed_s": 0.126,
+  "log": "PASS cycles=9089 result=0 expected=0"
+}

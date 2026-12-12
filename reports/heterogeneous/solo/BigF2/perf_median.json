@@ -1,0 +1,12 @@
+{
+  "exe_sha256": "f816fa72121b864e5c1ec241c0ca9b3f947b9614e61fddde0896fb6431aba769",
+  "image_sha256": "f744d083b624c0a4c6ffd11ecfc8d9bfa4150de0ef2dc4f712b55c80df2f9c7b",
+  "expected": 0,
+  "latency": 10,
+  "case": "perf_median",
+  "profile": "BigF2",
+  "pass": true,
+  "cycles": 7566,
+  "elapsed_s": 0.39,
+  "log": "PASS cycles=7566 result=0 expected=0"
+}

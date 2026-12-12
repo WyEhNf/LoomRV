@@ -1,0 +1,16 @@
+{
+  "verified": true,
+  "tag": "BigQ8-Little-Little-LittleD64-LittleD64-p1-shared",
+  "flow": "flat",
+  "cores": [
+    "BigQ8",
+    "Little",
+    "Little",
+    "LittleD64",
+    "LittleD64"
+  ],
+  "exe_sha256": "7a9a33a7429c6eb138232af4e2dfcc9476e0d13c3d904bf5713959868a45b445",
+  "netlist_sha256": "8f1e75a17b6dcceb1b4356502bd2b00eaff7b127aac0bb78ca172499764442f8",
+  "ppa_report_sha256": "8c38a37ab562609393531b15dad79f9cb98020dccf6d6e3e7dd2ca6e6263059d",
+  "simulation_build_sha256": "faf89408cf5e5fc01b23516e175436d750663c0529ba20aa085548ed238cecd2"
+}

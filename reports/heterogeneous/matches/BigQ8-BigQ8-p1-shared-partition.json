@@ -1,0 +1,13 @@
+{
+  "verified": true,
+  "tag": "BigQ8-BigQ8-p1-shared",
+  "flow": "partition",
+  "cores": [
+    "BigQ8",
+    "BigQ8"
+  ],
+  "exe_sha256": "2056d96ddeba7531e34afcabe3fe59b6a9504c08dfab5a844d80581859a7a69c",
+  "netlist_sha256": "93750cb31800cd46d74414a17c93f38d73f859313f1a098bbbf51e389eb9ba3f",
+  "ppa_report_sha256": "1ba6da1d9fb69776b0e8f61da8ef422311513df19ec77d7e47a0cbbd4faf256f",
+  "simulation_build_sha256": "2ac463066851daf532a35ca1f053c6878ef8611aa2957a081c62f6239a2e7f38"
+}

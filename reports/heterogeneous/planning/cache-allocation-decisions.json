@@ -1,0 +1,135 @@
+{
+  "model_sha256": "a71f70fa7792bc7c5da12acb8697472fa6ef55ec92761eb9f8bc999066270cd7",
+  "reference_sha256": "596fd2028725bdc4838342a1cf55d2bc6e289239e83c0082196d772a5b1e0771",
+  "screens": {
+    "BigQ8": {
+      "reviewed": [
+        {
+          "tag": "BigQ8-LittleD256-LittleD256-LittleD256-Little-p1-shared",
+          "predicted_cycles": 452796.0348758458,
+          "tile_area_lower_bound_um2": 69910.64698799243,
+          "finding": "mapped tiles already exceed reference area"
+        },
+        {
+          "tag": "BigQ8-LittleD256-LittleD256-LittleD256-LittleD64-p1-shared",
+          "predicted_cycles": 455085.2567060485,
+          "tile_area_lower_bound_um2": 69264.7617159924,
+          "finding": "mapped tiles already exceed reference area"
+        },
+        {
+          "tag": "BigQ8-LittleD256-LittleD256-Little-Little-p1-shared",
+          "predicted_cycles": 455096.00000000047,
+          "tile_area_lower_bound_um2": 68728.37635999222,
+          "finding": "mapped tiles already exceed reference area"
+        },
+        {
+          "tag": "BigQ8-LittleD256-Little-Little-Little-p1-shared",
+          "predicted_cycles": 456626.1492752978,
+          "tile_area_lower_bound_um2": 67546.10573199201,
+          "finding": "mapped tiles already exceed reference area"
+        },
+        {
+          "tag": "BigQ8-LittleD256-Little-Little-LittleD64-p1-shared",
+          "predicted_cycles": 457396.8498701254,
+          "tile_area_lower_bound_um2": 66900.22045999198,
+          "finding": "mapped tiles already exceed reference area"
+        },
+        {
+          "tag": "BigQ8-LittleD256-LittleD256-Little-LittleD64-p1-shared",
+          "predicted_cycles": 457396.8498701254,
+          "tile_area_lower_bound_um2": 68082.4910879922,
+          "finding": "mapped tiles already exceed reference area"
+        },
+        {
+          "tag": "BigQ8-Little-Little-Little-LittleD64-p1-shared",
+          "predicted_cycles": 463133.366461023,
+          "tile_area_lower_bound_um2": 65717.94983199178,
+          "full_area_um2": 66304.969792,
+          "finding": "complete linked area exceeds reference"
+        },
+        {
+          "tag": "BigQ8-LittleD256-Little-LittleD64-LittleD64-p1-shared",
+          "predicted_cycles": 471746.82576762384,
+          "tile_area_lower_bound_um2": 66254.33518799195,
+          "finding": "mapped tiles already exceed reference area"
+        },
+        {
+          "tag": "BigQ8-LittleD256-LittleD256-LittleD64-LittleD64-p1-shared",
+          "predicted_cycles": 471746.82576762384,
+          "tile_area_lower_bound_um2": 67436.60581599215,
+          "finding": "mapped tiles already exceed reference area"
+        },
+        {
+          "tag": "BigQ8-Little-Little-LittleD64-LittleD64-p1-shared",
+          "predicted_cycles": 472245.56060056295,
+          "tile_area_lower_bound_um2": 65072.06455999174,
+          "full_area_um2": 65659.08452,
+          "finding": "selected as the highest ranked new mixed allocation that fits"
+        }
+      ],
+      "chosen": "BigQ8-Little-Little-LittleD64-LittleD64-p1-shared"
+    },
+    "BigF2Q8": {
+      "reviewed": [
+        {
+          "tag": "BigF2Q8-LittleD256-LittleD256-LittleD256-Little-p1-shared",
+          "predicted_cycles": 454467.1314062371,
+          "tile_area_lower_bound_um2": 69674.4072479945,
+          "finding": "mapped tiles already exceed reference area"
+        },
+        {
+          "tag": "BigF2Q8-LittleD256-LittleD256-Little-Little-p1-shared",
+          "predicted_cycles": 455096.00000000047,
+          "tile_area_lower_bound_um2": 68492.13661999429,
+          "finding": "mapped tiles already exceed reference area"
+        },
+        {
+          "tag": "BigF2Q8-LittleD256-Little-Little-Little-p1-shared",
+          "predicted_cycles": 458035.0387674701,
+          "tile_area_lower_bound_um2": 67309.86599199408,
+          "finding": "mapped tiles already exceed reference area"
+        },
+        {
+          "tag": "BigF2Q8-LittleD256-LittleD256-LittleD256-LittleD64-p1-shared",
+          "predicted_cycles": 458779.8341554961,
+          "tile_area_lower_bound_um2": 69028.52197599446,
+          "finding": "mapped tiles already exceed reference area"
+        },
+        {
+          "tag": "BigF2Q8-LittleD256-Little-Little-LittleD64-p1-shared",
+          "predicted_cycles": 459414.6704488475,
+          "tile_area_lower_bound_um2": 66663.98071999406,
+          "finding": "mapped tiles already exceed reference area"
+        },
+        {
+          "tag": "BigF2Q8-LittleD256-LittleD256-Little-LittleD64-p1-shared",
+          "predicted_cycles": 459414.6704488475,
+          "tile_area_lower_bound_um2": 67846.25134799426,
+          "finding": "mapped tiles already exceed reference area"
+        },
+        {
+          "tag": "BigF2Q8-Little-Little-Little-LittleD64-p1-shared",
+          "predicted_cycles": 463745.63766478776,
+          "tile_area_lower_bound_um2": 65481.710091993846,
+          "full_area_um2": 66068.730052,
+          "finding": "complete linked area exceeds reference"
+        },
+        {
+          "tag": "BigF2Q8-LittleD256-LittleD256-LittleD64-LittleD64-p1-shared",
+          "predicted_cycles": 472160.1043196974,
+          "tile_area_lower_bound_um2": 67200.36607599423,
+          "finding": "mapped tiles already exceed reference area"
+        },
+        {
+          "tag": "BigF2Q8-Little-Little-LittleD64-LittleD64-p1-shared",
+          "predicted_cycles": 472580.1054681453,
+          "tile_area_lower_bound_um2": 64835.82481999381,
+          "full_area_um2": 65422.84478,
+          "finding": "selected as the highest ranked new mixed allocation that fits"
+        }
+      ],
+      "chosen": "BigF2Q8-Little-Little-LittleD64-LittleD64-p1-shared"
+    }
+  },
+  "finished": true
+}

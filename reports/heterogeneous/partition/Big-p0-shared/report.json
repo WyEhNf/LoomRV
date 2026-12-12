@@ -1,0 +1,3068 @@
+{
+  "topology": [
+    "Big"
+  ],
+  "priority": 0,
+  "area_um2": 33032.111496,
+  "shell_um2": 254.1294,
+  "tile_areas_um2": [
+    32777.9820959854
+  ],
+  "complete_netlist_sha256": "57125533aa6b397bb7fc1a15616dd4c40fb9eb36e8a5f4f1d2ac860dcf717853",
+  "library_hash": {
+    "asap7sc7p5t_AO_RVT_TT_nldm_211120.lib": "b1ece108c0a2acd8d01c05cee6daee2834425037b1d9aad625d6f1dd640f1940",
+    "asap7sc7p5t_INVBUF_RVT_TT_nldm_220122.lib": "a4ceb32e418e1aac8667e28fbd8e9e46baf520180be4db075598a4d7c681a56e",
+    "asap7sc7p5t_OA_RVT_TT_nldm_211120.lib": "6529c6c72465cd133dfbfb03952327ab2774bb6aa4be866d78fd7bc6c58c9f6f",
+    "asap7sc7p5t_SEQ_RVT_TT_nldm_220123.lib": "57a0b403485b99ebd676942af4673ac086b86c7c75fbdc3e5c0038501dd22ba3",
+    "asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib": "fa92e6ab1481810602811b1eea54bc016a341f11fb5188d7512c026599adf038",
+    "fakeram_asap7_128x16.lib": "5c11dedd4056840f41ffb44bd6d9cffd01ec9fed7f096de2fd3cadeacd48ff87",
+    "fakeram_asap7_1x32.lib": "a25cd082706abb08f88956038bd1454be65953637ece1cf24760166f63299320",
+    "fakeram_asap7_4x16.lib": "5fa947234976f886b9122e064b779db972d2fa4f66207ffb901bbf151dfbd4e3",
+    "fakeram_asap7_512x19.lib": "02217c356a74408903e708de1ad741c1a854db2da5e2353ca44b5908677245a8",
+    "fakeram_asap7_512x8.lib": "234bb1a292c2b13a02fb33f47ceb5bfe7c49bdbfd6264bfc036daf90f9d1a45e"
+  },
+  "tile_hash": {
+    "Big": "5740bd8c3234c9d07c668c80a2e2103cfeb180c420deaa2dd568c0c890f6679a"
+  },
+  "shell_sources": {
+    "shell_input.sv": "cffbdefb1d01ec502a9ed1880e35c542155dc25d197974dfb554be274db09e0c",
+    "cluster_fabric.sv": "498d51206a89751c1c621c63c0249b4ef17863f95315cbb6ddbd8222d22d154c",
+    "cluster_sequencer.sv": "707b0aa8abe3c11ae0a4385e7da8d4f6bcafaa611ade34a936c4ee0899dee83a"
+  },
+  "flow": "mapped tile partitions, mapped complete shell, linked full-chip STA and re-read netlist area",
+  "timing": {
+    "clock_port": "clock",
+    "clock_period_ns": 1.0,
+    "input_delay_ns": 0.2,
+    "output_delay_ns": 0.2,
+    "input_transition_ns": 0.05,
+    "clock_transition_ns": 0.05,
+    "clock_uncertainty_ns": 0.05,
+    "output_load_ff": 5.0,
+    "reset_value": 0,
+    "clock_model": "ideal",
+    "interconnect": "no_parasitics",
+    "frequency_resolution_ns": 0.001,
+    "minimum_period_ns": 2.0546875,
+    "estimated_fmax_mhz": 486.6920152091255,
+    "worst_setup_slack_ns": -1.053831,
+    "critical_paths": [
+      {
+        "startpoint": "tile0/_489173_/QN",
+        "endpoint": "tile0/_487937_/D",
+        "slack_ns": -1.054,
+        "arrival_ns": 2.014,
+        "required_ns": 0.9602,
+        "points": [
+          {
+            "pin": "tile0/_489173_/QN",
+            "cell": "DFFHQNx1_ASAP7_75t_R",
+            "arrival_ns": 0.08106000000000001
+          },
+          {
+            "pin": "tile0/_253597_/A",
+            "cell": "BUFx3_ASAP7_75t_R",
+            "arrival_ns": 0.08106000000000001
+          },
+          {
+            "pin": "tile0/_253597_/Y",
+            "cell": "BUFx3_ASAP7_75t_R",
+            "arrival_ns": 0.11750000000000001
+          },
+          {
+            "pin": "tile0/_253600_/A",
+            "cell": "BUFx6f_ASAP7_75t_R",
+            "arrival_ns": 0.11750000000000001
+          },
+          {
+            "pin": "tile0/_253600_/Y",
+            "cell": "BUFx6f_ASAP7_75t_R",
+            "arrival_ns": 0.14100000000000001
+          },
+          {
+            "pin": "tile0/_253736_/A",
+            "cell": "AND2x2_ASAP7_75t_R",
+            "arrival_ns": 0.14100000000000001
+          },
+          {
+            "pin": "tile0/_253736_/Y",
+            "cell": "AND2x2_ASAP7_75t_R",
+            "arrival_ns": 0.1628
+          },
+          {
+            "pin": "tile0/_253911_/B",
+            "cell": "AO21x1_ASAP7_75t_R",
+            "arrival_ns": 0.1628
+          },
+          {
+            "pin": "tile0/_253911_/Y",
+            "cell": "AO21x1_ASAP7_75t_R",
+            "arrival_ns": 0.1842
+          },
+          {
+            "pin": "tile0/_253912_/A",
+            "cell": "BUFx3_ASAP7_75t_R",
+            "arrival_ns": 0.1842
+          },
+          {
+            "pin": "tile0/_253912_/Y",
+            "cell": "BUFx3_ASAP7_75t_R",
+            "arrival_ns": 0.21139999999999998
+          },
+          {
+            "pin": "tile0/_254045_/B",
+            "cell": "XNOR2xp5_ASAP7_75t_R",
+            "arrival_ns": 0.21139999999999998
+          },
+          {
+            "pin": "tile0/_254045_/Y",
+            "cell": "XNOR2xp5_ASAP7_75t_R",
+            "arrival_ns": 0.23739999999999997
+          },
+          {
+            "pin": "tile0/_254058_/B",
+            "cell": "NAND5xp2_ASAP7_75t_R",
+            "arrival_ns": 0.23739999999999997
+          },
+          {
+            "pin": "tile0/_254058_/Y",
+            "cell": "NAND5xp2_ASAP7_75t_R",
+            "arrival_ns": 0.2636
+          },
+          {
+            "pin": "tile0/_254059_/E",
+            "cell": "NOR5xp2_ASAP7_75t_R",
+            "arrival_ns": 0.2636
+          },
+          {
+            "pin": "tile0/_254059_/Y",
+            "cell": "NOR5xp2_ASAP7_75t_R",
+            "arrival_ns": 0.3005
+          },
+          {
+            "pin": "tile0/_254080_/B",
+            "cell": "NAND5xp2_ASAP7_75t_R",
+            "arrival_ns": 0.3005
+          },
+          {
+            "pin": "tile0/_254080_/Y",
+            "cell": "NAND5xp2_ASAP7_75t_R",
+            "arrival_ns": 0.3294
+          },
+          {
+            "pin": "tile0/_254133_/A2",
+            "cell": "O2A1O1Ixp33_ASAP7_75t_R",
+            "arrival_ns": 0.3294
+          },
+          {
+            "pin": "tile0/_254133_/Y",
+            "cell": "O2A1O1Ixp33_ASAP7_75t_R",
+            "arrival_ns": 0.3581
+          },
+          {
+            "pin": "tile0/_254238_/A2",
+            "cell": "OA31x2_ASAP7_75t_R",
+            "arrival_ns": 0.3581
+          },
+          {
+            "pin": "tile0/_254238_/Y",
+            "cell": "OA31x2_ASAP7_75t_R",
+            "arrival_ns": 0.3986
+          },
+          {
+            "pin": "tile0/_269972_/A1",
+            "cell": "OAI311xp33_ASAP7_75t_R",
+            "arrival_ns": 0.3986
+          },
+          {
+            "pin": "tile0/_269972_/Y",
+            "cell": "OAI311xp33_ASAP7_75t_R",
+            "arrival_ns": 0.4315
+          },
+          {
+            "pin": "tile0/_271140_/A",
+            "cell": "OR3x1_ASAP7_75t_R",
+            "arrival_ns": 0.4315
+          },
+          {
+            "pin": "tile0/_271140_/Y",
+            "cell": "OR3x1_ASAP7_75t_R",
+            "arrival_ns": 0.4743
+          },
+          {
+            "pin": "tile0/_271142_/A2",
+            "cell": "OA21x2_ASAP7_75t_R",
+            "arrival_ns": 0.4743
+          },
+          {
+            "pin": "tile0/_271142_/Y",
+            "cell": "OA21x2_ASAP7_75t_R",
+            "arrival_ns": 0.506
+          },
+          {
+            "pin": "tile0/_271143_/A",
+            "cell": "BUFx4f_ASAP7_75t_R",
+            "arrival_ns": 0.506
+          },
+          {
+            "pin": "tile0/_271143_/Y",
+            "cell": "BUFx4f_ASAP7_75t_R",
+            "arrival_ns": 0.531
+          },
+          {
+            "pin": "tile0/_271222_/A",
+            "cell": "BUFx6f_ASAP7_75t_R",
+            "arrival_ns": 0.531
+          },
+          {
+            "pin": "tile0/_271222_/Y",
+            "cell": "BUFx6f_ASAP7_75t_R",
+            "arrival_ns": 0.5529000000000001
+          },
+          {
+            "pin": "tile0/_271286_/A2",
+            "cell": "AOI21xp5_ASAP7_75t_R",
+            "arrival_ns": 0.5529000000000001
+          },
+          {
+            "pin": "tile0/_271286_/Y",
+            "cell": "AOI21xp5_ASAP7_75t_R",
+            "arrival_ns": 0.5807
+          },
+          {
+            "pin": "tile0/_271287_/A",
+            "cell": "BUFx3_ASAP7_75t_R",
+            "arrival_ns": 0.5807
+          },
+          {
+            "pin": "tile0/_271287_/Y",
+            "cell": "BUFx3_ASAP7_75t_R",
+            "arrival_ns": 0.6145
+          },
+          {
+            "pin": "tile0/_271478_/A",
+            "cell": "BUFx3_ASAP7_75t_R",
+            "arrival_ns": 0.6145
+          },
+          {
+            "pin": "tile0/_271478_/Y",
+            "cell": "BUFx3_ASAP7_75t_R",
+            "arrival_ns": 0.6402
+          },
+          {
+            "pin": "tile0/_272778_/B1",
+            "cell": "OAI22xp33_ASAP7_75t_R",
+            "arrival_ns": 0.6402
+          },
+          {
+            "pin": "tile0/_272778_/Y",
+            "cell": "OAI22xp33_ASAP7_75t_R",
+            "arrival_ns": 0.6552
+          },
+          {
+            "pin": "tile0/_272779_/E",
+            "cell": "OR5x1_ASAP7_75t_R",
+            "arrival_ns": 0.6552
+          },
+          {
+            "pin": "tile0/_272779_/Y",
+            "cell": "OR5x1_ASAP7_75t_R",
+            "arrival_ns": 0.7039
+          },
+          {
+            "pin": "tile0/_272785_/B",
+            "cell": "NOR4xp25_ASAP7_75t_R",
+            "arrival_ns": 0.7039
+          },
+          {
+            "pin": "tile0/_272785_/Y",
+            "cell": "NOR4xp25_ASAP7_75t_R",
+            "arrival_ns": 0.7454000000000001
+          },
+          {
+            "pin": "tile0/_272786_/A2",
+            "cell": "OAI21xp5_ASAP7_75t_R",
+            "arrival_ns": 0.7454000000000001
+          },
+          {
+            "pin": "tile0/_272786_/Y",
+            "cell": "OAI21xp5_ASAP7_75t_R",
+            "arrival_ns": 0.7794
+          },
+          {
+            "pin": "tile0/_275770_/A",
+            "cell": "HB1xp67_ASAP7_75t_R",
+            "arrival_ns": 0.7794
+          },
+          {
+            "pin": "tile0/_275770_/Y",
+            "cell": "HB1xp67_ASAP7_75t_R",
+            "arrival_ns": 0.8304
+          },
+          {
+            "pin": "tile0/_275771_/A2",
+            "cell": "OAI22xp33_ASAP7_75t_R",
+            "arrival_ns": 0.8304
+          },
+          {
+            "pin": "tile0/_275771_/Y",
+            "cell": "OAI22xp33_ASAP7_75t_R",
+            "arrival_ns": 0.8553000000000001
+          },
+          {
+            "pin": "tile0/_275772_/C",
+            "cell": "NOR3xp33_ASAP7_75t_R",
+            "arrival_ns": 0.8553000000000001
+          },
+          {
+            "pin": "tile0/_275772_/Y",
+            "cell": "NOR3xp33_ASAP7_75t_R",
+            "arrival_ns": 0.873
+          },
+          {
+            "pin": "tile0/_275773_/C",
+            "cell": "NAND3xp33_ASAP7_75t_R",
+            "arrival_ns": 0.873
+          },
+          {
+            "pin": "tile0/_275773_/Y",
+            "cell": "NAND3xp33_ASAP7_75t_R",
+            "arrival_ns": 0.8882
+          },
+          {
+            "pin": "tile0/_275774_/B",
+            "cell": "AOI21xp5_ASAP7_75t_R",
+            "arrival_ns": 0.8882
+          },
+          {
+            "pin": "tile0/_275774_/Y",
+            "cell": "AOI21xp5_ASAP7_75t_R",
+            "arrival_ns": 0.9151
+          },
+          {
+            "pin": "tile0/_275775_/B",
+            "cell": "NOR2xp67_ASAP7_75t_R",
+            "arrival_ns": 0.9151
+          },
+          {
+            "pin": "tile0/_275775_/Y",
+            "cell": "NOR2xp67_ASAP7_75t_R",
+            "arrival_ns": 0.9569000000000001
+          },
+          {
+            "pin": "tile0/_277889_/A1",
+            "cell": "AOI211xp5_ASAP7_75t_R",
+            "arrival_ns": 0.9569000000000001
+          },
+          {
+            "pin": "tile0/_277889_/Y",
+            "cell": "AOI211xp5_ASAP7_75t_R",
+            "arrival_ns": 0.9784
+          },
+          {
+            "pin": "tile0/_277900_/A1",
+            "cell": "AO21x1_ASAP7_75t_R",
+            "arrival_ns": 0.9784
+          },
+          {
+            "pin": "tile0/_277900_/Y",
+            "cell": "AO21x1_ASAP7_75t_R",
+            "arrival_ns": 1.006
+          },
+          {
+            "pin": "tile0/_277949_/A1",
+            "cell": "AOI211xp5_ASAP7_75t_R",
+            "arrival_ns": 1.006
+          },
+          {
+            "pin": "tile0/_277949_/Y",
+            "cell": "AOI211xp5_ASAP7_75t_R",
+            "arrival_ns": 1.068
+          },
+          {
+            "pin": "tile0/_277950_/B",
+            "cell": "OR2x2_ASAP7_75t_R",
+            "arrival_ns": 1.068
+          },
+          {
+            "pin": "tile0/_277950_/Y",
+            "cell": "OR2x2_ASAP7_75t_R",
+            "arrival_ns": 1.108
+          },
+          {
+            "pin": "tile0/_277951_/A",
+            "cell": "BUFx2_ASAP7_75t_R",
+            "arrival_ns": 1.108
+          },
+          {
+            "pin": "tile0/_277951_/Y",
+            "cell": "BUFx2_ASAP7_75t_R",
+            "arrival_ns": 1.135
+          },
+          {
+            "pin": "tile0/_277952_/A",
+            "cell": "BUFx2_ASAP7_75t_R",
+            "arrival_ns": 1.135
+          },
+          {
+            "pin": "tile0/_277952_/Y",
+            "cell": "BUFx2_ASAP7_75t_R",
+            "arrival_ns": 1.166
+          },
+          {
+            "pin": "tile0/_332041_/A1",
+            "cell": "AOI221xp5_ASAP7_75t_R",
+            "arrival_ns": 1.166
+          },
+          {
+            "pin": "tile0/_332041_/Y",
+            "cell": "AOI221xp5_ASAP7_75t_R",
+            "arrival_ns": 1.19
+          },
+          {
+            "pin": "tile0/_332043_/A2",
+            "cell": "OAI21xp5_ASAP7_75t_R",
+            "arrival_ns": 1.19
+          },
+          {
+            "pin": "tile0/_332043_/Y",
+            "cell": "OAI21xp5_ASAP7_75t_R",
+            "arrival_ns": 1.2409999999999999
+          },
+          {
+            "pin": "tile0/_332044_/B",
+            "cell": "XNOR2xp5_ASAP7_75t_R",
+            "arrival_ns": 1.2409999999999999
+          },
+          {
+            "pin": "tile0/_332044_/Y",
+            "cell": "XNOR2xp5_ASAP7_75t_R",
+            "arrival_ns": 1.2770000000000001
+          },
+          {
+            "pin": "tile0/_332058_/C",
+            "cell": "NOR4xp25_ASAP7_75t_R",
+            "arrival_ns": 1.2770000000000001
+          },
+          {
+            "pin": "tile0/_332058_/Y",
+            "cell": "NOR4xp25_ASAP7_75t_R",
+            "arrival_ns": 1.314
+          },
+          {
+            "pin": "tile0/_332092_/A1",
+            "cell": "OAI211xp5_ASAP7_75t_R",
+            "arrival_ns": 1.314
+          },
+          {
+            "pin": "tile0/_332092_/Y",
+            "cell": "OAI211xp5_ASAP7_75t_R",
+            "arrival_ns": 1.351
+          },
+          {
+            "pin": "tile0/_332113_/A2",
+            "cell": "OAI31xp33_ASAP7_75t_R",
+            "arrival_ns": 1.351
+          },
+          {
+            "pin": "tile0/_332113_/Y",
+            "cell": "OAI31xp33_ASAP7_75t_R",
+            "arrival_ns": 1.379
+          },
+          {
+            "pin": "tile0/_332114_/D",
+            "cell": "NAND4xp25_ASAP7_75t_R",
+            "arrival_ns": 1.379
+          },
+          {
+            "pin": "tile0/_332114_/Y",
+            "cell": "NAND4xp25_ASAP7_75t_R",
+            "arrival_ns": 1.4200000000000002
+          },
+          {
+            "pin": "tile0/_332146_/A1",
+            "cell": "O2A1O1Ixp5_ASAP7_75t_R",
+            "arrival_ns": 1.4200000000000002
+          },
+          {
+            "pin": "tile0/_332146_/Y",
+            "cell": "O2A1O1Ixp5_ASAP7_75t_R",
+            "arrival_ns": 1.459
+          },
+          {
+            "pin": "tile0/_332178_/B",
+            "cell": "NAND4xp25_ASAP7_75t_R",
+            "arrival_ns": 1.459
+          },
+          {
+            "pin": "tile0/_332178_/Y",
+            "cell": "NAND4xp25_ASAP7_75t_R",
+            "arrival_ns": 1.5170000000000001
+          },
+          {
+            "pin": "tile0/_332214_/A1",
+            "cell": "AOI211x1_ASAP7_75t_R",
+            "arrival_ns": 1.5170000000000001
+          },
+          {
+            "pin": "tile0/_332214_/Y",
+            "cell": "AOI211x1_ASAP7_75t_R",
+            "arrival_ns": 1.542
+          },
+          {
+            "pin": "tile0/_332234_/A2",
+            "cell": "AOI31xp33_ASAP7_75t_R",
+            "arrival_ns": 1.542
+          },
+          {
+            "pin": "tile0/_332234_/Y",
+            "cell": "AOI31xp33_ASAP7_75t_R",
+            "arrival_ns": 1.579
+          },
+          {
+            "pin": "tile0/_332235_/D",
+            "cell": "NOR4xp75_ASAP7_75t_R",
+            "arrival_ns": 1.579
+          },
+          {
+            "pin": "tile0/_332235_/Y",
+            "cell": "NOR4xp75_ASAP7_75t_R",
+            "arrival_ns": 1.619
+          },
+          {
+            "pin": "tile0/_332268_/A1",
+            "cell": "A2O1A1Ixp33_ASAP7_75t_R",
+            "arrival_ns": 1.619
+          },
+          {
+            "pin": "tile0/_332268_/Y",
+            "cell": "A2O1A1Ixp33_ASAP7_75t_R",
+            "arrival_ns": 1.6640000000000001
+          },
+          {
+            "pin": "tile0/_336823_/D",
+            "cell": "NOR5xp2_ASAP7_75t_R",
+            "arrival_ns": 1.6640000000000001
+          },
+          {
+            "pin": "tile0/_336823_/Y",
+            "cell": "NOR5xp2_ASAP7_75t_R",
+            "arrival_ns": 1.724
+          },
+          {
+            "pin": "tile0/_336824_/A1",
+            "cell": "OAI211xp5_ASAP7_75t_R",
+            "arrival_ns": 1.724
+          },
+          {
+            "pin": "tile0/_336824_/Y",
+            "cell": "OAI211xp5_ASAP7_75t_R",
+            "arrival_ns": 1.771
+          },
+          {
+            "pin": "tile0/_337060_/B",
+            "cell": "AND3x1_ASAP7_75t_R",
+            "arrival_ns": 1.771
+          },
+          {
+            "pin": "tile0/_337060_/Y",
+            "cell": "AND3x1_ASAP7_75t_R",
+            "arrival_ns": 1.7990000000000002
+          },
+          {
+            "pin": "tile0/_337061_/B",
+            "cell": "AOI31xp33_ASAP7_75t_R",
+            "arrival_ns": 1.7990000000000002
+          },
+          {
+            "pin": "tile0/_337061_/Y",
+            "cell": "AOI31xp33_ASAP7_75t_R",
+            "arrival_ns": 1.817
+          },
+          {
+            "pin": "tile0/_337075_/A",
+            "cell": "NAND4xp25_ASAP7_75t_R",
+            "arrival_ns": 1.817
+          },
+          {
+            "pin": "tile0/_337075_/Y",
+            "cell": "NAND4xp25_ASAP7_75t_R",
+            "arrival_ns": 1.859
+          },
+          {
+            "pin": "tile0/_341693_/A",
+            "cell": "XNOR2xp5_ASAP7_75t_R",
+            "arrival_ns": 1.859
+          },
+          {
+            "pin": "tile0/_341693_/Y",
+            "cell": "XNOR2xp5_ASAP7_75t_R",
+            "arrival_ns": 1.8960000000000001
+          },
+          {
+            "pin": "tile0/_341694_/E",
+            "cell": "NOR5xp2_ASAP7_75t_R",
+            "arrival_ns": 1.8960000000000001
+          },
+          {
+            "pin": "tile0/_341694_/Y",
+            "cell": "NOR5xp2_ASAP7_75t_R",
+            "arrival_ns": 1.9420000000000002
+          },
+          {
+            "pin": "tile0/_341770_/A1",
+            "cell": "AO31x2_ASAP7_75t_R",
+            "arrival_ns": 1.9420000000000002
+          },
+          {
+            "pin": "tile0/_341770_/Y",
+            "cell": "AO31x2_ASAP7_75t_R",
+            "arrival_ns": 1.9749999999999999
+          },
+          {
+            "pin": "tile0/_341853_/A1",
+            "cell": "A2O1A1Ixp33_ASAP7_75t_R",
+            "arrival_ns": 1.9749999999999999
+          },
+          {
+            "pin": "tile0/_341853_/Y",
+            "cell": "A2O1A1Ixp33_ASAP7_75t_R",
+            "arrival_ns": 1.9909999999999999
+          },
+          {
+            "pin": "tile0/_341854_/A",
+            "cell": "BUFx2_ASAP7_75t_R",
+            "arrival_ns": 1.9909999999999999
+          },
+          {
+            "pin": "tile0/_341854_/Y",
+            "cell": "BUFx2_ASAP7_75t_R",
+            "arrival_ns": 2.014
+          },
+          {
+            "pin": "tile0/_487937_/D",
+            "cell": "DFFHQNx1_ASAP7_75t_R",
+            "arrival_ns": 2.014
+          }
+        ]
+      },
+      {
+        "startpoint": "tile0/_489173_/QN",
+        "endpoint": "tile0/_487755_/D",
+        "slack_ns": -1.049,
+        "arrival_ns": 2.01,
+        "required_ns": 0.9602,
+        "points": [
+          {
+            "pin": "tile0/_489173_/QN",
+            "cell": "DFFHQNx1_ASAP7_75t_R",
+            "arrival_ns": 0.08106000000000001
+          },
+          {
+            "pin": "tile0/_253597_/A",
+            "cell": "BUFx3_ASAP7_75t_R",
+            "arrival_ns": 0.08106000000000001
+          },
+          {
+            "pin": "tile0/_253597_/Y",
+            "cell": "BUFx3_ASAP7_75t_R",
+            "arrival_ns": 0.11750000000000001
+          },
+          {
+            "pin": "tile0/_253600_/A",
+            "cell": "BUFx6f_ASAP7_75t_R",
+            "arrival_ns": 0.11750000000000001
+          },
+          {
+            "pin": "tile0/_253600_/Y",
+            "cell": "BUFx6f_ASAP7_75t_R",
+            "arrival_ns": 0.14100000000000001
+          },
+          {
+            "pin": "tile0/_253736_/A",
+            "cell": "AND2x2_ASAP7_75t_R",
+            "arrival_ns": 0.14100000000000001
+          },
+          {
+            "pin": "tile0/_253736_/Y",
+            "cell": "AND2x2_ASAP7_75t_R",
+            "arrival_ns": 0.1628
+          },
+          {
+            "pin": "tile0/_253911_/B",
+            "cell": "AO21x1_ASAP7_75t_R",
+            "arrival_ns": 0.1628
+          },
+          {
+            "pin": "tile0/_253911_/Y",
+            "cell": "AO21x1_ASAP7_75t_R",
+            "arrival_ns": 0.1842
+          },
+          {
+            "pin": "tile0/_253912_/A",
+            "cell": "BUFx3_ASAP7_75t_R",
+            "arrival_ns": 0.1842
+          },
+          {
+            "pin": "tile0/_253912_/Y",
+            "cell": "BUFx3_ASAP7_75t_R",
+            "arrival_ns": 0.21139999999999998
+          },
+          {
+            "pin": "tile0/_254045_/B",
+            "cell": "XNOR2xp5_ASAP7_75t_R",
+            "arrival_ns": 0.21139999999999998
+          },
+          {
+            "pin": "tile0/_254045_/Y",
+            "cell": "XNOR2xp5_ASAP7_75t_R",
+            "arrival_ns": 0.23739999999999997
+          },
+          {
+            "pin": "tile0/_254058_/B",
+            "cell": "NAND5xp2_ASAP7_75t_R",
+            "arrival_ns": 0.23739999999999997
+          },
+          {
+            "pin": "tile0/_254058_/Y",
+            "cell": "NAND5xp2_ASAP7_75t_R",
+            "arrival_ns": 0.2636
+          },
+          {
+            "pin": "tile0/_254059_/E",
+            "cell": "NOR5xp2_ASAP7_75t_R",
+            "arrival_ns": 0.2636
+          },
+          {
+            "pin": "tile0/_254059_/Y",
+            "cell": "NOR5xp2_ASAP7_75t_R",
+            "arrival_ns": 0.3005
+          },
+          {
+            "pin": "tile0/_254080_/B",
+            "cell": "NAND5xp2_ASAP7_75t_R",
+            "arrival_ns": 0.3005
+          },
+          {
+            "pin": "tile0/_254080_/Y",
+            "cell": "NAND5xp2_ASAP7_75t_R",
+            "arrival_ns": 0.3294
+          },
+          {
+            "pin": "tile0/_254133_/A2",
+            "cell": "O2A1O1Ixp33_ASAP7_75t_R",
+            "arrival_ns": 0.3294
+          },
+          {
+            "pin": "tile0/_254133_/Y",
+            "cell": "O2A1O1Ixp33_ASAP7_75t_R",
+            "arrival_ns": 0.3581
+          },
+          {
+            "pin": "tile0/_254238_/A2",
+            "cell": "OA31x2_ASAP7_75t_R",
+            "arrival_ns": 0.3581
+          },
+          {
+            "pin": "tile0/_254238_/Y",
+            "cell": "OA31x2_ASAP7_75t_R",
+            "arrival_ns": 0.3986
+          },
+          {
+            "pin": "tile0/_269972_/A1",
+            "cell": "OAI311xp33_ASAP7_75t_R",
+            "arrival_ns": 0.3986
+          },
+          {
+            "pin": "tile0/_269972_/Y",
+            "cell": "OAI311xp33_ASAP7_75t_R",
+            "arrival_ns": 0.4315
+          },
+          {
+            "pin": "tile0/_271140_/A",
+            "cell": "OR3x1_ASAP7_75t_R",
+            "arrival_ns": 0.4315
+          },
+          {
+            "pin": "tile0/_271140_/Y",
+            "cell": "OR3x1_ASAP7_75t_R",
+            "arrival_ns": 0.4743
+          },
+          {
+            "pin": "tile0/_271142_/A2",
+            "cell": "OA21x2_ASAP7_75t_R",
+            "arrival_ns": 0.4743
+          },
+          {
+            "pin": "tile0/_271142_/Y",
+            "cell": "OA21x2_ASAP7_75t_R",
+            "arrival_ns": 0.506
+          },
+          {
+            "pin": "tile0/_271143_/A",
+            "cell": "BUFx4f_ASAP7_75t_R",
+            "arrival_ns": 0.506
+          },
+          {
+            "pin": "tile0/_271143_/Y",
+            "cell": "BUFx4f_ASAP7_75t_R",
+            "arrival_ns": 0.531
+          },
+          {
+            "pin": "tile0/_271222_/A",
+            "cell": "BUFx6f_ASAP7_75t_R",
+            "arrival_ns": 0.531
+          },
+          {
+            "pin": "tile0/_271222_/Y",
+            "cell": "BUFx6f_ASAP7_75t_R",
+            "arrival_ns": 0.5529000000000001
+          },
+          {
+            "pin": "tile0/_271311_/A2",
+            "cell": "AOI21xp5_ASAP7_75t_R",
+            "arrival_ns": 0.5529000000000001
+          },
+          {
+            "pin": "tile0/_271311_/Y",
+            "cell": "AOI21xp5_ASAP7_75t_R",
+            "arrival_ns": 0.5661999999999999
+          },
+          {
+            "pin": "tile0/_271312_/A",
+            "cell": "BUFx2_ASAP7_75t_R",
+            "arrival_ns": 0.5661999999999999
+          },
+          {
+            "pin": "tile0/_271312_/Y",
+            "cell": "BUFx2_ASAP7_75t_R",
+            "arrival_ns": 0.5958
+          },
+          {
+            "pin": "tile0/_271313_/A",
+            "cell": "BUFx3_ASAP7_75t_R",
+            "arrival_ns": 0.5958
+          },
+          {
+            "pin": "tile0/_271313_/Y",
+            "cell": "BUFx3_ASAP7_75t_R",
+            "arrival_ns": 0.6272
+          },
+          {
+            "pin": "tile0/_271670_/A",
+            "cell": "BUFx3_ASAP7_75t_R",
+            "arrival_ns": 0.6272
+          },
+          {
+            "pin": "tile0/_271670_/Y",
+            "cell": "BUFx3_ASAP7_75t_R",
+            "arrival_ns": 0.6547999999999999
+          },
+          {
+            "pin": "tile0/_273008_/B",
+            "cell": "NOR2xp33_ASAP7_75t_R",
+            "arrival_ns": 0.6547999999999999
+          },
+          {
+            "pin": "tile0/_273008_/Y",
+            "cell": "NOR2xp33_ASAP7_75t_R",
+            "arrival_ns": 0.6749
+          },
+          {
+            "pin": "tile0/_273011_/B",
+            "cell": "NOR5xp2_ASAP7_75t_R",
+            "arrival_ns": 0.6749
+          },
+          {
+            "pin": "tile0/_273011_/Y",
+            "cell": "NOR5xp2_ASAP7_75t_R",
+            "arrival_ns": 0.7066
+          },
+          {
+            "pin": "tile0/_273015_/B",
+            "cell": "AND5x1_ASAP7_75t_R",
+            "arrival_ns": 0.7066
+          },
+          {
+            "pin": "tile0/_273015_/Y",
+            "cell": "AND5x1_ASAP7_75t_R",
+            "arrival_ns": 0.7528999999999999
+          },
+          {
+            "pin": "tile0/_273024_/A1",
+            "cell": "OAI21xp5_ASAP7_75t_R",
+            "arrival_ns": 0.7528999999999999
+          },
+          {
+            "pin": "tile0/_273024_/Y",
+            "cell": "OAI21xp5_ASAP7_75t_R",
+            "arrival_ns": 0.7734000000000001
+          },
+          {
+            "pin": "tile0/_275757_/A",
+            "cell": "BUFx2_ASAP7_75t_R",
+            "arrival_ns": 0.7734000000000001
+          },
+          {
+            "pin": "tile0/_275757_/Y",
+            "cell": "BUFx2_ASAP7_75t_R",
+            "arrival_ns": 0.8081
+          },
+          {
+            "pin": "tile0/_275758_/B",
+            "cell": "NOR2xp33_ASAP7_75t_R",
+            "arrival_ns": 0.8081
+          },
+          {
+            "pin": "tile0/_275758_/Y",
+            "cell": "NOR2xp33_ASAP7_75t_R",
+            "arrival_ns": 0.836
+          },
+          {
+            "pin": "tile0/_276116_/B2",
+            "cell": "AOI221xp5_ASAP7_75t_R",
+            "arrival_ns": 0.836
+          },
+          {
+            "pin": "tile0/_276116_/Y",
+            "cell": "AOI221xp5_ASAP7_75t_R",
+            "arrival_ns": 0.8551
+          },
+          {
+            "pin": "tile0/_276120_/B",
+            "cell": "NAND3xp33_ASAP7_75t_R",
+            "arrival_ns": 0.8551
+          },
+          {
+            "pin": "tile0/_276120_/Y",
+            "cell": "NAND3xp33_ASAP7_75t_R",
+            "arrival_ns": 0.8814
+          },
+          {
+            "pin": "tile0/_276596_/B",
+            "cell": "NOR2xp33_ASAP7_75t_R",
+            "arrival_ns": 0.8814
+          },
+          {
+            "pin": "tile0/_276596_/Y",
+            "cell": "NOR2xp33_ASAP7_75t_R",
+            "arrival_ns": 0.9033
+          },
+          {
+            "pin": "tile0/_276597_/A",
+            "cell": "HB1xp67_ASAP7_75t_R",
+            "arrival_ns": 0.9033
+          },
+          {
+            "pin": "tile0/_276597_/Y",
+            "cell": "HB1xp67_ASAP7_75t_R",
+            "arrival_ns": 0.9490999999999999
+          },
+          {
+            "pin": "tile0/_277980_/A2",
+            "cell": "OAI32xp33_ASAP7_75t_R",
+            "arrival_ns": 0.9490999999999999
+          },
+          {
+            "pin": "tile0/_277980_/Y",
+            "cell": "OAI32xp33_ASAP7_75t_R",
+            "arrival_ns": 0.9765999999999999
+          },
+          {
+            "pin": "tile0/_277982_/C",
+            "cell": "OR4x1_ASAP7_75t_R",
+            "arrival_ns": 0.9765999999999999
+          },
+          {
+            "pin": "tile0/_277982_/Y",
+            "cell": "OR4x1_ASAP7_75t_R",
+            "arrival_ns": 1.001
+          },
+          {
+            "pin": "tile0/_278019_/A2",
+            "cell": "O2A1O1Ixp5_ASAP7_75t_R",
+            "arrival_ns": 1.001
+          },
+          {
+            "pin": "tile0/_278019_/Y",
+            "cell": "O2A1O1Ixp5_ASAP7_75t_R",
+            "arrival_ns": 1.0459999999999998
+          },
+          {
+            "pin": "tile0/_278041_/A2",
+            "cell": "OAI31xp67_ASAP7_75t_R",
+            "arrival_ns": 1.0459999999999998
+          },
+          {
+            "pin": "tile0/_278041_/Y",
+            "cell": "OAI31xp67_ASAP7_75t_R",
+            "arrival_ns": 1.095
+          },
+          {
+            "pin": "tile0/_278042_/A",
+            "cell": "BUFx2_ASAP7_75t_R",
+            "arrival_ns": 1.095
+          },
+          {
+            "pin": "tile0/_278042_/Y",
+            "cell": "BUFx2_ASAP7_75t_R",
+            "arrival_ns": 1.135
+          },
+          {
+            "pin": "tile0/_278043_/A",
+            "cell": "HB1xp67_ASAP7_75t_R",
+            "arrival_ns": 1.135
+          },
+          {
+            "pin": "tile0/_278043_/Y",
+            "cell": "HB1xp67_ASAP7_75t_R",
+            "arrival_ns": 1.183
+          },
+          {
+            "pin": "tile0/_330901_/A1",
+            "cell": "A2O1A1O1Ixp25_ASAP7_75t_R",
+            "arrival_ns": 1.183
+          },
+          {
+            "pin": "tile0/_330901_/Y",
+            "cell": "A2O1A1O1Ixp25_ASAP7_75t_R",
+            "arrival_ns": 1.215
+          },
+          {
+            "pin": "tile0/_330904_/A2",
+            "cell": "AOI211xp5_ASAP7_75t_R",
+            "arrival_ns": 1.215
+          },
+          {
+            "pin": "tile0/_330904_/Y",
+            "cell": "AOI211xp5_ASAP7_75t_R",
+            "arrival_ns": 1.2489999999999999
+          },
+          {
+            "pin": "tile0/_330915_/B",
+            "cell": "NOR3xp33_ASAP7_75t_R",
+            "arrival_ns": 1.2489999999999999
+          },
+          {
+            "pin": "tile0/_330915_/Y",
+            "cell": "NOR3xp33_ASAP7_75t_R",
+            "arrival_ns": 1.272
+          },
+          {
+            "pin": "tile0/_330916_/C",
+            "cell": "OR3x1_ASAP7_75t_R",
+            "arrival_ns": 1.272
+          },
+          {
+            "pin": "tile0/_330916_/Y",
+            "cell": "OR3x1_ASAP7_75t_R",
+            "arrival_ns": 1.309
+          },
+          {
+            "pin": "tile0/_330931_/A3",
+            "cell": "OAI31xp33_ASAP7_75t_R",
+            "arrival_ns": 1.309
+          },
+          {
+            "pin": "tile0/_330931_/Y",
+            "cell": "OAI31xp33_ASAP7_75t_R",
+            "arrival_ns": 1.345
+          },
+          {
+            "pin": "tile0/_330947_/A2",
+            "cell": "OAI211xp5_ASAP7_75t_R",
+            "arrival_ns": 1.345
+          },
+          {
+            "pin": "tile0/_330947_/Y",
+            "cell": "OAI211xp5_ASAP7_75t_R",
+            "arrival_ns": 1.38
+          },
+          {
+            "pin": "tile0/_330972_/A2",
+            "cell": "OAI31xp33_ASAP7_75t_R",
+            "arrival_ns": 1.38
+          },
+          {
+            "pin": "tile0/_330972_/Y",
+            "cell": "OAI31xp33_ASAP7_75t_R",
+            "arrival_ns": 1.4080000000000001
+          },
+          {
+            "pin": "tile0/_330989_/C",
+            "cell": "NAND4xp25_ASAP7_75t_R",
+            "arrival_ns": 1.4080000000000001
+          },
+          {
+            "pin": "tile0/_330989_/Y",
+            "cell": "NAND4xp25_ASAP7_75t_R",
+            "arrival_ns": 1.449
+          },
+          {
+            "pin": "tile0/_331022_/A1",
+            "cell": "O2A1O1Ixp5_ASAP7_75t_R",
+            "arrival_ns": 1.449
+          },
+          {
+            "pin": "tile0/_331022_/Y",
+            "cell": "O2A1O1Ixp5_ASAP7_75t_R",
+            "arrival_ns": 1.496
+          },
+          {
+            "pin": "tile0/_331054_/B",
+            "cell": "NAND4xp75_ASAP7_75t_R",
+            "arrival_ns": 1.496
+          },
+          {
+            "pin": "tile0/_331054_/Y",
+            "cell": "NAND4xp75_ASAP7_75t_R",
+            "arrival_ns": 1.531
+          },
+          {
+            "pin": "tile0/_331091_/A1",
+            "cell": "AOI211xp5_ASAP7_75t_R",
+            "arrival_ns": 1.531
+          },
+          {
+            "pin": "tile0/_331091_/Y",
+            "cell": "AOI211xp5_ASAP7_75t_R",
+            "arrival_ns": 1.562
+          },
+          {
+            "pin": "tile0/_331110_/A2",
+            "cell": "AOI31xp33_ASAP7_75t_R",
+            "arrival_ns": 1.562
+          },
+          {
+            "pin": "tile0/_331110_/Y",
+            "cell": "AOI31xp33_ASAP7_75t_R",
+            "arrival_ns": 1.5839999999999999
+          },
+          {
+            "pin": "tile0/_331111_/D",
+            "cell": "NOR4xp25_ASAP7_75t_R",
+            "arrival_ns": 1.5839999999999999
+          },
+          {
+            "pin": "tile0/_331111_/Y",
+            "cell": "NOR4xp25_ASAP7_75t_R",
+            "arrival_ns": 1.628
+          },
+          {
+            "pin": "tile0/_331149_/A1",
+            "cell": "A2O1A1Ixp33_ASAP7_75t_R",
+            "arrival_ns": 1.628
+          },
+          {
+            "pin": "tile0/_331149_/Y",
+            "cell": "A2O1A1Ixp33_ASAP7_75t_R",
+            "arrival_ns": 1.678
+          },
+          {
+            "pin": "tile0/_336832_/D",
+            "cell": "NOR5xp2_ASAP7_75t_R",
+            "arrival_ns": 1.678
+          },
+          {
+            "pin": "tile0/_336832_/Y",
+            "cell": "NOR5xp2_ASAP7_75t_R",
+            "arrival_ns": 1.739
+          },
+          {
+            "pin": "tile0/_336835_/A1",
+            "cell": "OAI211xp5_ASAP7_75t_R",
+            "arrival_ns": 1.739
+          },
+          {
+            "pin": "tile0/_336835_/Y",
+            "cell": "OAI211xp5_ASAP7_75t_R",
+            "arrival_ns": 1.785
+          },
+          {
+            "pin": "tile0/_336836_/C",
+            "cell": "NAND3xp33_ASAP7_75t_R",
+            "arrival_ns": 1.785
+          },
+          {
+            "pin": "tile0/_336836_/Y",
+            "cell": "NAND3xp33_ASAP7_75t_R",
+            "arrival_ns": 1.813
+          },
+          {
+            "pin": "tile0/_343027_/A1",
+            "cell": "AOI21xp33_ASAP7_75t_R",
+            "arrival_ns": 1.813
+          },
+          {
+            "pin": "tile0/_343027_/Y",
+            "cell": "AOI21xp33_ASAP7_75t_R",
+            "arrival_ns": 1.832
+          },
+          {
+            "pin": "tile0/_343035_/A",
+            "cell": "OR4x1_ASAP7_75t_R",
+            "arrival_ns": 1.832
+          },
+          {
+            "pin": "tile0/_343035_/Y",
+            "cell": "OR4x1_ASAP7_75t_R",
+            "arrival_ns": 1.873
+          },
+          {
+            "pin": "tile0/_344951_/A1",
+            "cell": "OA31x2_ASAP7_75t_R",
+            "arrival_ns": 1.873
+          },
+          {
+            "pin": "tile0/_344951_/Y",
+            "cell": "OA31x2_ASAP7_75t_R",
+            "arrival_ns": 1.8990000000000002
+          },
+          {
+            "pin": "tile0/_345144_/B",
+            "cell": "NOR5xp2_ASAP7_75t_R",
+            "arrival_ns": 1.8990000000000002
+          },
+          {
+            "pin": "tile0/_345144_/Y",
+            "cell": "NOR5xp2_ASAP7_75t_R",
+            "arrival_ns": 1.939
+          },
+          {
+            "pin": "tile0/_345164_/A1",
+            "cell": "AO31x2_ASAP7_75t_R",
+            "arrival_ns": 1.939
+          },
+          {
+            "pin": "tile0/_345164_/Y",
+            "cell": "AO31x2_ASAP7_75t_R",
+            "arrival_ns": 1.9709999999999999
+          },
+          {
+            "pin": "tile0/_345168_/A2",
+            "cell": "A2O1A1Ixp33_ASAP7_75t_R",
+            "arrival_ns": 1.9709999999999999
+          },
+          {
+            "pin": "tile0/_345168_/Y",
+            "cell": "A2O1A1Ixp33_ASAP7_75t_R",
+            "arrival_ns": 1.9869999999999999
+          },
+          {
+            "pin": "tile0/_345169_/A",
+            "cell": "BUFx2_ASAP7_75t_R",
+            "arrival_ns": 1.9869999999999999
+          },
+          {
+            "pin": "tile0/_345169_/Y",
+            "cell": "BUFx2_ASAP7_75t_R",
+            "arrival_ns": 2.01
+          },
+          {
+            "pin": "tile0/_487755_/D",
+            "cell": "DFFHQNx1_ASAP7_75t_R",
+            "arrival_ns": 2.01
+          }
+        ]
+      },
+      {
+        "startpoint": "tile0/_489173_/QN",
+        "endpoint": "tile0/_476536_/D",
+        "slack_ns": -1.0459999999999998,
+        "arrival_ns": 1.986,
+        "required_ns": 0.9404,
+        "points": [
+          {
+            "pin": "tile0/_489173_/QN",
+            "cell": "DFFHQNx1_ASAP7_75t_R",
+            "arrival_ns": 0.08106000000000001
+          },
+          {
+            "pin": "tile0/_253597_/A",
+            "cell": "BUFx3_ASAP7_75t_R",
+            "arrival_ns": 0.08106000000000001
+          },
+          {
+            "pin": "tile0/_253597_/Y",
+            "cell": "BUFx3_ASAP7_75t_R",
+            "arrival_ns": 0.11750000000000001
+          },
+          {
+            "pin": "tile0/_253600_/A",
+            "cell": "BUFx6f_ASAP7_75t_R",
+            "arrival_ns": 0.11750000000000001
+          },
+          {
+            "pin": "tile0/_253600_/Y",
+            "cell": "BUFx6f_ASAP7_75t_R",
+            "arrival_ns": 0.14100000000000001
+          },
+          {
+            "pin": "tile0/_253736_/A",
+            "cell": "AND2x2_ASAP7_75t_R",
+            "arrival_ns": 0.14100000000000001
+          },
+          {
+            "pin": "tile0/_253736_/Y",
+            "cell": "AND2x2_ASAP7_75t_R",
+            "arrival_ns": 0.1628
+          },
+          {
+            "pin": "tile0/_253911_/B",
+            "cell": "AO21x1_ASAP7_75t_R",
+            "arrival_ns": 0.1628
+          },
+          {
+            "pin": "tile0/_253911_/Y",
+            "cell": "AO21x1_ASAP7_75t_R",
+            "arrival_ns": 0.1842
+          },
+          {
+            "pin": "tile0/_253912_/A",
+            "cell": "BUFx3_ASAP7_75t_R",
+            "arrival_ns": 0.1842
+          },
+          {
+            "pin": "tile0/_253912_/Y",
+            "cell": "BUFx3_ASAP7_75t_R",
+            "arrival_ns": 0.21139999999999998
+          },
+          {
+            "pin": "tile0/_254045_/B",
+            "cell": "XNOR2xp5_ASAP7_75t_R",
+            "arrival_ns": 0.21139999999999998
+          },
+          {
+            "pin": "tile0/_254045_/Y",
+            "cell": "XNOR2xp5_ASAP7_75t_R",
+            "arrival_ns": 0.23739999999999997
+          },
+          {
+            "pin": "tile0/_254058_/B",
+            "cell": "NAND5xp2_ASAP7_75t_R",
+            "arrival_ns": 0.23739999999999997
+          },
+          {
+            "pin": "tile0/_254058_/Y",
+            "cell": "NAND5xp2_ASAP7_75t_R",
+            "arrival_ns": 0.2636
+          },
+          {
+            "pin": "tile0/_254059_/E",
+            "cell": "NOR5xp2_ASAP7_75t_R",
+            "arrival_ns": 0.2636
+          },
+          {
+            "pin": "tile0/_254059_/Y",
+            "cell": "NOR5xp2_ASAP7_75t_R",
+            "arrival_ns": 0.3005
+          },
+          {
+            "pin": "tile0/_254080_/B",
+            "cell": "NAND5xp2_ASAP7_75t_R",
+            "arrival_ns": 0.3005
+          },
+          {
+            "pin": "tile0/_254080_/Y",
+            "cell": "NAND5xp2_ASAP7_75t_R",
+            "arrival_ns": 0.3294
+          },
+          {
+            "pin": "tile0/_254133_/A2",
+            "cell": "O2A1O1Ixp33_ASAP7_75t_R",
+            "arrival_ns": 0.3294
+          },
+          {
+            "pin": "tile0/_254133_/Y",
+            "cell": "O2A1O1Ixp33_ASAP7_75t_R",
+            "arrival_ns": 0.3581
+          },
+          {
+            "pin": "tile0/_254238_/A2",
+            "cell": "OA31x2_ASAP7_75t_R",
+            "arrival_ns": 0.3581
+          },
+          {
+            "pin": "tile0/_254238_/Y",
+            "cell": "OA31x2_ASAP7_75t_R",
+            "arrival_ns": 0.3986
+          },
+          {
+            "pin": "tile0/_269972_/A1",
+            "cell": "OAI311xp33_ASAP7_75t_R",
+            "arrival_ns": 0.3986
+          },
+          {
+            "pin": "tile0/_269972_/Y",
+            "cell": "OAI311xp33_ASAP7_75t_R",
+            "arrival_ns": 0.4315
+          },
+          {
+            "pin": "tile0/_271140_/A",
+            "cell": "OR3x1_ASAP7_75t_R",
+            "arrival_ns": 0.4315
+          },
+          {
+            "pin": "tile0/_271140_/Y",
+            "cell": "OR3x1_ASAP7_75t_R",
+            "arrival_ns": 0.4743
+          },
+          {
+            "pin": "tile0/_271142_/A2",
+            "cell": "OA21x2_ASAP7_75t_R",
+            "arrival_ns": 0.4743
+          },
+          {
+            "pin": "tile0/_271142_/Y",
+            "cell": "OA21x2_ASAP7_75t_R",
+            "arrival_ns": 0.506
+          },
+          {
+            "pin": "tile0/_271143_/A",
+            "cell": "BUFx4f_ASAP7_75t_R",
+            "arrival_ns": 0.506
+          },
+          {
+            "pin": "tile0/_271143_/Y",
+            "cell": "BUFx4f_ASAP7_75t_R",
+            "arrival_ns": 0.531
+          },
+          {
+            "pin": "tile0/_271144_/A",
+            "cell": "BUFx3_ASAP7_75t_R",
+            "arrival_ns": 0.531
+          },
+          {
+            "pin": "tile0/_271144_/Y",
+            "cell": "BUFx3_ASAP7_75t_R",
+            "arrival_ns": 0.5584
+          },
+          {
+            "pin": "tile0/_271155_/C",
+            "cell": "NAND3xp33_ASAP7_75t_R",
+            "arrival_ns": 0.5584
+          },
+          {
+            "pin": "tile0/_271155_/Y",
+            "cell": "NAND3xp33_ASAP7_75t_R",
+            "arrival_ns": 0.5898
+          },
+          {
+            "pin": "tile0/_271156_/A",
+            "cell": "BUFx2_ASAP7_75t_R",
+            "arrival_ns": 0.5898
+          },
+          {
+            "pin": "tile0/_271156_/Y",
+            "cell": "BUFx2_ASAP7_75t_R",
+            "arrival_ns": 0.6282
+          },
+          {
+            "pin": "tile0/_271507_/B",
+            "cell": "NAND3xp33_ASAP7_75t_R",
+            "arrival_ns": 0.6282
+          },
+          {
+            "pin": "tile0/_271507_/Y",
+            "cell": "NAND3xp33_ASAP7_75t_R",
+            "arrival_ns": 0.6487
+          },
+          {
+            "pin": "tile0/_271509_/A",
+            "cell": "AND2x2_ASAP7_75t_R",
+            "arrival_ns": 0.6487
+          },
+          {
+            "pin": "tile0/_271509_/Y",
+            "cell": "AND2x2_ASAP7_75t_R",
+            "arrival_ns": 0.6782
+          },
+          {
+            "pin": "tile0/_271512_/B",
+            "cell": "NAND3xp33_ASAP7_75t_R",
+            "arrival_ns": 0.6782
+          },
+          {
+            "pin": "tile0/_271512_/Y",
+            "cell": "NAND3xp33_ASAP7_75t_R",
+            "arrival_ns": 0.6894
+          },
+          {
+            "pin": "tile0/_271555_/A1",
+            "cell": "O2A1O1Ixp33_ASAP7_75t_R",
+            "arrival_ns": 0.6894
+          },
+          {
+            "pin": "tile0/_271555_/Y",
+            "cell": "O2A1O1Ixp33_ASAP7_75t_R",
+            "arrival_ns": 0.7034
+          },
+          {
+            "pin": "tile0/_271556_/E",
+            "cell": "NAND5xp2_ASAP7_75t_R",
+            "arrival_ns": 0.7034
+          },
+          {
+            "pin": "tile0/_271556_/Y",
+            "cell": "NAND5xp2_ASAP7_75t_R",
+            "arrival_ns": 0.7273999999999999
+          },
+          {
+            "pin": "tile0/_271627_/D",
+            "cell": "NAND5xp2_ASAP7_75t_R",
+            "arrival_ns": 0.7273999999999999
+          },
+          {
+            "pin": "tile0/_271627_/Y",
+            "cell": "NAND5xp2_ASAP7_75t_R",
+            "arrival_ns": 0.7616
+          },
+          {
+            "pin": "tile0/_272240_/A",
+            "cell": "NOR5xp2_ASAP7_75t_R",
+            "arrival_ns": 0.7616
+          },
+          {
+            "pin": "tile0/_272240_/Y",
+            "cell": "NOR5xp2_ASAP7_75t_R",
+            "arrival_ns": 0.8613000000000001
+          },
+          {
+            "pin": "tile0/_273197_/B",
+            "cell": "NOR2xp33_ASAP7_75t_R",
+            "arrival_ns": 0.8613000000000001
+          },
+          {
+            "pin": "tile0/_273197_/Y",
+            "cell": "NOR2xp33_ASAP7_75t_R",
+            "arrival_ns": 0.9321999999999999
+          },
+          {
+            "pin": "tile0/_273198_/A",
+            "cell": "BUFx2_ASAP7_75t_R",
+            "arrival_ns": 0.9321999999999999
+          },
+          {
+            "pin": "tile0/_273198_/Y",
+            "cell": "BUFx2_ASAP7_75t_R",
+            "arrival_ns": 0.979
+          },
+          {
+            "pin": "tile0/_273611_/A2",
+            "cell": "A2O1A1Ixp33_ASAP7_75t_R",
+            "arrival_ns": 0.979
+          },
+          {
+            "pin": "tile0/_273611_/Y",
+            "cell": "A2O1A1Ixp33_ASAP7_75t_R",
+            "arrival_ns": 0.9986
+          },
+          {
+            "pin": "tile0/_273659_/A",
+            "cell": "NAND4xp25_ASAP7_75t_R",
+            "arrival_ns": 0.9986
+          },
+          {
+            "pin": "tile0/_273659_/Y",
+            "cell": "NAND4xp25_ASAP7_75t_R",
+            "arrival_ns": 1.0190000000000001
+          },
+          {
+            "pin": "tile0/_273688_/B",
+            "cell": "OR4x1_ASAP7_75t_R",
+            "arrival_ns": 1.0190000000000001
+          },
+          {
+            "pin": "tile0/_273688_/Y",
+            "cell": "OR4x1_ASAP7_75t_R",
+            "arrival_ns": 1.068
+          },
+          {
+            "pin": "tile0/_275098_/A2",
+            "cell": "OAI211xp5_ASAP7_75t_R",
+            "arrival_ns": 1.068
+          },
+          {
+            "pin": "tile0/_275098_/Y",
+            "cell": "OAI211xp5_ASAP7_75t_R",
+            "arrival_ns": 1.124
+          },
+          {
+            "pin": "tile0/_275103_/B1",
+            "cell": "AOI22xp33_ASAP7_75t_R",
+            "arrival_ns": 1.124
+          },
+          {
+            "pin": "tile0/_275103_/Y",
+            "cell": "AOI22xp33_ASAP7_75t_R",
+            "arrival_ns": 1.155
+          },
+          {
+            "pin": "tile0/_275439_/A2",
+            "cell": "OAI211xp5_ASAP7_75t_R",
+            "arrival_ns": 1.155
+          },
+          {
+            "pin": "tile0/_275439_/Y",
+            "cell": "OAI211xp5_ASAP7_75t_R",
+            "arrival_ns": 1.1889999999999998
+          },
+          {
+            "pin": "tile0/_275440_/A2",
+            "cell": "O2A1O1Ixp33_ASAP7_75t_R",
+            "arrival_ns": 1.1889999999999998
+          },
+          {
+            "pin": "tile0/_275440_/Y",
+            "cell": "O2A1O1Ixp33_ASAP7_75t_R",
+            "arrival_ns": 1.223
+          },
+          {
+            "pin": "tile0/_279263_/A",
+            "cell": "AND2x2_ASAP7_75t_R",
+            "arrival_ns": 1.223
+          },
+          {
+            "pin": "tile0/_279263_/Y",
+            "cell": "AND2x2_ASAP7_75t_R",
+            "arrival_ns": 1.255
+          },
+          {
+            "pin": "tile0/_279265_/A3",
+            "cell": "OAI31xp33_ASAP7_75t_R",
+            "arrival_ns": 1.255
+          },
+          {
+            "pin": "tile0/_279265_/Y",
+            "cell": "OAI31xp33_ASAP7_75t_R",
+            "arrival_ns": 1.278
+          },
+          {
+            "pin": "tile0/_279266_/A",
+            "cell": "HB1xp67_ASAP7_75t_R",
+            "arrival_ns": 1.278
+          },
+          {
+            "pin": "tile0/_279266_/Y",
+            "cell": "HB1xp67_ASAP7_75t_R",
+            "arrival_ns": 1.328
+          },
+          {
+            "pin": "tile0/_279269_/B1",
+            "cell": "AOI22xp33_ASAP7_75t_R",
+            "arrival_ns": 1.328
+          },
+          {
+            "pin": "tile0/_279269_/Y",
+            "cell": "AOI22xp33_ASAP7_75t_R",
+            "arrival_ns": 1.347
+          },
+          {
+            "pin": "tile0/_279270_/C",
+            "cell": "NAND3xp33_ASAP7_75t_R",
+            "arrival_ns": 1.347
+          },
+          {
+            "pin": "tile0/_279270_/Y",
+            "cell": "NAND3xp33_ASAP7_75t_R",
+            "arrival_ns": 1.371
+          },
+          {
+            "pin": "tile0/_279346_/A",
+            "cell": "NOR4xp25_ASAP7_75t_R",
+            "arrival_ns": 1.371
+          },
+          {
+            "pin": "tile0/_279346_/Y",
+            "cell": "NOR4xp25_ASAP7_75t_R",
+            "arrival_ns": 1.389
+          },
+          {
+            "pin": "tile0/_279534_/A",
+            "cell": "NOR2xp33_ASAP7_75t_R",
+            "arrival_ns": 1.389
+          },
+          {
+            "pin": "tile0/_279534_/Y",
+            "cell": "NOR2xp33_ASAP7_75t_R",
+            "arrival_ns": 1.445
+          },
+          {
+            "pin": "tile0/_345990_/A",
+            "cell": "NAND5xp2_ASAP7_75t_R",
+            "arrival_ns": 1.445
+          },
+          {
+            "pin": "tile0/_345990_/Y",
+            "cell": "NAND5xp2_ASAP7_75t_R",
+            "arrival_ns": 1.492
+          },
+          {
+            "pin": "tile0/_345991_/B2",
+            "cell": "OAI22xp5_ASAP7_75t_R",
+            "arrival_ns": 1.492
+          },
+          {
+            "pin": "tile0/_345991_/Y",
+            "cell": "OAI22xp5_ASAP7_75t_R",
+            "arrival_ns": 1.5259999999999998
+          },
+          {
+            "pin": "tile0/_346003_/A",
+            "cell": "NOR2xp33_ASAP7_75t_R",
+            "arrival_ns": 1.5259999999999998
+          },
+          {
+            "pin": "tile0/_346003_/Y",
+            "cell": "NOR2xp33_ASAP7_75t_R",
+            "arrival_ns": 1.549
+          },
+          {
+            "pin": "tile0/_346004_/C",
+            "cell": "O2A1O1Ixp33_ASAP7_75t_R",
+            "arrival_ns": 1.549
+          },
+          {
+            "pin": "tile0/_346004_/Y",
+            "cell": "O2A1O1Ixp33_ASAP7_75t_R",
+            "arrival_ns": 1.5759999999999998
+          },
+          {
+            "pin": "tile0/_346014_/A1",
+            "cell": "OAI21x1_ASAP7_75t_R",
+            "arrival_ns": 1.5759999999999998
+          },
+          {
+            "pin": "tile0/_346014_/Y",
+            "cell": "OAI21x1_ASAP7_75t_R",
+            "arrival_ns": 1.601
+          },
+          {
+            "pin": "tile0/_356440_/B",
+            "cell": "NOR2x1_ASAP7_75t_R",
+            "arrival_ns": 1.601
+          },
+          {
+            "pin": "tile0/_356440_/Y",
+            "cell": "NOR2x1_ASAP7_75t_R",
+            "arrival_ns": 1.6239999999999999
+          },
+          {
+            "pin": "tile0/_356441_/B",
+            "cell": "NAND2xp5_ASAP7_75t_R",
+            "arrival_ns": 1.6239999999999999
+          },
+          {
+            "pin": "tile0/_356441_/Y",
+            "cell": "NAND2xp5_ASAP7_75t_R",
+            "arrival_ns": 1.655
+          },
+          {
+            "pin": "tile0/_356503_/A1",
+            "cell": "AO22x1_ASAP7_75t_R",
+            "arrival_ns": 1.655
+          },
+          {
+            "pin": "tile0/_356503_/Y",
+            "cell": "AO22x1_ASAP7_75t_R",
+            "arrival_ns": 1.692
+          },
+          {
+            "pin": "tile0/_356506_/B",
+            "cell": "NAND2xp33_ASAP7_75t_R",
+            "arrival_ns": 1.692
+          },
+          {
+            "pin": "tile0/_356506_/Y",
+            "cell": "NAND2xp33_ASAP7_75t_R",
+            "arrival_ns": 1.713
+          },
+          {
+            "pin": "tile0/_356510_/B",
+            "cell": "AND3x1_ASAP7_75t_R",
+            "arrival_ns": 1.713
+          },
+          {
+            "pin": "tile0/_356510_/Y",
+            "cell": "AND3x1_ASAP7_75t_R",
+            "arrival_ns": 1.754
+          },
+          {
+            "pin": "tile0/_400455_/A",
+            "cell": "NOR2xp33_ASAP7_75t_R",
+            "arrival_ns": 1.754
+          },
+          {
+            "pin": "tile0/_400455_/Y",
+            "cell": "NOR2xp33_ASAP7_75t_R",
+            "arrival_ns": 1.776
+          },
+          {
+            "pin": "tile0/_400470_/A",
+            "cell": "HB1xp67_ASAP7_75t_R",
+            "arrival_ns": 1.776
+          },
+          {
+            "pin": "tile0/_400470_/Y",
+            "cell": "HB1xp67_ASAP7_75t_R",
+            "arrival_ns": 1.819
+          },
+          {
+            "pin": "tile0/_400606_/B",
+            "cell": "OAI21xp33_ASAP7_75t_R",
+            "arrival_ns": 1.819
+          },
+          {
+            "pin": "tile0/_400606_/Y",
+            "cell": "OAI21xp33_ASAP7_75t_R",
+            "arrival_ns": 1.841
+          },
+          {
+            "pin": "tile0/_400607_/A",
+            "cell": "HB1xp67_ASAP7_75t_R",
+            "arrival_ns": 1.841
+          },
+          {
+            "pin": "tile0/_400607_/Y",
+            "cell": "HB1xp67_ASAP7_75t_R",
+            "arrival_ns": 1.8829999999999998
+          },
+          {
+            "pin": "tile0/_400619_/A",
+            "cell": "HB1xp67_ASAP7_75t_R",
+            "arrival_ns": 1.8829999999999998
+          },
+          {
+            "pin": "tile0/_400619_/Y",
+            "cell": "HB1xp67_ASAP7_75t_R",
+            "arrival_ns": 1.9420000000000002
+          },
+          {
+            "pin": "tile0/_400723_/C",
+            "cell": "A2O1A1Ixp33_ASAP7_75t_R",
+            "arrival_ns": 1.9420000000000002
+          },
+          {
+            "pin": "tile0/_400723_/Y",
+            "cell": "A2O1A1Ixp33_ASAP7_75t_R",
+            "arrival_ns": 1.9709999999999999
+          },
+          {
+            "pin": "tile0/_400724_/B",
+            "cell": "OAI21xp5_ASAP7_75t_R",
+            "arrival_ns": 1.9709999999999999
+          },
+          {
+            "pin": "tile0/_400724_/Y",
+            "cell": "OAI21xp5_ASAP7_75t_R",
+            "arrival_ns": 1.986
+          },
+          {
+            "pin": "tile0/_476536_/D",
+            "cell": "DFFHQNx1_ASAP7_75t_R",
+            "arrival_ns": 1.986
+          }
+        ]
+      },
+      {
+        "startpoint": "tile0/_489173_/QN",
+        "endpoint": "tile0/_476537_/D",
+        "slack_ns": -1.0459999999999998,
+        "arrival_ns": 1.986,
+        "required_ns": 0.9404,
+        "points": [
+          {
+            "pin": "tile0/_489173_/QN",
+            "cell": "DFFHQNx1_ASAP7_75t_R",
+            "arrival_ns": 0.08106000000000001
+          },
+          {
+            "pin": "tile0/_253597_/A",
+            "cell": "BUFx3_ASAP7_75t_R",
+            "arrival_ns": 0.08106000000000001
+          },
+          {
+            "pin": "tile0/_253597_/Y",
+            "cell": "BUFx3_ASAP7_75t_R",
+            "arrival_ns": 0.11750000000000001
+          },
+          {
+            "pin": "tile0/_253600_/A",
+            "cell": "BUFx6f_ASAP7_75t_R",
+            "arrival_ns": 0.11750000000000001
+          },
+          {
+            "pin": "tile0/_253600_/Y",
+            "cell": "BUFx6f_ASAP7_75t_R",
+            "arrival_ns": 0.14100000000000001
+          },
+          {
+            "pin": "tile0/_253736_/A",
+            "cell": "AND2x2_ASAP7_75t_R",
+            "arrival_ns": 0.14100000000000001
+          },
+          {
+            "pin": "tile0/_253736_/Y",
+            "cell": "AND2x2_ASAP7_75t_R",
+            "arrival_ns": 0.1628
+          },
+          {
+            "pin": "tile0/_253911_/B",
+            "cell": "AO21x1_ASAP7_75t_R",
+            "arrival_ns": 0.1628
+          },
+          {
+            "pin": "tile0/_253911_/Y",
+            "cell": "AO21x1_ASAP7_75t_R",
+            "arrival_ns": 0.1842
+          },
+          {
+            "pin": "tile0/_253912_/A",
+            "cell": "BUFx3_ASAP7_75t_R",
+            "arrival_ns": 0.1842
+          },
+          {
+            "pin": "tile0/_253912_/Y",
+            "cell": "BUFx3_ASAP7_75t_R",
+            "arrival_ns": 0.21139999999999998
+          },
+          {
+            "pin": "tile0/_254045_/B",
+            "cell": "XNOR2xp5_ASAP7_75t_R",
+            "arrival_ns": 0.21139999999999998
+          },
+          {
+            "pin": "tile0/_254045_/Y",
+            "cell": "XNOR2xp5_ASAP7_75t_R",
+            "arrival_ns": 0.23739999999999997
+          },
+          {
+            "pin": "tile0/_254058_/B",
+            "cell": "NAND5xp2_ASAP7_75t_R",
+            "arrival_ns": 0.23739999999999997
+          },
+          {
+            "pin": "tile0/_254058_/Y",
+            "cell": "NAND5xp2_ASAP7_75t_R",
+            "arrival_ns": 0.2636
+          },
+          {
+            "pin": "tile0/_254059_/E",
+            "cell": "NOR5xp2_ASAP7_75t_R",
+            "arrival_ns": 0.2636
+          },
+          {
+            "pin": "tile0/_254059_/Y",
+            "cell": "NOR5xp2_ASAP7_75t_R",
+            "arrival_ns": 0.3005
+          },
+          {
+            "pin": "tile0/_254080_/B",
+            "cell": "NAND5xp2_ASAP7_75t_R",
+            "arrival_ns": 0.3005
+          },
+          {
+            "pin": "tile0/_254080_/Y",
+            "cell": "NAND5xp2_ASAP7_75t_R",
+            "arrival_ns": 0.3294
+          },
+          {
+            "pin": "tile0/_254133_/A2",
+            "cell": "O2A1O1Ixp33_ASAP7_75t_R",
+            "arrival_ns": 0.3294
+          },
+          {
+            "pin": "tile0/_254133_/Y",
+            "cell": "O2A1O1Ixp33_ASAP7_75t_R",
+            "arrival_ns": 0.3581
+          },
+          {
+            "pin": "tile0/_254238_/A2",
+            "cell": "OA31x2_ASAP7_75t_R",
+            "arrival_ns": 0.3581
+          },
+          {
+            "pin": "tile0/_254238_/Y",
+            "cell": "OA31x2_ASAP7_75t_R",
+            "arrival_ns": 0.3986
+          },
+          {
+            "pin": "tile0/_269972_/A1",
+            "cell": "OAI311xp33_ASAP7_75t_R",
+            "arrival_ns": 0.3986
+          },
+          {
+            "pin": "tile0/_269972_/Y",
+            "cell": "OAI311xp33_ASAP7_75t_R",
+            "arrival_ns": 0.4315
+          },
+          {
+            "pin": "tile0/_271140_/A",
+            "cell": "OR3x1_ASAP7_75t_R",
+            "arrival_ns": 0.4315
+          },
+          {
+            "pin": "tile0/_271140_/Y",
+            "cell": "OR3x1_ASAP7_75t_R",
+            "arrival_ns": 0.4743
+          },
+          {
+            "pin": "tile0/_271142_/A2",
+            "cell": "OA21x2_ASAP7_75t_R",
+            "arrival_ns": 0.4743
+          },
+          {
+            "pin": "tile0/_271142_/Y",
+            "cell": "OA21x2_ASAP7_75t_R",
+            "arrival_ns": 0.506
+          },
+          {
+            "pin": "tile0/_271143_/A",
+            "cell": "BUFx4f_ASAP7_75t_R",
+            "arrival_ns": 0.506
+          },
+          {
+            "pin": "tile0/_271143_/Y",
+            "cell": "BUFx4f_ASAP7_75t_R",
+            "arrival_ns": 0.531
+          },
+          {
+            "pin": "tile0/_271144_/A",
+            "cell": "BUFx3_ASAP7_75t_R",
+            "arrival_ns": 0.531
+          },
+          {
+            "pin": "tile0/_271144_/Y",
+            "cell": "BUFx3_ASAP7_75t_R",
+            "arrival_ns": 0.5584
+          },
+          {
+            "pin": "tile0/_271155_/C",
+            "cell": "NAND3xp33_ASAP7_75t_R",
+            "arrival_ns": 0.5584
+          },
+          {
+            "pin": "tile0/_271155_/Y",
+            "cell": "NAND3xp33_ASAP7_75t_R",
+            "arrival_ns": 0.5898
+          },
+          {
+            "pin": "tile0/_271156_/A",
+            "cell": "BUFx2_ASAP7_75t_R",
+            "arrival_ns": 0.5898
+          },
+          {
+            "pin": "tile0/_271156_/Y",
+            "cell": "BUFx2_ASAP7_75t_R",
+            "arrival_ns": 0.6282
+          },
+          {
+            "pin": "tile0/_271507_/B",
+            "cell": "NAND3xp33_ASAP7_75t_R",
+            "arrival_ns": 0.6282
+          },
+          {
+            "pin": "tile0/_271507_/Y",
+            "cell": "NAND3xp33_ASAP7_75t_R",
+            "arrival_ns": 0.6487
+          },
+          {
+            "pin": "tile0/_271509_/A",
+            "cell": "AND2x2_ASAP7_75t_R",
+            "arrival_ns": 0.6487
+          },
+          {
+            "pin": "tile0/_271509_/Y",
+            "cell": "AND2x2_ASAP7_75t_R",
+            "arrival_ns": 0.6782
+          },
+          {
+            "pin": "tile0/_271512_/B",
+            "cell": "NAND3xp33_ASAP7_75t_R",
+            "arrival_ns": 0.6782
+          },
+          {
+            "pin": "tile0/_271512_/Y",
+            "cell": "NAND3xp33_ASAP7_75t_R",
+            "arrival_ns": 0.6894
+          },
+          {
+            "pin": "tile0/_271555_/A1",
+            "cell": "O2A1O1Ixp33_ASAP7_75t_R",
+            "arrival_ns": 0.6894
+          },
+          {
+            "pin": "tile0/_271555_/Y",
+            "cell": "O2A1O1Ixp33_ASAP7_75t_R",
+            "arrival_ns": 0.7034
+          },
+          {
+            "pin": "tile0/_271556_/E",
+            "cell": "NAND5xp2_ASAP7_75t_R",
+            "arrival_ns": 0.7034
+          },
+          {
+            "pin": "tile0/_271556_/Y",
+            "cell": "NAND5xp2_ASAP7_75t_R",
+            "arrival_ns": 0.7273999999999999
+          },
+          {
+            "pin": "tile0/_271627_/D",
+            "cell": "NAND5xp2_ASAP7_75t_R",
+            "arrival_ns": 0.7273999999999999
+          },
+          {
+            "pin": "tile0/_271627_/Y",
+            "cell": "NAND5xp2_ASAP7_75t_R",
+            "arrival_ns": 0.7616
+          },
+          {
+            "pin": "tile0/_272240_/A",
+            "cell": "NOR5xp2_ASAP7_75t_R",
+            "arrival_ns": 0.7616
+          },
+          {
+            "pin": "tile0/_272240_/Y",
+            "cell": "NOR5xp2_ASAP7_75t_R",
+            "arrival_ns": 0.8613000000000001
+          },
+          {
+            "pin": "tile0/_273197_/B",
+            "cell": "NOR2xp33_ASAP7_75t_R",
+            "arrival_ns": 0.8613000000000001
+          },
+          {
+            "pin": "tile0/_273197_/Y",
+            "cell": "NOR2xp33_ASAP7_75t_R",
+            "arrival_ns": 0.9321999999999999
+          },
+          {
+            "pin": "tile0/_273198_/A",
+            "cell": "BUFx2_ASAP7_75t_R",
+            "arrival_ns": 0.9321999999999999
+          },
+          {
+            "pin": "tile0/_273198_/Y",
+            "cell": "BUFx2_ASAP7_75t_R",
+            "arrival_ns": 0.979
+          },
+          {
+            "pin": "tile0/_273611_/A2",
+            "cell": "A2O1A1Ixp33_ASAP7_75t_R",
+            "arrival_ns": 0.979
+          },
+          {
+            "pin": "tile0/_273611_/Y",
+            "cell": "A2O1A1Ixp33_ASAP7_75t_R",
+            "arrival_ns": 0.9986
+          },
+          {
+            "pin": "tile0/_273659_/A",
+            "cell": "NAND4xp25_ASAP7_75t_R",
+            "arrival_ns": 0.9986
+          },
+          {
+            "pin": "tile0/_273659_/Y",
+            "cell": "NAND4xp25_ASAP7_75t_R",
+            "arrival_ns": 1.0190000000000001
+          },
+          {
+            "pin": "tile0/_273688_/B",
+            "cell": "OR4x1_ASAP7_75t_R",
+            "arrival_ns": 1.0190000000000001
+          },
+          {
+            "pin": "tile0/_273688_/Y",
+            "cell": "OR4x1_ASAP7_75t_R",
+            "arrival_ns": 1.068
+          },
+          {
+            "pin": "tile0/_275098_/A2",
+            "cell": "OAI211xp5_ASAP7_75t_R",
+            "arrival_ns": 1.068
+          },
+          {
+            "pin": "tile0/_275098_/Y",
+            "cell": "OAI211xp5_ASAP7_75t_R",
+            "arrival_ns": 1.124
+          },
+          {
+            "pin": "tile0/_275103_/B1",
+            "cell": "AOI22xp33_ASAP7_75t_R",
+            "arrival_ns": 1.124
+          },
+          {
+            "pin": "tile0/_275103_/Y",
+            "cell": "AOI22xp33_ASAP7_75t_R",
+            "arrival_ns": 1.155
+          },
+          {
+            "pin": "tile0/_275439_/A2",
+            "cell": "OAI211xp5_ASAP7_75t_R",
+            "arrival_ns": 1.155
+          },
+          {
+            "pin": "tile0/_275439_/Y",
+            "cell": "OAI211xp5_ASAP7_75t_R",
+            "arrival_ns": 1.1889999999999998
+          },
+          {
+            "pin": "tile0/_275440_/A2",
+            "cell": "O2A1O1Ixp33_ASAP7_75t_R",
+            "arrival_ns": 1.1889999999999998
+          },
+          {
+            "pin": "tile0/_275440_/Y",
+            "cell": "O2A1O1Ixp33_ASAP7_75t_R",
+            "arrival_ns": 1.223
+          },
+          {
+            "pin": "tile0/_279263_/A",
+            "cell": "AND2x2_ASAP7_75t_R",
+            "arrival_ns": 1.223
+          },
+          {
+            "pin": "tile0/_279263_/Y",
+            "cell": "AND2x2_ASAP7_75t_R",
+            "arrival_ns": 1.255
+          },
+          {
+            "pin": "tile0/_279265_/A3",
+            "cell": "OAI31xp33_ASAP7_75t_R",
+            "arrival_ns": 1.255
+          },
+          {
+            "pin": "tile0/_279265_/Y",
+            "cell": "OAI31xp33_ASAP7_75t_R",
+            "arrival_ns": 1.278
+          },
+          {
+            "pin": "tile0/_279266_/A",
+            "cell": "HB1xp67_ASAP7_75t_R",
+            "arrival_ns": 1.278
+          },
+          {
+            "pin": "tile0/_279266_/Y",
+            "cell": "HB1xp67_ASAP7_75t_R",
+            "arrival_ns": 1.328
+          },
+          {
+            "pin": "tile0/_279269_/B1",
+            "cell": "AOI22xp33_ASAP7_75t_R",
+            "arrival_ns": 1.328
+          },
+          {
+            "pin": "tile0/_279269_/Y",
+            "cell": "AOI22xp33_ASAP7_75t_R",
+            "arrival_ns": 1.347
+          },
+          {
+            "pin": "tile0/_279270_/C",
+            "cell": "NAND3xp33_ASAP7_75t_R",
+            "arrival_ns": 1.347
+          },
+          {
+            "pin": "tile0/_279270_/Y",
+            "cell": "NAND3xp33_ASAP7_75t_R",
+            "arrival_ns": 1.371
+          },
+          {
+            "pin": "tile0/_279346_/A",
+            "cell": "NOR4xp25_ASAP7_75t_R",
+            "arrival_ns": 1.371
+          },
+          {
+            "pin": "tile0/_279346_/Y",
+            "cell": "NOR4xp25_ASAP7_75t_R",
+            "arrival_ns": 1.389
+          },
+          {
+            "pin": "tile0/_279534_/A",
+            "cell": "NOR2xp33_ASAP7_75t_R",
+            "arrival_ns": 1.389
+          },
+          {
+            "pin": "tile0/_279534_/Y",
+            "cell": "NOR2xp33_ASAP7_75t_R",
+            "arrival_ns": 1.445
+          },
+          {
+            "pin": "tile0/_345990_/A",
+            "cell": "NAND5xp2_ASAP7_75t_R",
+            "arrival_ns": 1.445
+          },
+          {
+            "pin": "tile0/_345990_/Y",
+            "cell": "NAND5xp2_ASAP7_75t_R",
+            "arrival_ns": 1.492
+          },
+          {
+            "pin": "tile0/_345991_/B2",
+            "cell": "OAI22xp5_ASAP7_75t_R",
+            "arrival_ns": 1.492
+          },
+          {
+            "pin": "tile0/_345991_/Y",
+            "cell": "OAI22xp5_ASAP7_75t_R",
+            "arrival_ns": 1.5259999999999998
+          },
+          {
+            "pin": "tile0/_346003_/A",
+            "cell": "NOR2xp33_ASAP7_75t_R",
+            "arrival_ns": 1.5259999999999998
+          },
+          {
+            "pin": "tile0/_346003_/Y",
+            "cell": "NOR2xp33_ASAP7_75t_R",
+            "arrival_ns": 1.549
+          },
+          {
+            "pin": "tile0/_346004_/C",
+            "cell": "O2A1O1Ixp33_ASAP7_75t_R",
+            "arrival_ns": 1.549
+          },
+          {
+            "pin": "tile0/_346004_/Y",
+            "cell": "O2A1O1Ixp33_ASAP7_75t_R",
+            "arrival_ns": 1.5759999999999998
+          },
+          {
+            "pin": "tile0/_346014_/A1",
+            "cell": "OAI21x1_ASAP7_75t_R",
+            "arrival_ns": 1.5759999999999998
+          },
+          {
+            "pin": "tile0/_346014_/Y",
+            "cell": "OAI21x1_ASAP7_75t_R",
+            "arrival_ns": 1.601
+          },
+          {
+            "pin": "tile0/_356440_/B",
+            "cell": "NOR2x1_ASAP7_75t_R",
+            "arrival_ns": 1.601
+          },
+          {
+            "pin": "tile0/_356440_/Y",
+            "cell": "NOR2x1_ASAP7_75t_R",
+            "arrival_ns": 1.6239999999999999
+          },
+          {
+            "pin": "tile0/_356441_/B",
+            "cell": "NAND2xp5_ASAP7_75t_R",
+            "arrival_ns": 1.6239999999999999
+          },
+          {
+            "pin": "tile0/_356441_/Y",
+            "cell": "NAND2xp5_ASAP7_75t_R",
+            "arrival_ns": 1.655
+          },
+          {
+            "pin": "tile0/_356503_/A1",
+            "cell": "AO22x1_ASAP7_75t_R",
+            "arrival_ns": 1.655
+          },
+          {
+            "pin": "tile0/_356503_/Y",
+            "cell": "AO22x1_ASAP7_75t_R",
+            "arrival_ns": 1.692
+          },
+          {
+            "pin": "tile0/_356506_/B",
+            "cell": "NAND2xp33_ASAP7_75t_R",
+            "arrival_ns": 1.692
+          },
+          {
+            "pin": "tile0/_356506_/Y",
+            "cell": "NAND2xp33_ASAP7_75t_R",
+            "arrival_ns": 1.713
+          },
+          {
+            "pin": "tile0/_356510_/B",
+            "cell": "AND3x1_ASAP7_75t_R",
+            "arrival_ns": 1.713
+          },
+          {
+            "pin": "tile0/_356510_/Y",
+            "cell": "AND3x1_ASAP7_75t_R",
+            "arrival_ns": 1.754
+          },
+          {
+            "pin": "tile0/_400455_/A",
+            "cell": "NOR2xp33_ASAP7_75t_R",
+            "arrival_ns": 1.754
+          },
+          {
+            "pin": "tile0/_400455_/Y",
+            "cell": "NOR2xp33_ASAP7_75t_R",
+            "arrival_ns": 1.776
+          },
+          {
+            "pin": "tile0/_400470_/A",
+            "cell": "HB1xp67_ASAP7_75t_R",
+            "arrival_ns": 1.776
+          },
+          {
+            "pin": "tile0/_400470_/Y",
+            "cell": "HB1xp67_ASAP7_75t_R",
+            "arrival_ns": 1.819
+          },
+          {
+            "pin": "tile0/_400606_/B",
+            "cell": "OAI21xp33_ASAP7_75t_R",
+            "arrival_ns": 1.819
+          },
+          {
+            "pin": "tile0/_400606_/Y",
+            "cell": "OAI21xp33_ASAP7_75t_R",
+            "arrival_ns": 1.841
+          },
+          {
+            "pin": "tile0/_400607_/A",
+            "cell": "HB1xp67_ASAP7_75t_R",
+            "arrival_ns": 1.841
+          },
+          {
+            "pin": "tile0/_400607_/Y",
+            "cell": "HB1xp67_ASAP7_75t_R",
+            "arrival_ns": 1.8829999999999998
+          },
+          {
+            "pin": "tile0/_400619_/A",
+            "cell": "HB1xp67_ASAP7_75t_R",
+            "arrival_ns": 1.8829999999999998
+          },
+          {
+            "pin": "tile0/_400619_/Y",
+            "cell": "HB1xp67_ASAP7_75t_R",
+            "arrival_ns": 1.9420000000000002
+          },
+          {
+            "pin": "tile0/_400720_/C",
+            "cell": "A2O1A1Ixp33_ASAP7_75t_R",
+            "arrival_ns": 1.9420000000000002
+          },
+          {
+            "pin": "tile0/_400720_/Y",
+            "cell": "A2O1A1Ixp33_ASAP7_75t_R",
+            "arrival_ns": 1.9709999999999999
+          },
+          {
+            "pin": "tile0/_400721_/B",
+            "cell": "OAI21xp5_ASAP7_75t_R",
+            "arrival_ns": 1.9709999999999999
+          },
+          {
+            "pin": "tile0/_400721_/Y",
+            "cell": "OAI21xp5_ASAP7_75t_R",
+            "arrival_ns": 1.986
+          },
+          {
+            "pin": "tile0/_476537_/D",
+            "cell": "DFFHQNx1_ASAP7_75t_R",
+            "arrival_ns": 1.986
+          }
+        ]
+      },
+      {
+        "startpoint": "tile0/_489173_/QN",
+        "endpoint": "tile0/_476544_/D",
+        "slack_ns": -1.0459999999999998,
+        "arrival_ns": 1.986,
+        "required_ns": 0.9404,
+        "points": [
+          {
+            "pin": "tile0/_489173_/QN",
+            "cell": "DFFHQNx1_ASAP7_75t_R",
+            "arrival_ns": 0.08106000000000001
+          },
+          {
+            "pin": "tile0/_253597_/A",
+            "cell": "BUFx3_ASAP7_75t_R",
+            "arrival_ns": 0.08106000000000001
+          },
+          {
+            "pin": "tile0/_253597_/Y",
+            "cell": "BUFx3_ASAP7_75t_R",
+            "arrival_ns": 0.11750000000000001
+          },
+          {
+            "pin": "tile0/_253600_/A",
+            "cell": "BUFx6f_ASAP7_75t_R",
+            "arrival_ns": 0.11750000000000001
+          },
+          {
+            "pin": "tile0/_253600_/Y",
+            "cell": "BUFx6f_ASAP7_75t_R",
+            "arrival_ns": 0.14100000000000001
+          },
+          {
+            "pin": "tile0/_253736_/A",
+            "cell": "AND2x2_ASAP7_75t_R",
+            "arrival_ns": 0.14100000000000001
+          },
+          {
+            "pin": "tile0/_253736_/Y",
+            "cell": "AND2x2_ASAP7_75t_R",
+            "arrival_ns": 0.1628
+          },
+          {
+            "pin": "tile0/_253911_/B",
+            "cell": "AO21x1_ASAP7_75t_R",
+            "arrival_ns": 0.1628
+          },
+          {
+            "pin": "tile0/_253911_/Y",
+            "cell": "AO21x1_ASAP7_75t_R",
+            "arrival_ns": 0.1842
+          },
+          {
+            "pin": "tile0/_253912_/A",
+            "cell": "BUFx3_ASAP7_75t_R",
+            "arrival_ns": 0.1842
+          },
+          {
+            "pin": "tile0/_253912_/Y",
+            "cell": "BUFx3_ASAP7_75t_R",
+            "arrival_ns": 0.21139999999999998
+          },
+          {
+            "pin": "tile0/_254045_/B",
+            "cell": "XNOR2xp5_ASAP7_75t_R",
+            "arrival_ns": 0.21139999999999998
+          },
+          {
+            "pin": "tile0/_254045_/Y",
+            "cell": "XNOR2xp5_ASAP7_75t_R",
+            "arrival_ns": 0.23739999999999997
+          },
+          {
+            "pin": "tile0/_254058_/B",
+            "cell": "NAND5xp2_ASAP7_75t_R",
+            "arrival_ns": 0.23739999999999997
+          },
+          {
+            "pin": "tile0/_254058_/Y",
+            "cell": "NAND5xp2_ASAP7_75t_R",
+            "arrival_ns": 0.2636
+          },
+          {
+            "pin": "tile0/_254059_/E",
+            "cell": "NOR5xp2_ASAP7_75t_R",
+            "arrival_ns": 0.2636
+          },
+          {
+            "pin": "tile0/_254059_/Y",
+            "cell": "NOR5xp2_ASAP7_75t_R",
+            "arrival_ns": 0.3005
+          },
+          {
+            "pin": "tile0/_254080_/B",
+            "cell": "NAND5xp2_ASAP7_75t_R",
+            "arrival_ns": 0.3005
+          },
+          {
+            "pin": "tile0/_254080_/Y",
+            "cell": "NAND5xp2_ASAP7_75t_R",
+            "arrival_ns": 0.3294
+          },
+          {
+            "pin": "tile0/_254133_/A2",
+            "cell": "O2A1O1Ixp33_ASAP7_75t_R",
+            "arrival_ns": 0.3294
+          },
+          {
+            "pin": "tile0/_254133_/Y",
+            "cell": "O2A1O1Ixp33_ASAP7_75t_R",
+            "arrival_ns": 0.3581
+          },
+          {
+            "pin": "tile0/_254238_/A2",
+            "cell": "OA31x2_ASAP7_75t_R",
+            "arrival_ns": 0.3581
+          },
+          {
+            "pin": "tile0/_254238_/Y",
+            "cell": "OA31x2_ASAP7_75t_R",
+            "arrival_ns": 0.3986
+          },
+          {
+            "pin": "tile0/_269972_/A1",
+            "cell": "OAI311xp33_ASAP7_75t_R",
+            "arrival_ns": 0.3986
+          },
+          {
+            "pin": "tile0/_269972_/Y",
+            "cell": "OAI311xp33_ASAP7_75t_R",
+            "arrival_ns": 0.4315
+          },
+          {
+            "pin": "tile0/_271140_/A",
+            "cell": "OR3x1_ASAP7_75t_R",
+            "arrival_ns": 0.4315
+          },
+          {
+            "pin": "tile0/_271140_/Y",
+            "cell": "OR3x1_ASAP7_75t_R",
+            "arrival_ns": 0.4743
+          },
+          {
+            "pin": "tile0/_271142_/A2",
+            "cell": "OA21x2_ASAP7_75t_R",
+            "arrival_ns": 0.4743
+          },
+          {
+            "pin": "tile0/_271142_/Y",
+            "cell": "OA21x2_ASAP7_75t_R",
+            "arrival_ns": 0.506
+          },
+          {
+            "pin": "tile0/_271143_/A",
+            "cell": "BUFx4f_ASAP7_75t_R",
+            "arrival_ns": 0.506
+          },
+          {
+            "pin": "tile0/_271143_/Y",
+            "cell": "BUFx4f_ASAP7_75t_R",
+            "arrival_ns": 0.531
+          },
+          {
+            "pin": "tile0/_271144_/A",
+            "cell": "BUFx3_ASAP7_75t_R",
+            "arrival_ns": 0.531
+          },
+          {
+            "pin": "tile0/_271144_/Y",
+            "cell": "BUFx3_ASAP7_75t_R",
+            "arrival_ns": 0.5584
+          },
+          {
+            "pin": "tile0/_271155_/C",
+            "cell": "NAND3xp33_ASAP7_75t_R",
+            "arrival_ns": 0.5584
+          },
+          {
+            "pin": "tile0/_271155_/Y",
+            "cell": "NAND3xp33_ASAP7_75t_R",
+            "arrival_ns": 0.5898
+          },
+          {
+            "pin": "tile0/_271156_/A",
+            "cell": "BUFx2_ASAP7_75t_R",
+            "arrival_ns": 0.5898
+          },
+          {
+            "pin": "tile0/_271156_/Y",
+            "cell": "BUFx2_ASAP7_75t_R",
+            "arrival_ns": 0.6282
+          },
+          {
+            "pin": "tile0/_271507_/B",
+            "cell": "NAND3xp33_ASAP7_75t_R",
+            "arrival_ns": 0.6282
+          },
+          {
+            "pin": "tile0/_271507_/Y",
+            "cell": "NAND3xp33_ASAP7_75t_R",
+            "arrival_ns": 0.6487
+          },
+          {
+            "pin": "tile0/_271509_/A",
+            "cell": "AND2x2_ASAP7_75t_R",
+            "arrival_ns": 0.6487
+          },
+          {
+            "pin": "tile0/_271509_/Y",
+            "cell": "AND2x2_ASAP7_75t_R",
+            "arrival_ns": 0.6782
+          },
+          {
+            "pin": "tile0/_271512_/B",
+            "cell": "NAND3xp33_ASAP7_75t_R",
+            "arrival_ns": 0.6782
+          },
+          {
+            "pin": "tile0/_271512_/Y",
+            "cell": "NAND3xp33_ASAP7_75t_R",
+            "arrival_ns": 0.6894
+          },
+          {
+            "pin": "tile0/_271555_/A1",
+            "cell": "O2A1O1Ixp33_ASAP7_75t_R",
+            "arrival_ns": 0.6894
+          },
+          {
+            "pin": "tile0/_271555_/Y",
+            "cell": "O2A1O1Ixp33_ASAP7_75t_R",
+            "arrival_ns": 0.7034
+          },
+          {
+            "pin": "tile0/_271556_/E",
+            "cell": "NAND5xp2_ASAP7_75t_R",
+            "arrival_ns": 0.7034
+          },
+          {
+            "pin": "tile0/_271556_/Y",
+            "cell": "NAND5xp2_ASAP7_75t_R",
+            "arrival_ns": 0.7273999999999999
+          },
+          {
+            "pin": "tile0/_271627_/D",
+            "cell": "NAND5xp2_ASAP7_75t_R",
+            "arrival_ns": 0.7273999999999999
+          },
+          {
+            "pin": "tile0/_271627_/Y",
+            "cell": "NAND5xp2_ASAP7_75t_R",
+            "arrival_ns": 0.7616
+          },
+          {
+            "pin": "tile0/_272240_/A",
+            "cell": "NOR5xp2_ASAP7_75t_R",
+            "arrival_ns": 0.7616
+          },
+          {
+            "pin": "tile0/_272240_/Y",
+            "cell": "NOR5xp2_ASAP7_75t_R",
+            "arrival_ns": 0.8613000000000001
+          },
+          {
+            "pin": "tile0/_273197_/B",
+            "cell": "NOR2xp33_ASAP7_75t_R",
+            "arrival_ns": 0.8613000000000001
+          },
+          {
+            "pin": "tile0/_273197_/Y",
+            "cell": "NOR2xp33_ASAP7_75t_R",
+            "arrival_ns": 0.9321999999999999
+          },
+          {
+            "pin": "tile0/_273198_/A",
+            "cell": "BUFx2_ASAP7_75t_R",
+            "arrival_ns": 0.9321999999999999
+          },
+          {
+            "pin": "tile0/_273198_/Y",
+            "cell": "BUFx2_ASAP7_75t_R",
+            "arrival_ns": 0.979
+          },
+          {
+            "pin": "tile0/_273611_/A2",
+            "cell": "A2O1A1Ixp33_ASAP7_75t_R",
+            "arrival_ns": 0.979
+          },
+          {
+            "pin": "tile0/_273611_/Y",
+            "cell": "A2O1A1Ixp33_ASAP7_75t_R",
+            "arrival_ns": 0.9986
+          },
+          {
+            "pin": "tile0/_273659_/A",
+            "cell": "NAND4xp25_ASAP7_75t_R",
+            "arrival_ns": 0.9986
+          },
+          {
+            "pin": "tile0/_273659_/Y",
+            "cell": "NAND4xp25_ASAP7_75t_R",
+            "arrival_ns": 1.0190000000000001
+          },
+          {
+            "pin": "tile0/_273688_/B",
+            "cell": "OR4x1_ASAP7_75t_R",
+            "arrival_ns": 1.0190000000000001
+          },
+          {
+            "pin": "tile0/_273688_/Y",
+            "cell": "OR4x1_ASAP7_75t_R",
+            "arrival_ns": 1.068
+          },
+          {
+            "pin": "tile0/_275098_/A2",
+            "cell": "OAI211xp5_ASAP7_75t_R",
+            "arrival_ns": 1.068
+          },
+          {
+            "pin": "tile0/_275098_/Y",
+            "cell": "OAI211xp5_ASAP7_75t_R",
+            "arrival_ns": 1.124
+          },
+          {
+            "pin": "tile0/_275103_/B1",
+            "cell": "AOI22xp33_ASAP7_75t_R",
+            "arrival_ns": 1.124
+          },
+          {
+            "pin": "tile0/_275103_/Y",
+            "cell": "AOI22xp33_ASAP7_75t_R",
+            "arrival_ns": 1.155
+          },
+          {
+            "pin": "tile0/_275439_/A2",
+            "cell": "OAI211xp5_ASAP7_75t_R",
+            "arrival_ns": 1.155
+          },
+          {
+            "pin": "tile0/_275439_/Y",
+            "cell": "OAI211xp5_ASAP7_75t_R",
+            "arrival_ns": 1.1889999999999998
+          },
+          {
+            "pin": "tile0/_275440_/A2",
+            "cell": "O2A1O1Ixp33_ASAP7_75t_R",
+            "arrival_ns": 1.1889999999999998
+          },
+          {
+            "pin": "tile0/_275440_/Y",
+            "cell": "O2A1O1Ixp33_ASAP7_75t_R",
+            "arrival_ns": 1.223
+          },
+          {
+            "pin": "tile0/_279263_/A",
+            "cell": "AND2x2_ASAP7_75t_R",
+            "arrival_ns": 1.223
+          },
+          {
+            "pin": "tile0/_279263_/Y",
+            "cell": "AND2x2_ASAP7_75t_R",
+            "arrival_ns": 1.255
+          },
+          {
+            "pin": "tile0/_279265_/A3",
+            "cell": "OAI31xp33_ASAP7_75t_R",
+            "arrival_ns": 1.255
+          },
+          {
+            "pin": "tile0/_279265_/Y",
+            "cell": "OAI31xp33_ASAP7_75t_R",
+            "arrival_ns": 1.278
+          },
+          {
+            "pin": "tile0/_279266_/A",
+            "cell": "HB1xp67_ASAP7_75t_R",
+            "arrival_ns": 1.278
+          },
+          {
+            "pin": "tile0/_279266_/Y",
+            "cell": "HB1xp67_ASAP7_75t_R",
+            "arrival_ns": 1.328
+          },
+          {
+            "pin": "tile0/_279269_/B1",
+            "cell": "AOI22xp33_ASAP7_75t_R",
+            "arrival_ns": 1.328
+          },
+          {
+            "pin": "tile0/_279269_/Y",
+            "cell": "AOI22xp33_ASAP7_75t_R",
+            "arrival_ns": 1.347
+          },
+          {
+            "pin": "tile0/_279270_/C",
+            "cell": "NAND3xp33_ASAP7_75t_R",
+            "arrival_ns": 1.347
+          },
+          {
+            "pin": "tile0/_279270_/Y",
+            "cell": "NAND3xp33_ASAP7_75t_R",
+            "arrival_ns": 1.371
+          },
+          {
+            "pin": "tile0/_279346_/A",
+            "cell": "NOR4xp25_ASAP7_75t_R",
+            "arrival_ns": 1.371
+          },
+          {
+            "pin": "tile0/_279346_/Y",
+            "cell": "NOR4xp25_ASAP7_75t_R",
+            "arrival_ns": 1.389
+          },
+          {
+            "pin": "tile0/_279534_/A",
+            "cell": "NOR2xp33_ASAP7_75t_R",
+            "arrival_ns": 1.389
+          },
+          {
+            "pin": "tile0/_279534_/Y",
+            "cell": "NOR2xp33_ASAP7_75t_R",
+            "arrival_ns": 1.445
+          },
+          {
+            "pin": "tile0/_345990_/A",
+            "cell": "NAND5xp2_ASAP7_75t_R",
+            "arrival_ns": 1.445
+          },
+          {
+            "pin": "tile0/_345990_/Y",
+            "cell": "NAND5xp2_ASAP7_75t_R",
+            "arrival_ns": 1.492
+          },
+          {
+            "pin": "tile0/_345991_/B2",
+            "cell": "OAI22xp5_ASAP7_75t_R",
+            "arrival_ns": 1.492
+          },
+          {
+            "pin": "tile0/_345991_/Y",
+            "cell": "OAI22xp5_ASAP7_75t_R",
+            "arrival_ns": 1.5259999999999998
+          },
+          {
+            "pin": "tile0/_346003_/A",
+            "cell": "NOR2xp33_ASAP7_75t_R",
+            "arrival_ns": 1.5259999999999998
+          },
+          {
+            "pin": "tile0/_346003_/Y",
+            "cell": "NOR2xp33_ASAP7_75t_R",
+            "arrival_ns": 1.549
+          },
+          {
+            "pin": "tile0/_346004_/C",
+            "cell": "O2A1O1Ixp33_ASAP7_75t_R",
+            "arrival_ns": 1.549
+          },
+          {
+            "pin": "tile0/_346004_/Y",
+            "cell": "O2A1O1Ixp33_ASAP7_75t_R",
+            "arrival_ns": 1.5759999999999998
+          },
+          {
+            "pin": "tile0/_346014_/A1",
+            "cell": "OAI21x1_ASAP7_75t_R",
+            "arrival_ns": 1.5759999999999998
+          },
+          {
+            "pin": "tile0/_346014_/Y",
+            "cell": "OAI21x1_ASAP7_75t_R",
+            "arrival_ns": 1.601
+          },
+          {
+            "pin": "tile0/_356440_/B",
+            "cell": "NOR2x1_ASAP7_75t_R",
+            "arrival_ns": 1.601
+          },
+          {
+            "pin": "tile0/_356440_/Y",
+            "cell": "NOR2x1_ASAP7_75t_R",
+            "arrival_ns": 1.6239999999999999
+          },
+          {
+            "pin": "tile0/_356441_/B",
+            "cell": "NAND2xp5_ASAP7_75t_R",
+            "arrival_ns": 1.6239999999999999
+          },
+          {
+            "pin": "tile0/_356441_/Y",
+            "cell": "NAND2xp5_ASAP7_75t_R",
+            "arrival_ns": 1.655
+          },
+          {
+            "pin": "tile0/_356503_/A1",
+            "cell": "AO22x1_ASAP7_75t_R",
+            "arrival_ns": 1.655
+          },
+          {
+            "pin": "tile0/_356503_/Y",
+            "cell": "AO22x1_ASAP7_75t_R",
+            "arrival_ns": 1.692
+          },
+          {
+            "pin": "tile0/_356506_/B",
+            "cell": "NAND2xp33_ASAP7_75t_R",
+            "arrival_ns": 1.692
+          },
+          {
+            "pin": "tile0/_356506_/Y",
+            "cell": "NAND2xp33_ASAP7_75t_R",
+            "arrival_ns": 1.713
+          },
+          {
+            "pin": "tile0/_356510_/B",
+            "cell": "AND3x1_ASAP7_75t_R",
+            "arrival_ns": 1.713
+          },
+          {
+            "pin": "tile0/_356510_/Y",
+            "cell": "AND3x1_ASAP7_75t_R",
+            "arrival_ns": 1.754
+          },
+          {
+            "pin": "tile0/_400455_/A",
+            "cell": "NOR2xp33_ASAP7_75t_R",
+            "arrival_ns": 1.754
+          },
+          {
+            "pin": "tile0/_400455_/Y",
+            "cell": "NOR2xp33_ASAP7_75t_R",
+            "arrival_ns": 1.776
+          },
+          {
+            "pin": "tile0/_400470_/A",
+            "cell": "HB1xp67_ASAP7_75t_R",
+            "arrival_ns": 1.776
+          },
+          {
+            "pin": "tile0/_400470_/Y",
+            "cell": "HB1xp67_ASAP7_75t_R",
+            "arrival_ns": 1.819
+          },
+          {
+            "pin": "tile0/_400606_/B",
+            "cell": "OAI21xp33_ASAP7_75t_R",
+            "arrival_ns": 1.819
+          },
+          {
+            "pin": "tile0/_400606_/Y",
+            "cell": "OAI21xp33_ASAP7_75t_R",
+            "arrival_ns": 1.841
+          },
+          {
+            "pin": "tile0/_400607_/A",
+            "cell": "HB1xp67_ASAP7_75t_R",
+            "arrival_ns": 1.841
+          },
+          {
+            "pin": "tile0/_400607_/Y",
+            "cell": "HB1xp67_ASAP7_75t_R",
+            "arrival_ns": 1.8829999999999998
+          },
+          {
+            "pin": "tile0/_400619_/A",
+            "cell": "HB1xp67_ASAP7_75t_R",
+            "arrival_ns": 1.8829999999999998
+          },
+          {
+            "pin": "tile0/_400619_/Y",
+            "cell": "HB1xp67_ASAP7_75t_R",
+            "arrival_ns": 1.9420000000000002
+          },
+          {
+            "pin": "tile0/_400694_/C",
+            "cell": "A2O1A1Ixp33_ASAP7_75t_R",
+            "arrival_ns": 1.9420000000000002
+          },
+          {
+            "pin": "tile0/_400694_/Y",
+            "cell": "A2O1A1Ixp33_ASAP7_75t_R",
+            "arrival_ns": 1.9709999999999999
+          },
+          {
+            "pin": "tile0/_400695_/B",
+            "cell": "OAI21xp5_ASAP7_75t_R",
+            "arrival_ns": 1.9709999999999999
+          },
+          {
+            "pin": "tile0/_400695_/Y",
+            "cell": "OAI21xp5_ASAP7_75t_R",
+            "arrival_ns": 1.986
+          },
+          {
+            "pin": "tile0/_476544_/D",
+            "cell": "DFFHQNx1_ASAP7_75t_R",
+            "arrival_ns": 1.986
+          }
+        ]
+      }
+    ],
+    "timing_analyzed": true
+  }
+}

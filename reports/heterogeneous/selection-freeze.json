@@ -1,0 +1,1528 @@
+{
+  "utc": "2026-12-11T18:40:29.539959+00:00",
+  "main": "BigQ8-Little-Little-LittleD64-LittleD64-p1-shared@balanced",
+  "controls": [
+    "Big-p1-shared@aware",
+    "BigQ8-BigQ8-p1-shared@balanced",
+    "Big-Big-p0-shared@balanced",
+    "BigQ8-BigQ8-p0-shared@balanced",
+    "BigQ8-BigQ8-p1-shared@aware",
+    "BigQ8-BigQ8-p1-shared@runtime-fifo"
+  ],
+  "secondary_heterogeneous": [
+    "Big-LittleD256-LittleD256-LittleD256-p1-shared@balanced"
+  ],
+  "flow": "partition",
+  "systems": [
+    {
+      "key": "BigQ8-Little-Little-LittleD64-LittleD64-p1-shared@balanced",
+      "cores": [
+        "BigQ8",
+        "Little",
+        "Little",
+        "LittleD64",
+        "LittleD64"
+      ],
+      "priority": 1,
+      "policy": "balanced",
+      "model": "faf89408cf5e5fc01b23516e175436d750663c0529ba20aa085548ed238cecd2",
+      "exe": "7a9a33a7429c6eb138232af4e2dfcc9476e0d13c3d904bf5713959868a45b445",
+      "ppa_report": "6a2d05bd8de1b35ffe2695c76a162b424289a7292af54bbd15d4d49c8fdeb5ae",
+      "calibration": {
+        "topology": "BigQ8-Little-Little-LittleD64-LittleD64-p1-shared",
+        "policy": "balanced",
+        "scenarios": 12,
+        "complete": true,
+        "unique_manifests": 6,
+        "worst_foreground_ratio": 1.000057123272021,
+        "geometric_cycles": 479515.77413733385,
+        "phase": "calibration",
+        "flat_area_um2": null,
+        "flat_fmax_mhz": null,
+        "flat_status": "unmeasured hardware",
+        "partition_area_um2": 65659.08452,
+        "partition_fmax_mhz": 425.07264425072646,
+        "partition_status": "feasible"
+      },
+      "calibration_evidence": {
+        "runs/BigQ8-Little-Little-LittleD64-LittleD64-p1-shared/batch-balanced-101-median.json": "1b7a241d57ed25539771a4120554693fe3b9830c02edbf10215f4af2fb85c94b",
+        "runs/BigQ8-Little-Little-LittleD64-LittleD64-p1-shared/batch-balanced-101-multiply.json": "38b8cb3718ab2b331c0feefac466977bda7755b1ff7d43f196fca11150c2523e",
+        "runs/BigQ8-Little-Little-LittleD64-LittleD64-p1-shared/batch-balanced-101-qsort.json": "2351dfe67cb069d40855b315bedf1cbe932dea6b792656efbd4c60d8f57c6e72",
+        "runs/BigQ8-Little-Little-LittleD64-LittleD64-p1-shared/batch-balanced-101-rsort.json": "bd6a0d5e57164144cd27bf73e833cde78da1b9e94f90397da7b62c009c9df508",
+        "runs/BigQ8-Little-Little-LittleD64-LittleD64-p1-shared/batch-balanced-101-towers.json": "af7bd210d013eb1060e70af773fb3a53b9d106486bf23796a510d8acc0ddfaf6",
+        "runs/BigQ8-Little-Little-LittleD64-LittleD64-p1-shared/batch-balanced-101-vvadd.json": "f942dbeb6016f59cad1ef925edaa63870ddb9e6cbcfd7a47ab3953af740f883f",
+        "runs/BigQ8-Little-Little-LittleD64-LittleD64-p1-shared/batch-balanced-103-median.json": "7de726de0553d6fa64e324f79d2a2905ef80aaf4d1fa1089b5e10d51254435c8",
+        "runs/BigQ8-Little-Little-LittleD64-LittleD64-p1-shared/batch-balanced-103-multiply.json": "a84a48ccbd121e89aeaa8269601a9db34ed26e8a5744328f933513891c8ecf43",
+        "runs/BigQ8-Little-Little-LittleD64-LittleD64-p1-shared/batch-balanced-103-qsort.json": "e2867fe4fd2c79b1ecc6d8b101ce4de942444ab9f8f67702ed82a4a02c863d09",
+        "runs/BigQ8-Little-Little-LittleD64-LittleD64-p1-shared/batch-balanced-103-rsort.json": "c4855ab7c0c3b62629c1bbd52213e143a8c41ad5c6cd1a71e6bd53ff022c1fcb",
+        "runs/BigQ8-Little-Little-LittleD64-LittleD64-p1-shared/batch-balanced-103-towers.json": "a2518162ad473caddda9075d35283a9b801d84447d403a879eec795b8ecb46c5",
+        "runs/BigQ8-Little-Little-LittleD64-LittleD64-p1-shared/batch-balanced-103-vvadd.json": "80f760979dac7979d84be3f6dd76cff0fe824c2bb2c2513b38ea0ed70ab53961"
+      }
+    },
+    {
+      "key": "Big-p1-shared@aware",
+      "cores": [
+        "Big"
+      ],
+      "priority": 1,
+      "policy": "aware",
+      "model": "065a05b30d3daa5647255dfc68bb0b598b50cd89d0c3bddf2aac4b1e37cdb5c0",
+      "exe": "28904a9542b6b9474cc4437061ebd5d52f12bdc5dd7fc231f71949e7327925d0",
+      "ppa_report": "633421a83e93013bf13bbb96feff4213fbceeeea847a567c83c9406923307592",
+      "calibration": {
+        "topology": "Big-p1-shared",
+        "policy": "aware",
+        "scenarios": 12,
+        "complete": true,
+        "unique_manifests": 6,
+        "worst_foreground_ratio": 1.0,
+        "geometric_cycles": 1319686.000000001,
+        "phase": "calibration",
+        "flat_area_um2": null,
+        "flat_fmax_mhz": null,
+        "flat_status": "unmeasured hardware",
+        "partition_area_um2": 33030.974256,
+        "partition_fmax_mhz": 486.6920152091255,
+        "partition_status": "feasible"
+      },
+      "calibration_evidence": {
+        "runs/Big-p1-shared/batch-aware-101-median.json": "b0d10d2bb160904ec441a533f46c606e05c4b0ec9a7ac16a04d6cdf03bdf7f6c",
+        "runs/Big-p1-shared/batch-aware-101-multiply.json": "b47c7eaf6a11cf9771df4e57178e4732a7f454d37c23cea9db7e9d8fe6291602",
+        "runs/Big-p1-shared/batch-aware-101-qsort.json": "eb1953f360ba512fe90e7a5d6936a3d528a066fae46fccf89d79fbeb4557b1fb",
+        "runs/Big-p1-shared/batch-aware-101-rsort.json": "5c2c0f07152d58d14ff029f4833ffd2b217498d968ec25522413988e3b550dec",
+        "runs/Big-p1-shared/batch-aware-101-towers.json": "9a33c2bca7669f5bc685c3941102c9ba8014cd0e979f44db20a21ff6c975fc47",
+        "runs/Big-p1-shared/batch-aware-101-vvadd.json": "aca852116b2579c4cb976bcc9b9c52118588943fcc2aa0003e62091098498ace",
+        "runs/Big-p1-shared/batch-aware-103-median.json": "b73bf5e5e41994b61eeffbfa83f6d25e4aa6994bb23c8279c71ed6e16e940fda",
+        "runs/Big-p1-shared/batch-aware-103-multiply.json": "df4696bbb1d6e521933027f28564bf23e3847941daea6378749334835a0c2774",
+        "runs/Big-p1-shared/batch-aware-103-qsort.json": "26498a977ebf2497f0cbe697f03aed028f701dfae66e8dcb6ac54428e5d4308e",
+        "runs/Big-p1-shared/batch-aware-103-rsort.json": "77f82ef00318341c439ef249f540cd896177fa96cc5a2b98977c850846069a1c",
+        "runs/Big-p1-shared/batch-aware-103-towers.json": "32dbf58b83e1f2ecb64f9cd37cbcd28ba1d2153cb7dfd78ee5a9ea90fc0e4908",
+        "runs/Big-p1-shared/batch-aware-103-vvadd.json": "579d57796432e6bebc7e1a0584341e91788501cb509e5266824c5b72b586f579"
+      }
+    },
+    {
+      "key": "BigQ8-BigQ8-p1-shared@balanced",
+      "cores": [
+        "BigQ8",
+        "BigQ8"
+      ],
+      "priority": 1,
+      "policy": "balanced",
+      "model": "2ac463066851daf532a35ca1f053c6878ef8611aa2957a081c62f6239a2e7f38",
+      "exe": "2056d96ddeba7531e34afcabe3fe59b6a9504c08dfab5a844d80581859a7a69c",
+      "ppa_report": "1ba6da1d9fb69776b0e8f61da8ef422311513df19ec77d7e47a0cbbd4faf256f",
+      "calibration": {
+        "topology": "BigQ8-BigQ8-p1-shared",
+        "policy": "balanced",
+        "scenarios": 12,
+        "complete": true,
+        "unique_manifests": 6,
+        "worst_foreground_ratio": 1.000057123272021,
+        "geometric_cycles": 662091.2287843561,
+        "phase": "calibration",
+        "flat_area_um2": null,
+        "flat_fmax_mhz": null,
+        "flat_status": "unmeasured hardware",
+        "partition_area_um2": 64895.023632,
+        "partition_fmax_mhz": 459.19282511210764,
+        "partition_status": "feasible"
+      },
+      "calibration_evidence": {
+        "runs/BigQ8-BigQ8-p1-shared/batch-balanced-101-median.json": "97b3e713bdf9b81e7b56f41df5ace09ed28ca014d044150ffcc4e798c786e59b",
+        "runs/BigQ8-BigQ8-p1-shared/batch-balanced-101-multiply.json": "b633308ea88ff0b1ebd2354f768da1b5f6c5e27afc4501f99c927b71462e59e2",
+        "runs/BigQ8-BigQ8-p1-shared/batch-balanced-101-qsort.json": "1b74fdfea63ae1f7769c1e8b75a2e61e1e06c914f54fb91446cc32e93aaca29c",
+        "runs/BigQ8-BigQ8-p1-shared/batch-balanced-101-rsort.json": "a73c3adb34c807380e43ae590c617958133c2e9a82f0d01ade5b74461df3f2b0",
+        "runs/BigQ8-BigQ8-p1-shared/batch-balanced-101-towers.json": "03c4eff8239c0447b0a94dd869d5bd7c6dd8a3a7c712c93e895b1435e418e6d1",
+        "runs/BigQ8-BigQ8-p1-shared/batch-balanced-101-vvadd.json": "264c72a075ad89a59601c864579e0bb8d9c1da764941cbfe11521c965cc0aed4",
+        "runs/BigQ8-BigQ8-p1-shared/batch-balanced-103-median.json": "c47b7489c26c43464f9b955f69b48b8c43f7462f6d901b694fca66bf71ffaaf4",
+        "runs/BigQ8-BigQ8-p1-shared/batch-balanced-103-multiply.json": "3473f6b4c13a9ad91c851bc9d67d6d63d0928a15d612c6b934a7634b1530d713",
+        "runs/BigQ8-BigQ8-p1-shared/batch-balanced-103-qsort.json": "99c7bbc14131b49f91e732e12af0fc8c224de77e63f224e4b4b0fb4ef3238c57",
+        "runs/BigQ8-BigQ8-p1-shared/batch-balanced-103-rsort.json": "e0476da2835eafa05bb581e136705f6380cf3f35cd201c0bff2861c367b3b9cb",
+        "runs/BigQ8-BigQ8-p1-shared/batch-balanced-103-towers.json": "dea0b6bc9481d41e217f6461ca98b21cea9063995285312f362cece8bfecd8f2",
+        "runs/BigQ8-BigQ8-p1-shared/batch-balanced-103-vvadd.json": "537556a264ae6c1b39e970e484f8e87c0a52cc7449f021689c471da0b854d748"
+      }
+    },
+    {
+      "key": "Big-Big-p0-shared@balanced",
+      "cores": [
+        "Big",
+        "Big"
+      ],
+      "priority": 0,
+      "policy": "balanced",
+      "model": "6e54a655eddc281c28f471f602b85e2821b4eb47e194ee804ef251d5721e8761",
+      "exe": "3dc8fa79fe766ffa752a95eae5b8cd698488e7d56e852ba670c598b28043b042",
+      "ppa_report": "596fd2028725bdc4838342a1cf55d2bc6e289239e83c0082196d772a5b1e0771",
+      "calibration": {
+        "topology": "Big-Big-p0-shared",
+        "policy": "balanced",
+        "scenarios": 12,
+        "complete": true,
+        "unique_manifests": 6,
+        "worst_foreground_ratio": 1.0368423458426659,
+        "geometric_cycles": 663454.6317543853,
+        "phase": "calibration",
+        "flat_area_um2": 65788.83595171086,
+        "flat_fmax_mhz": 455.92163846838827,
+        "flat_status": "feasible",
+        "partition_area_um2": 65875.470312,
+        "partition_fmax_mhz": 486.6920152091255,
+        "partition_status": "feasible"
+      },
+      "calibration_evidence": {
+        "runs/Big-Big-p0-shared/batch-balanced-101-median.json": "784ce89df70f14f4e699c1a78150a610e8bbfae3406880b1222c7684fad7e2c4",
+        "runs/Big-Big-p0-shared/batch-balanced-101-multiply.json": "63cf027380b6f4d40907bf8aab4795a8ad92b5c65a884bc72a7b52807d9fc440",
+        "runs/Big-Big-p0-shared/batch-balanced-101-qsort.json": "32fe0ce71bf0e57999800a6c9d2f4bf542fbc2c0dd21589a28e81e7b816bdbd1",
+        "runs/Big-Big-p0-shared/batch-balanced-101-rsort.json": "233676a802fda28ff56db0a91aae99ce1da132f2060843acb3c6655fba4c612a",
+        "runs/Big-Big-p0-shared/batch-balanced-101-towers.json": "e36a32ee455cf69b9f916cc0bcd03fc9a517260e2c1776f7172f8ad72a67409c",
+        "runs/Big-Big-p0-shared/batch-balanced-101-vvadd.json": "3e9b83a73437dd925ce754ed8d4715fe313396b51a5acbf2128358f25a6d59e6",
+        "runs/Big-Big-p0-shared/batch-balanced-103-median.json": "d5d789beba1bdf87ec6a2786967b5d5851250e2854d975a32af6ae176bc51c23",
+        "runs/Big-Big-p0-shared/batch-balanced-103-multiply.json": "4f5c67001b360f1a0b236fcf6520587d6e308f1314a8f4dde13e8027d33015be",
+        "runs/Big-Big-p0-shared/batch-balanced-103-qsort.json": "503977d60ff0c6e7a0474b9af2fc3166e4ea3fc2efae375459904c90a6e6ba66",
+        "runs/Big-Big-p0-shared/batch-balanced-103-rsort.json": "5d53f1a8088751092a6bb13bc02a0da92528e14f3ebd59abf2c6ad9714a099ec",
+        "runs/Big-Big-p0-shared/batch-balanced-103-towers.json": "c6cf1cc12bc17b0017512045f23e1aa30ad20bfee46ba7a08ab1fa867c628c47",
+        "runs/Big-Big-p0-shared/batch-balanced-103-vvadd.json": "13a72c75d5687bbbe8dfb0c6c74ca124b1ab5e03729e04a946084f837a501a85"
+      }
+    },
+    {
+      "key": "BigQ8-BigQ8-p0-shared@balanced",
+      "cores": [
+        "BigQ8",
+        "BigQ8"
+      ],
+      "priority": 0,
+      "policy": "balanced",
+      "model": "119995689b69da1b8d13d552dbefab7e994d5136e67c098c2294abd660d944ae",
+      "exe": "eb9fe7cff5f1a1bcbd031c545ce461dabb64e8562f7949e33fa6a2d4a4459586",
+      "ppa_report": "7d47f534cf0db6d9e87cef8b7b635b51e5ec498071abff146ad472bce929252c",
+      "calibration": {
+        "topology": "BigQ8-BigQ8-p0-shared",
+        "policy": "balanced",
+        "scenarios": 12,
+        "complete": true,
+        "unique_manifests": 6,
+        "worst_foreground_ratio": 1.0153020134228188,
+        "geometric_cycles": 662216.6694780082,
+        "phase": "calibration",
+        "flat_area_um2": null,
+        "flat_fmax_mhz": null,
+        "flat_status": "unmeasured hardware",
+        "partition_area_um2": 64890.066432,
+        "partition_fmax_mhz": 459.19282511210764,
+        "partition_status": "feasible"
+      },
+      "calibration_evidence": {
+        "runs/BigQ8-BigQ8-p0-shared/batch-balanced-101-median.json": "f5457774f8d597e6b0b45a30fd0798acba0463214c8c606971aa4f889512bb3e",
+        "runs/BigQ8-BigQ8-p0-shared/batch-balanced-101-multiply.json": "4b2644adbedeb5bb8d94fe220d4037c10c3ff31f71037aa065bf1a0d8dbe7181",
+        "runs/BigQ8-BigQ8-p0-shared/batch-balanced-101-qsort.json": "e5e9b3494576efba1bd3908af58e9af1119167a999b4d1e4d60da43bad800415",
+        "runs/BigQ8-BigQ8-p0-shared/batch-balanced-101-rsort.json": "a033575e2ec65a908642ae07b81de154f89a4c0fcef5034f9456674404655930",
+        "runs/BigQ8-BigQ8-p0-shared/batch-balanced-101-towers.json": "495fba79013872b1c2e8ae541d2bb8c494e44e33b314d93893b5c8b8d69f9213",
+        "runs/BigQ8-BigQ8-p0-shared/batch-balanced-101-vvadd.json": "2a85cc23b5c3b71bd9c9cc3d5a9498533e4a424d69022f9f5401ff6e44cf140f",
+        "runs/BigQ8-BigQ8-p0-shared/batch-balanced-103-median.json": "21729631f3fc46f441a185b3b5acb401c32c7c816a63985693b25a22f70faddc",
+        "runs/BigQ8-BigQ8-p0-shared/batch-balanced-103-multiply.json": "be300be126d578c7ed3c474052f9bf6ba30db95746037c858b3190daf5e57261",
+        "runs/BigQ8-BigQ8-p0-shared/batch-balanced-103-qsort.json": "ad493fe8357bf29bf0fa94534785ed4fa98848eddd879998c78874d5c5d0a88d",
+        "runs/BigQ8-BigQ8-p0-shared/batch-balanced-103-rsort.json": "d02675440945392099ece246c82472f5da4dceb5a4dd55211211d2aebe6736cb",
+        "runs/BigQ8-BigQ8-p0-shared/batch-balanced-103-towers.json": "1a9256b2bbf8e81cedccfbcccba9038e59716e1ba44b16c90e92782a61fbe3ff",
+        "runs/BigQ8-BigQ8-p0-shared/batch-balanced-103-vvadd.json": "0ac11573d0010b78d38c53fed544a1c0a3a205cb2d4d26c0bc02d73e0439b0b9"
+      }
+    },
+    {
+      "key": "BigQ8-BigQ8-p1-shared@aware",
+      "cores": [
+        "BigQ8",
+        "BigQ8"
+      ],
+      "priority": 1,
+      "policy": "aware",
+      "model": "2ac463066851daf532a35ca1f053c6878ef8611aa2957a081c62f6239a2e7f38",
+      "exe": "2056d96ddeba7531e34afcabe3fe59b6a9504c08dfab5a844d80581859a7a69c",
+      "ppa_report": "1ba6da1d9fb69776b0e8f61da8ef422311513df19ec77d7e47a0cbbd4faf256f",
+      "calibration": {
+        "topology": "BigQ8-BigQ8-p1-shared",
+        "policy": "aware",
+        "scenarios": 12,
+        "complete": true,
+        "unique_manifests": 6,
+        "worst_foreground_ratio": 1.000057123272021,
+        "geometric_cycles": 662732.9029122852,
+        "phase": "calibration",
+        "flat_area_um2": null,
+        "flat_fmax_mhz": null,
+        "flat_status": "unmeasured hardware",
+        "partition_area_um2": 64895.023632,
+        "partition_fmax_mhz": 459.19282511210764,
+        "partition_status": "feasible"
+      },
+      "calibration_evidence": {
+        "runs/BigQ8-BigQ8-p1-shared/batch-aware-101-median.json": "daf0d2ba47f09e056c538f481af8b8daa953cdc05fe0bffc4b3cb2b730d43f08",
+        "runs/BigQ8-BigQ8-p1-shared/batch-aware-101-multiply.json": "584380daf734020764c3102eee65fcf1aa0f4ac0db607be80bf60618f30e39f5",
+        "runs/BigQ8-BigQ8-p1-shared/batch-aware-101-qsort.json": "fc344e60029d5a189c4b91671fe62b1677d7d0e4146567a2e3accc5a79e1f424",
+        "runs/BigQ8-BigQ8-p1-shared/batch-aware-101-rsort.json": "2e1ea902e4e6bfa817f366b2296da0c781726f285a1c6fbefca69137d285e6a4",
+        "runs/BigQ8-BigQ8-p1-shared/batch-aware-101-towers.json": "2b7b21a21c5a1b39825a2e56c8dd17b390c58dee2fda861bde40d61c1ccc2224",
+        "runs/BigQ8-BigQ8-p1-shared/batch-aware-101-vvadd.json": "c180ff69bd0729a4c9fcbbec80afb9b040ba8bb6d9b54f875cde5fd9864481d5",
+        "runs/BigQ8-BigQ8-p1-shared/batch-aware-103-median.json": "afcdd2ffd5fd99198792649fa9a605a6dd64a24ecbac8f87a806f7095be5b590",
+        "runs/BigQ8-BigQ8-p1-shared/batch-aware-103-multiply.json": "190b1ce86f21edf10c9203db19155b0d4181f825a53c7e600a500fe3e7e95545",
+        "runs/BigQ8-BigQ8-p1-shared/batch-aware-103-qsort.json": "f550f5e0d45e1e789fcdc61f90127bdb48ea04312790670e6677db5e02b9e9f2",
+        "runs/BigQ8-BigQ8-p1-shared/batch-aware-103-rsort.json": "8ea6db3292256e4483f42704f1fda6164d4cf34b6fdc38181dc49f5fa83887b7",
+        "runs/BigQ8-BigQ8-p1-shared/batch-aware-103-towers.json": "a7704aa15979a9d32562aff5ae31ce8adeba48e00a961c06d8e1bc51b99c7b18",
+        "runs/BigQ8-BigQ8-p1-shared/batch-aware-103-vvadd.json": "8b749302c8d54d4a6896e1f6ab3e3cd2a12f2a6b61e1a5527db826ae34854e7a"
+      }
+    },
+    {
+      "key": "BigQ8-BigQ8-p1-shared@runtime-fifo",
+      "cores": [
+        "BigQ8",
+        "BigQ8"
+      ],
+      "priority": 1,
+      "policy": "runtime-fifo",
+      "model": "2ac463066851daf532a35ca1f053c6878ef8611aa2957a081c62f6239a2e7f38",
+      "exe": "2056d96ddeba7531e34afcabe3fe59b6a9504c08dfab5a844d80581859a7a69c",
+      "ppa_report": "1ba6da1d9fb69776b0e8f61da8ef422311513df19ec77d7e47a0cbbd4faf256f",
+      "calibration": {
+        "topology": "BigQ8-BigQ8-p1-shared",
+        "policy": "runtime-fifo",
+        "scenarios": 12,
+        "complete": true,
+        "unique_manifests": 12,
+        "worst_foreground_ratio": 1.000057123272021,
+        "geometric_cycles": 676910.2895724537,
+        "phase": "calibration",
+        "flat_area_um2": null,
+        "flat_fmax_mhz": null,
+        "flat_status": "unmeasured hardware",
+        "partition_area_um2": 64895.023632,
+        "partition_fmax_mhz": 459.19282511210764,
+        "partition_status": "feasible"
+      },
+      "calibration_evidence": {
+        "runs/BigQ8-BigQ8-p1-shared/batch-runtime-fifo-101-median.json": "f5231ff894a783e202e5d610fdf58dee3c8b11795cb5e0774c49731f8bca5dc8",
+        "runs/BigQ8-BigQ8-p1-shared/batch-runtime-fifo-101-multiply.json": "8ed0681d708767c431f56ed5bad645b288ed247a1a41978533b8764a6c2ad9de",
+        "runs/BigQ8-BigQ8-p1-shared/batch-runtime-fifo-101-qsort.json": "8dca56dbfe7ea2aa1d69bff35e3ec330d4ba31f78d0d33813f6b09a4852b6014",
+        "runs/BigQ8-BigQ8-p1-shared/batch-runtime-fifo-101-rsort.json": "528aaa9951d0c55776f9c3c95d6908206da38b738f6d44e37306cebd2f1fe7f0",
+        "runs/BigQ8-BigQ8-p1-shared/batch-runtime-fifo-101-towers.json": "e76fcff2854b02362e84994f28724d9c2eab2f85025f7c76d782b88675da8fc9",
+        "runs/BigQ8-BigQ8-p1-shared/batch-runtime-fifo-101-vvadd.json": "d2458a2516ef688232060d093566b00d4e02870d7c0586428beed6cf9db4923f",
+        "runs/BigQ8-BigQ8-p1-shared/batch-runtime-fifo-103-median.json": "4cef1808a427b105c0ec75eddd36639ed92c5a355b608f91d777e8ee191266ab",
+        "runs/BigQ8-BigQ8-p1-shared/batch-runtime-fifo-103-multiply.json": "2f95297c78febd2ec23a7f3f800e7760a413c517fb8af7ca655da9f1bff12359",
+        "runs/BigQ8-BigQ8-p1-shared/batch-runtime-fifo-103-qsort.json": "988d15874bd4b8d5629bfabd5f6e6357053ea2b9bf38d9fe855c825bc66e105a",
+        "runs/BigQ8-BigQ8-p1-shared/batch-runtime-fifo-103-rsort.json": "ec5fc0426538168d1ade6036f35deece5ca2535915fd39aca8c13a3bc1c960fb",
+        "runs/BigQ8-BigQ8-p1-shared/batch-runtime-fifo-103-towers.json": "190a787c84138325f66a4de8d21b3f552b3b5ddba1a2a34f7b74a3181b60ba81",
+        "runs/BigQ8-BigQ8-p1-shared/batch-runtime-fifo-103-vvadd.json": "ee0d17fc3cb84a5f92b4c15faa9413539ed37b7b25c0043bc34e2f99a4a68c57"
+      }
+    },
+    {
+      "key": "Big-LittleD256-LittleD256-LittleD256-p1-shared@balanced",
+      "cores": [
+        "Big",
+        "LittleD256",
+        "LittleD256",
+        "LittleD256"
+      ],
+      "priority": 1,
+      "policy": "balanced",
+      "model": "b71a98f396c62eb4cef56fae7e4caf49c169d2ca87966de1f59c7b83811718aa",
+      "exe": "6ff543b5e19eaff4b47936afbe483a6d59df408bdf75951a151ed235f40bc6cd",
+      "ppa_report": "9e900075bdbcec5ba922f6524884fa4246a405506a4c3bdde1629766d7317369",
+      "calibration": {
+        "topology": "Big-LittleD256-LittleD256-LittleD256-p1-shared",
+        "policy": "balanced",
+        "scenarios": 12,
+        "complete": true,
+        "unique_manifests": 6,
+        "worst_foreground_ratio": 1.0,
+        "geometric_cycles": 498086.45339925244,
+        "phase": "calibration",
+        "flat_area_um2": null,
+        "flat_fmax_mhz": null,
+        "flat_status": "unmeasured hardware",
+        "partition_area_um2": 62356.116771,
+        "partition_fmax_mhz": 418.9852700490998,
+        "partition_status": "feasible"
+      },
+      "calibration_evidence": {
+        "runs/Big-LittleD256-LittleD256-LittleD256-p1-shared/batch-balanced-101-median.json": "dfdca311ccc42322ec29152bedb4e23c6a939229895d9ace5ec4e1f7bc261ef0",
+        "runs/Big-LittleD256-LittleD256-LittleD256-p1-shared/batch-balanced-101-multiply.json": "bd71148bd28d733a4d1a139ef6e85134dbff39f8704d9020adc32e138aca93d6",
+        "runs/Big-LittleD256-LittleD256-LittleD256-p1-shared/batch-balanced-101-qsort.json": "79c81c8166587e0f1dad25d775a2f51f18e8387fcf347d6b8494dd9d4f143979",
+        "runs/Big-LittleD256-LittleD256-LittleD256-p1-shared/batch-balanced-101-rsort.json": "64850e201effc76734f21341347a11654807fc8d455be73014c806d82d103c8f",
+        "runs/Big-LittleD256-LittleD256-LittleD256-p1-shared/batch-balanced-101-towers.json": "cdf8b0f957fae0b37b92d1d7522f6f3a1fa96dffbc85fbf1fdf6cb43245c31d5",
+        "runs/Big-LittleD256-LittleD256-LittleD256-p1-shared/batch-balanced-101-vvadd.json": "109b9757fdf73177966c6a4e3bc7a6b6b641e3bc8ac28e2716df730f793f6e1f",
+        "runs/Big-LittleD256-LittleD256-LittleD256-p1-shared/batch-balanced-103-median.json": "a20d42daf8cdf7fca5268aeb176c0897282accd4743337e4c08d4e4a2a9ee4b0",
+        "runs/Big-LittleD256-LittleD256-LittleD256-p1-shared/batch-balanced-103-multiply.json": "950d63cb0a544d4e9cec1f52057a28f5c951d1a51f3c73bf77effa0424d00849",
+        "runs/Big-LittleD256-LittleD256-LittleD256-p1-shared/batch-balanced-103-qsort.json": "11f9c706e42f9b8c8bb9a4a5e251373f9ad3d5182737d669ea12040d16d0e41a",
+        "runs/Big-LittleD256-LittleD256-LittleD256-p1-shared/batch-balanced-103-rsort.json": "bbdb772e1e1ac79766b52342668ccf72a1c19b92c65a359b1477dc46e77d58ce",
+        "runs/Big-LittleD256-LittleD256-LittleD256-p1-shared/batch-balanced-103-towers.json": "c3fadf463c92c47c3426e429e093d742fd7129d652832d774791644f5a1e216c",
+        "runs/Big-LittleD256-LittleD256-LittleD256-p1-shared/batch-balanced-103-vvadd.json": "f1957ec2382e26953ea460b9100b3fc1bb18922a0308c4a411673224b9719f9a"
+      }
+    }
+  ],
+  "protocol_sha256": "57c5dfde2f731a55775e90eeef631f01c6940877cdb60c0f661b7cf47ca44e74",
+  "isolated_costs": {
+    "Big": {
+      "median": 7518,
+      "multiply": 17506,
+      "qsort": 143280,
+      "rsort": 153139,
+      "towers": 4719,
+      "vvadd": 3725
+    },
+    "BigQ8": {
+      "median": 7518,
+      "multiply": 17507,
+      "qsort": 143249,
+      "rsort": 153139,
+      "towers": 4719,
+      "vvadd": 3725
+    },
+    "Little": {
+      "median": 12249,
+      "multiply": 23982,
+      "qsort": 231173,
+      "rsort": 455096,
+      "towers": 7515,
+      "vvadd": 9007
+    },
+    "LittleD256": {
+      "median": 10016,
+      "multiply": 23983,
+      "qsort": 213920,
+      "rsort": 394658,
+      "towers": 7515,
+      "vvadd": 8076
+    },
+    "LittleD64": {
+      "median": 12110,
+      "multiply": 24333,
+      "qsort": 250527,
+      "rsort": 611633,
+      "towers": 7515,
+      "vvadd": 9089
+    }
+  },
+  "scalar_correctness": {
+    "Big": {
+      "profile": "Big",
+      "standalone_simulator_sha256": "4a5ac95e85ae35abd4b3b34924b95ecae3c71acee3a7370550280c19e1d8266b",
+      "archive_sha256": "fb47f49e7f23caacc8ae4b75572677d01d87953c529ab56f5e8e51efcc3c0d56",
+      "suite_files": {
+        "solo/Big/correctness_add_to_100.json": "2c7dfe47647bd73d83d1d0ea9d5f77039ad8080b1345cd82909ca96cd2d96548",
+        "solo/Big/correctness_array_test1.json": "da32cdf65cfa4df57e0dfd8e37e2ad6f61a69dcf7015107df633846999c224ca",
+        "solo/Big/correctness_array_test2.json": "df82f8bc1d558968c442dcf555eccfb02150d685c131ffe001774186490c4e5b",
+        "solo/Big/correctness_basicopt1.json": "2444affb96586d0f425a10a83cc2020a801e3b237f2e64bc4762bc04d057958d",
+        "solo/Big/correctness_bulgarian.json": "ad5c4e62f5046d459aa1c499b517803d53c1786026d8d4b83c1c9a3cee2532c9",
+        "solo/Big/correctness_expr.json": "e197a05d00f3c807efdf0de5b4d9ac8805781cc7d56bdd520ac107a60f7af9b2",
+        "solo/Big/correctness_gcd.json": "acd14f352077e515688da1cfa0988cd42e81ce7ac6d1f71bae84a6bcb072b154",
+        "solo/Big/correctness_hanoi.json": "06705bbcd3a3e3587a1001c505a088b18a7f72c86ba8cd3b00956888b6731148",
+        "solo/Big/correctness_lvalue2.json": "5e1639f8d806ddbaa85744a08641c23222a2d50b079edd04a0017332a9b5818b",
+        "solo/Big/correctness_magic.json": "a32f814bb91e7e9f25e71db134c3efdbf0049e41d63dc168d5dcf7353a48bfb4",
+        "solo/Big/correctness_manyarguments.json": "0f11d1eb776f0916fcd826a108d638958c93a2fb09820bfb880ec9a14990d4f3",
+        "solo/Big/correctness_multiarray.json": "f629007e8e1846423934d7fae1cfd36326047fc9b92ee7623f711ec43735e089",
+        "solo/Big/correctness_naive.json": "1d38325ffd53b990e1d28b9dc6229e1dcad0058675da5bf3e98c4d358f37bb40",
+        "solo/Big/correctness_pi.json": "0c7da0572d250361bc22b120306f5b10adf991bc5b4e5cf97feed82f41d06742",
+        "solo/Big/correctness_qsort.json": "5b5f8f255e71fd9269fbea951a9b7ea83a7d2a051b5cb8f5e2920275e6309549",
+        "solo/Big/correctness_queens.json": "8e16c9a96b635f1d34c23c0150b89e16db95aecc742c1619091b317d53d83d6c",
+        "solo/Big/correctness_statement_test.json": "383d8c3f23c511577986c6be6831f2e2cbd8811ead8eecd224cbe0a60f841466",
+        "solo/Big/correctness_superloop.json": "844948934fb01663521b7ac6f597be445356f41bf42139639f3494cd9a446719",
+        "solo/Big/correctness_tak.json": "a3dde79f9eb44ff101ff7c18fd33edbf9e2375d126bcf7f53b2c0f88eb060389",
+        "solo/Big/perf_median.json": "c6c38adc29d42c504cad0ea5c35c3ce584414b34875a297d5d16ac16c32a2f23",
+        "solo/Big/perf_multiply.json": "e5aad117621abe40e11e437fe764d4e061d200b3ae149458ab7205273f7aadea",
+        "solo/Big/perf_qsort.json": "43d0eb0d357ed3d1ff668cb21ce6822258b3897057f67c75015f3d497f0b1e0c",
+        "solo/Big/perf_rsort.json": "9185eefd6169cfad45bde93b88903814e9a2ca8592423923f5eea457c0d823bf",
+        "solo/Big/perf_towers.json": "d79ce5134c73d03020cfebf7c04b92885a5f6582948b93d3fa95d8cd9fe19985",
+        "solo/Big/perf_vvadd.json": "127077d13802a2438bc62efabe37475af1d99ff4184e9b1a5a2fe852d7cc118a"
+      }
+    },
+    "BigQ8": {
+      "profile": "BigQ8",
+      "standalone_simulator_sha256": "cebbd6bb5f5e00b440a089687d98cbbb247a54070d712efa08aade34fb361d52",
+      "archive_sha256": "e863841d697762b3e1d2cc8db565251f217aed93c8e431d7206d6397483ebfde",
+      "suite_files": {
+        "solo/BigQ8/correctness_add_to_100.json": "42f9b5fc7d3a67ac326f72f84f19ea5ad951a3e7961f8f9a798799942146e549",
+        "solo/BigQ8/correctness_array_test1.json": "a57843adf58dce0362161c03337e75bde7c6da48461559622f0d1f475ff6fd66",
+        "solo/BigQ8/correctness_array_test2.json": "b4808d82660ba33bcc38a9e869149148240cc6c5d67fb25e736f7c553560a850",
+        "solo/BigQ8/correctness_basicopt1.json": "45af8462e74ad7c9ef732ccb9ff2ae009ec426acd3070c66558657e1eb0bf0ec",
+        "solo/BigQ8/correctness_bulgarian.json": "b72ce774e39d96a35f33abd5cb5b38cfdd608623c09e665eb6d9a9c1a27b1264",
+        "solo/BigQ8/correctness_expr.json": "4605365298b5b22927193e310bab8a21a00b366beced35b5e706f55b70abbedb",
+        "solo/BigQ8/correctness_gcd.json": "2b41888c5154d40d85663e0396c847316f4f29b4f91ba6707e27e9d1dbdc2a14",
+        "solo/BigQ8/correctness_hanoi.json": "b0f1a57409bd885fe965a5ec36bc9fd6f1f08aed001c5b84b19e0b4f151ee3dd",
+        "solo/BigQ8/correctness_lvalue2.json": "f3b4c9016119fec6793204789b4710312ecca16fdbbb5bfc3fd4d3f485757ada",
+        "solo/BigQ8/correctness_magic.json": "358f265816f09aa610dddc52206f9af0a7b7f4ed568ce85f122402940969b088",
+        "solo/BigQ8/correctness_manyarguments.json": "5e7b3b527a990783fb74f96f3d61584471631c8a7fbb6497a5c7201816069fbe",
+        "solo/BigQ8/correctness_multiarray.json": "84db779ef1e90b4260ea980c2b6b30aa79db02a0d4d8e2764127df474e37e6c2",
+        "solo/BigQ8/correctness_naive.json": "1a15f0b1e68196a15a6119dfaa986b466b9bdad8c2600f50beba3bfe7567265e",
+        "solo/BigQ8/correctness_pi.json": "9c92ddd6b7485d3b96605e61bab74b5ad53fba7ff13c3dd9c1a05db760d05139",
+        "solo/BigQ8/correctness_qsort.json": "87aee549e37f6ab7094c37148498b4759fb2799cf3230062a9c5499b992dd611",
+        "solo/BigQ8/correctness_queens.json": "3c244794cf0058f4b730f7d504a37498ce67b4f2ea4088229838b4c447004d6a",
+        "solo/BigQ8/correctness_statement_test.json": "2566972543550925a96a87a03897862676a74ed7a1d3f9f0e6d91b4417fca389",
+        "solo/BigQ8/correctness_superloop.json": "6fcf423c4cf35b0f6897dabcba599cc1dbe6a049568e48a8a9b8406d8a7b4522",
+        "solo/BigQ8/correctness_tak.json": "80ac29504a7b56e6a272a12762582cbfbf26dc26ad995ee031383d2d02048945",
+        "solo/BigQ8/perf_median.json": "6b536f2f8d26691f30c2f8affbfc4cf97f8d7f10bfcdffdee534ccec28ad81a7",
+        "solo/BigQ8/perf_multiply.json": "a13a3c24d4afda0b3b6af97385c763cf7b101562d8159344c01ca06c1966f42a",
+        "solo/BigQ8/perf_qsort.json": "56c453eb700abefed3a4381ff0316b3b266951792b1e74ad98122999fed10a51",
+        "solo/BigQ8/perf_rsort.json": "ead2ad431902daacd51121e4a5394dfdfc7c2ce723dd9e910ff9541843dc0873",
+        "solo/BigQ8/perf_towers.json": "90fd2bea91c41464b30ba8100bf6b617e07e3e75c48dcdff5e211455e82d00cb",
+        "solo/BigQ8/perf_vvadd.json": "ffdb07b68b2de7be274306fb1ee92f5b4f7b33f0515d17476be8ff17f3c2545f"
+      }
+    },
+    "Little": {
+      "profile": "Little",
+      "standalone_simulator_sha256": "d3bd01bd2e6c8eeb105cb86438905f59ffeb8f9d5a4d9bce74bad12cb5f7a989",
+      "archive_sha256": "70a28fe2077c1d6c494e5988022d0d1bc15b363358b7af6844428875f62f6935",
+      "suite_files": {
+        "solo/Little/correctness_add_to_100.json": "92a1fe2c570799aab4af9715ca1b6a8268befcf2fdf405e8be343607f242a45c",
+        "solo/Little/correctness_array_test1.json": "1dbd774686244572662a7f88a21f15d5041563639866c0d6c9aa6aaf079f3366",
+        "solo/Little/correctness_array_test2.json": "3e0a2ac9d9fdaa51ed4961ea29169233076c5eb195a0923cf48a4b45d2c3b696",
+        "solo/Little/correctness_basicopt1.json": "8751267d35458dec97218e11abc342bbe3754854603aa6c299ded67285693a9e",
+        "solo/Little/correctness_bulgarian.json": "fbd09c0a9146361e1e0c4e2cb10fd5fbb1d82fba5294893431df1e4484f50ed3",
+        "solo/Little/correctness_expr.json": "081026d08167a7f92a0066858718a8cd96652bae4c696501e591266623137b45",
+        "solo/Little/correctness_gcd.json": "bb2eec459d3bea340074895bfbc16e315d547f9ecbe04f513bf639110f398615",
+        "solo/Little/correctness_hanoi.json": "29b67f7e52abfb2c89fd5ec5496e8804086cd554deeb24d8dc1e2729a9b3c322",
+        "solo/Little/correctness_lvalue2.json": "a8d0d7b00bf0cbd11f1aac27223adc9716f988451624b4a0d29cde265bd915ac",
+        "solo/Little/correctness_magic.json": "a7bbb7b981468194bd58450fa9aa273b4c9a02b50a4c2a3c046e7ee99a7e2e5a",
+        "solo/Little/correctness_manyarguments.json": "0527daaf5e3dd7f2c9db38d76cb7ce37295bbc49af1f42997293db393e427413",
+        "solo/Little/correctness_multiarray.json": "57b95c2b175dd77161adb572c45977815df78911d4d18313fe889d2083bb68ca",
+        "solo/Little/correctness_naive.json": "e9dc7d4920df857b9f1185d675b92feb500472af2f7f90ba896d70f19212a28b",
+        "solo/Little/correctness_pi.json": "8cc4906d281f31ca2c5fa2007e81b5b70a5cbce04df541fb66637395f5796481",
+        "solo/Little/correctness_qsort.json": "a45f0e4341497bb7d89f20bb276ffe6d8c60512b21a81475803dca54961eb765",
+        "solo/Little/correctness_queens.json": "65b9bec87860377550c863f6e4e234cde0ae538ac64e257e5664ad922bdf5468",
+        "solo/Little/correctness_statement_test.json": "4d873645a687e5cd095f053253f1533e3ef6338b7a20fa25260ee0e610e0731b",
+        "solo/Little/correctness_superloop.json": "c93b704f7ff9988c0f2f52a6c68d187f08c7a46a33f790e08d881795ef87d911",
+        "solo/Little/correctness_tak.json": "3475d02ed34514fbf5fdbfed7ad149453b7d55e69b91e6ff73fd3f04dfa105cb",
+        "solo/Little/perf_median.json": "4627b89cffc49f96c46e8fa4f0b191d3cc772443f17a66df352afdc3c3aafca3",
+        "solo/Little/perf_multiply.json": "4d47c413ecbc8d812300ec30b60fe45711edad7bb4d9b52be7646bdbab603e0d",
+        "solo/Little/perf_qsort.json": "ffc5f3d374e8b78fec0037c128b20f4c50e2e5eda844500da28e74742092cf8b",
+        "solo/Little/perf_rsort.json": "2f256c5f5f6133f55458c6107df0d4b3b8e2c1ceaeaae63240433ca5b60befb0",
+        "solo/Little/perf_towers.json": "52f905d39cef98095b70cb6cc4e15caaaee0b77c54cbcf8d53a8afaf4f15eca8",
+        "solo/Little/perf_vvadd.json": "ac08ffac12c04898c54a131ecafeb0f08a309ad6b50e552f4f98c95a95002ca2"
+      }
+    },
+    "LittleD256": {
+      "profile": "LittleD256",
+      "standalone_simulator_sha256": "82503484f79adbc98454035bc8b7b45e2251e1288ff6d5c8c8828e8ad2fcf878",
+      "archive_sha256": "9a871b7196c503fe2afa599765c109f68968b37d04915be2f10aa6739547d62b",
+      "suite_files": {
+        "solo/LittleD256/correctness_add_to_100.json": "8b15a0057965d409efa58d58f98d420bb11821a71255d449758b2626d3485652",
+        "solo/LittleD256/correctness_array_test1.json": "effe06288ec8b58ddbc2c05e79a0be37bd2f5382ad45e48fc2630c398ccbb121",
+        "solo/LittleD256/correctness_array_test2.json": "32626a8f194951f6d2bea048fa9ec1cadbc054c3888776a5d344ecad8d5cb422",
+        "solo/LittleD256/correctness_basicopt1.json": "d58e874355bf4c6a9ae43a665c3c3fa32ad1b0467fc0e2ef695970bde2f7224b",
+        "solo/LittleD256/correctness_bulgarian.json": "83f384ab916c223c70b31d101d655af4ae7424057681e88a24f9cce582986dff",
+        "solo/LittleD256/correctness_expr.json": "a61befcabaf0c368518c16800b580ea89d68316cb4081956a9427736e6ab1688",
+        "solo/LittleD256/correctness_gcd.json": "c33d888214002cd7896d208a46a28e4bd463f077a36d25c7ae58476ae39e709f",
+        "solo/LittleD256/correctness_hanoi.json": "2fa0b63b5f95057d8db586f582818b1820646a8a42449230fb6286ae5a65c258",
+        "solo/LittleD256/correctness_lvalue2.json": "022fd7306feaef438ea08766b122acbb19479617eb5f201c0708686ca6ef9181",
+        "solo/LittleD256/correctness_magic.json": "41c02d14a04a483672cad6d20f4a23f6a30978407a6cbc8164c6757a0ffe1487",
+        "solo/LittleD256/correctness_manyarguments.json": "4ddf63e931cf35c49894ddc9b7d4a03421dd60614c83b273416a08023b66925f",
+        "solo/LittleD256/correctness_multiarray.json": "fba0ac66dbecc59df4e490bcf2953a808f41b117e8dbe04ece384ba5bfaa5771",
+        "solo/LittleD256/correctness_naive.json": "bc19771545950a900e2cf3dff7d7935d1258b3597e53be0ab45b66f0379c9d95",
+        "solo/LittleD256/correctness_pi.json": "63c620048ce054359200e31feac9ae9bbc8b71749fd6589b6c0bdba518bd4a56",
+        "solo/LittleD256/correctness_qsort.json": "b5feb747378c929b9b4ba22341abcbdb16cb54f4640375e4ef1de04fb8838785",
+        "solo/LittleD256/correctness_queens.json": "20c77244a240ee387c2e81184f6d56433d458936bd6b00700a9d3cf4ad82edf5",
+        "solo/LittleD256/correctness_statement_test.json": "b6414a609689b32a63aba4107059f898a211fbd0a8d7fe6f432f623045115925",
+        "solo/LittleD256/correctness_superloop.json": "083a585002f6cd89fc68a8890cff6f3d772012914b539cb63caab6eab0055b12",
+        "solo/LittleD256/correctness_tak.json": "b89670c8e92f88903bb319320ea363f4ac8076d9a9b1f65609beda76891031c6",
+        "solo/LittleD256/perf_median.json": "27f9e594b6f4a9594fb06fa474ddc7436e34ed8294a3e7d135815a6f0f7b1a57",
+        "solo/LittleD256/perf_multiply.json": "3047f3b58eb6d3c5f4ab80904b33b07b73cc2a3bbf2d31acb6cca8a63933c51a",
+        "solo/LittleD256/perf_qsort.json": "15565f26f5a0b6bfda5ad4b6f408716a6f3fd44e741aa37f3edd641132d6f1a0",
+        "solo/LittleD256/perf_rsort.json": "d84765ca3a2c6fa3294321e247c01955ea2362a431b696353c374620332a0e59",
+        "solo/LittleD256/perf_towers.json": "885b841f3d328ded70ecefec194c9f2f7d6a3818bea2f2cb16a60db333b3ac25",
+        "solo/LittleD256/perf_vvadd.json": "cdf297469af72fee0132eee97ebf5bf58223e1d90b5330d8003b16b62ed1df6c"
+      }
+    },
+    "LittleD64": {
+      "profile": "LittleD64",
+      "standalone_simulator_sha256": "cb0529d975f6bb33ef900e7e950b1a3fdeb49518afa6260e2c2cf57ff6e6ef5c",
+      "archive_sha256": "928f54b38e10b968c01600b7fa6a6da49ff6ea491267b7d70b3d83d69ed787bd",
+      "suite_files": {
+        "solo/LittleD64/correctness_add_to_100.json": "88e72dbb4f6cc90b08e70557de9ba881a0c09d32e49aff6190b9b58233ad2744",
+        "solo/LittleD64/correctness_array_test1.json": "a16e327cf02f5c827983fc5d77745dc1380b53cea48b234de1a0349a95a411f7",
+        "solo/LittleD64/correctness_array_test2.json": "e7a3831952cbe63ae02bc4fcb1d6522d314e4816e8df57c9e384032a0c8bb898",
+        "solo/LittleD64/correctness_basicopt1.json": "29638b4caf9d5265f892b8fd0f12cb5a2cf3d982f33bb3acafd895328791de57",
+        "solo/LittleD64/correctness_bulgarian.json": "5d06969ef43e59a792028afd7f2d6c62832091e3a29954e8b4e092fc17f1ba06",
+        "solo/LittleD64/correctness_expr.json": "a38fcc4f060b6dcc7b18e858306f5f2b348e1894de517dc8e36eb641aef73187",
+        "solo/LittleD64/correctness_gcd.json": "85fa1423b5b87724c5c8ab04e144e87e41c013cb45128b95e8f0d1585339cfd7",
+        "solo/LittleD64/correctness_hanoi.json": "add13154d413bba97c6f936738e3cf76d23930cd38ad20e34ca0ee3d424c3160",
+        "solo/LittleD64/correctness_lvalue2.json": "e3be5dbec291d8b5c88b5d561c686fa556a1713aa7f75fc8d719e354bf5f4e63",
+        "solo/LittleD64/correctness_magic.json": "78b887a48098b2cc88523f03c222ed6aa635209fe4516ce18e25c6dfe390fdf5",
+        "solo/LittleD64/correctness_manyarguments.json": "a3b530f8c2c706a8a50d255ab8b4190c48267c98ba5b9d24d64a96b24c30bcf0",
+        "solo/LittleD64/correctness_multiarray.json": "389514f0a7ad989f000641cf8c3883d6ee1372c5db909be290d52a2c88cb1cfc",
+        "solo/LittleD64/correctness_naive.json": "5f1194a49a610026a55d601a60a7441883b29472cc15af2f7e16efa73d526728",
+        "solo/LittleD64/correctness_pi.json": "7a6ed27c5015a648dfc631ddc43e88b33179912b586853ca27a87d809c54b933",
+        "solo/LittleD64/correctness_qsort.json": "256aa45b63dea65a38e0ecc387f969d7f614fc1ec6d2fefd1ff9d182981ba981",
+        "solo/LittleD64/correctness_queens.json": "b00e88e8e7b66da400db8bf2f317e0dd307297fa106c7d62f1b8076939df5eca",
+        "solo/LittleD64/correctness_statement_test.json": "cd2e76c2ad761cc7ef4334e3ae988b1b74b257404c19c6766b428a883a511a6c",
+        "solo/LittleD64/correctness_superloop.json": "b89e9aae97fb5bc865f7daac15d8ef3252bf6e5637b32a00b35d392d85582bea",
+        "solo/LittleD64/correctness_tak.json": "07c5e9c1949ff29e9b1efd7d0dcd023ef879ac361eb3f34baac928c755b2cc7e",
+        "solo/LittleD64/perf_median.json": "b5e5ac336c016af0b178b090d731ba7abfc89435eb89e24a30a075299e8497e7",
+        "solo/LittleD64/perf_multiply.json": "d8a5b8274649429cfcff38568afbbce108c1773c175b8344bdf56b425d4ba407",
+        "solo/LittleD64/perf_qsort.json": "805565d5f5b7240aec5f16214d3255a61a17695a671f956aae5eecea9d6eb18c",
+        "solo/LittleD64/perf_rsort.json": "d4b4a82669880e3afb59a0d7260242a86ff4dc1fd0b3fb6d794a23fd1416014b",
+        "solo/LittleD64/perf_towers.json": "dd08650d60bc9162eabc5e72ca258dc6501bf708cd1abb31803417a3effd1588",
+        "solo/LittleD64/perf_vvadd.json": "58a4122e6b3e1a2f602a0612290440da0892c5800f080a8cf1c355b0c9ce3a9a"
+      }
+    }
+  },
+  "planner_sources": {
+    "run_cluster.py": "a78103578549cbbc99c648335a59728b12f9acb49b744bc70ab44b2a5cad82e2",
+    "calibrate.py": "c40e9c1e38ec79fac6a1424dbf754c54fa15657154b68476aba4deee0ca8352f",
+    "static_balance.py": "28e232f154ae4d14d77816729b724984b844fd8ddf20556f317cd344ddf7cf42"
+  },
+  "calibrated_integer_assignments": {
+    "02d3bc7e7d6c5ae37621f52cd0b91cb8d9bea3208e0bec506e1a652df3d171c1.json": "64d0c554c1314dcfddefdf35107be59e68b508be490b6234f6f3fa51a95306da",
+    "04fd65d1f5ea65d5953ff3ef38d34b27076b4cc70cc48e3b854efadb2d442a03.json": "5260c4984e22fbea96d933506d44f64a2492191acac5ae9f909e4e5d490f139b",
+    "088fa7ad43a79a783ec3801681e16cc8414bf6111f3e58845b1d8208a11b8932.json": "01df493edb12ffbd4c5928b1633221d485dcd8497fc982004c9145849e32c97a",
+    "0d7257e8129a54c97953be39d3fc26e55828479dac1ec75673ced1826201999a.json": "6ca4e189846de21d410e355967922e2bfd87dd32136c4b2c168d07d50b2f1469",
+    "1b0dbc99ab4dfcedfc408e75a8ef45e2fa38f451e652aec54b773a18900838fc.json": "b28310672af0f196950cac21b99df69e9c6811af37ee48e233af5a9c6fde7217",
+    "1be6d4c1bcdcabb7604391d1cae107854ccc7aaed7d77dab1f1f1a222290eecb.json": "c5180b077d7bf711a708f56715bdc2716898e6e993f7c70220860d2900024bc1",
+    "1fcc8f83697beb0917f49f2949632ef52d71858246d84d17c81b88a1564813d9.json": "d4ba46cfa968ededccd8023fa5a73175a17304504b531f2401f380642951e33e",
+    "2931697374acf345a45fd559354eb31e556dd38f7860152f1eb3af3ddad95476.json": "ef94813aaee6be4244aa4d4f332d9225e2ab04184a8fbc38a48d1f6146b14407",
+    "33f82cbce8eb49485b9a3307e8ab78a31e81e712d9d0152fefc4bf1a04cb298f.json": "2bc3386ebd5fd50f9de27439490a560436469658566a9c2b87d2a53a5105523a",
+    "35acea731f29dbaa34cbd568d7510920c066711ee83bc61d1ea76cd06caf27fe.json": "5a1342591c2a2992457ced0e6e92dc823fb06db565eae46fb3b99e9edbcfad36",
+    "449783606950e1a84bbaee8ef86bb5487e90d60315db6bc6ad511bde99b5d96c.json": "3c9eb73065761e844f51b2f4e24ad64aa328ed0491bb6603fe2bd42609cbf00c",
+    "4bc1e1c9a424c1faf708fb936f7561129ad81d9421be272dd9e681751692adec.json": "02c619a12671a91688e552aa9318c32820e8e9575a4eefa56a0720d17cb5dc29",
+    "52051d712a0cb7970d375a1f3840eafc5cac228c8f5698ba4954f8b3727aab8f.json": "3597936148cec54c26e5c5c018ea7530c5222a3efbf11eede965f633caed8dad",
+    "6eb3069b5de355a6e5229cc83251f0f572afc639a8a66c17876af3c2f440405f.json": "08618b551e484f9faecf672b85601fbaf4e01a3a093de0f68aeda4261227481e",
+    "753ec12ae92ab12b6ed0ccd502114a2a8ef2639c1a7360c558402ec9bed47880.json": "b711db54ea8234647f6b9f91675697a2bee6290f3e40f8ac1648c85b25751678",
+    "8000e62656c32691eddac1988424628d0a33754fcb10219adae17fd846d7cf49.json": "e0b70093ee76f28841d8083ee0bb4b64dc84a9eae737382e8a4a3c46f5a5cfe3",
+    "a2a400dd34e8bbc6eca9250ccdfa853dea17abd87f6f62922cf0c84d8251c499.json": "9e6e02026b2bba7f5e1b540cb73ec1aac4b46624fb026f7e67094a04379206df",
+    "abd568a2d4d11f2e7ed2d6556882a0aa597b16163636c409eb36c02e483c5eb2.json": "8f90fb4ee84a52290659b5d8c77a68a97e658bcffe56536f4627928dea4e4632",
+    "c66fddde675c7f3f5d4d7b119f80dabdd521ac6e74da58de21f463d78e45e7bc.json": "96db6afb33b135703285d20b137596f6203168fae83df6a571a769f7047415b2",
+    "e109041ff1fc944b09f1221b9c6232ace91602a79b345eb591290001f4b3a73a.json": "c308dde5066ee79de92cf8a7db7287c55d677b36c2976e7568e08aded0e73da6",
+    "e4a7c4eff2b67d4d3acd8c7be7855a4d9c56315a9597ca2319cec653c1be0843.json": "6253f9b1c37bf3bbcd79e1bb704cf15321441192d63bca424c0289914b91fbf8",
+    "ea497724d5145a5b819da35371f016d8c1be2afd40b065092698ff6e9b7e35d3.json": "51753d4be1162d51b0a777560df9a97b42ad7557515f6cd2c605dcf0c40fadf9",
+    "f1c4c4c0b2c7162c5f71a6930baf5cdb9c15684247a1d54cf6147d7026b3cc1d.json": "330e23f8dc1d9cfeb31ba68e6bd95386d6ac03b4fac8a069bf6dca3c7789639c",
+    "f356abd4554cf50e55846ef4b9a1283e1784524cd28a1c6c092eb15a8a034f0b.json": "0cec36c6024dabff39536edcb667074ec7733f189b576307c433c99b1b24160a"
+  },
+  "search_sha256": "c2297ae9ce6f22065ffe7baf368f189bba5af434cd037d4386f7fcb1d624ce30",
+  "coverage": {
+    "phase": "calibration only",
+    "primary_flow": "partition",
+    "complete_reference_um2": 65875.470312,
+    "ranked_best_physical_and_performance": {
+      "1.00": {
+        "mixed": {
+          "key": "Big-LittleD256-LittleD256-LittleD256-p1-shared@balanced",
+          "calibration_cycles": 498086.45339925244,
+          "max_foreground_ratio": 1.0,
+          "area_um2": 62356.116771,
+          "fmax_mhz": 418.9852700490998,
+          "physical_status": "qualified hardware"
+        },
+        "homogeneous": {
+          "key": "Big-p1-shared@aware",
+          "calibration_cycles": 1319686.000000001,
+          "max_foreground_ratio": 1.0,
+          "area_um2": 33030.974256,
+          "fmax_mhz": 486.6920152091255,
+          "physical_status": "qualified hardware"
+        }
+      },
+      "1.10": {
+        "mixed": {
+          "key": "BigQ8-Little-Little-LittleD64-LittleD64-p1-shared@balanced",
+          "calibration_cycles": 479515.77413733385,
+          "max_foreground_ratio": 1.000057123272021,
+          "area_um2": 65659.08452,
+          "fmax_mhz": 425.07264425072646,
+          "physical_status": "qualified hardware"
+        },
+        "homogeneous": {
+          "key": "BigQ8-BigQ8-p1-shared@balanced",
+          "calibration_cycles": 662091.2287843561,
+          "max_foreground_ratio": 1.000057123272021,
+          "area_um2": 64895.023632,
+          "fmax_mhz": 459.19282511210764,
+          "physical_status": "qualified hardware"
+        }
+      },
+      "1.20": {
+        "mixed": {
+          "key": "BigQ8-Little-Little-LittleD64-LittleD64-p1-shared@balanced",
+          "calibration_cycles": 479515.77413733385,
+          "max_foreground_ratio": 1.000057123272021,
+          "area_um2": 65659.08452,
+          "fmax_mhz": 425.07264425072646,
+          "physical_status": "qualified hardware"
+        },
+        "homogeneous": {
+          "key": "BigQ8-BigQ8-p1-shared@balanced",
+          "calibration_cycles": 662091.2287843561,
+          "max_foreground_ratio": 1.000057123272021,
+          "area_um2": 64895.023632,
+          "fmax_mhz": 459.19282511210764,
+          "physical_status": "qualified hardware"
+        }
+      }
+    },
+    "unresolved_faster_measured_by_tolerance_and_class": {
+      "1.00 mixed": [],
+      "1.00 homogeneous": [],
+      "1.10 mixed": [],
+      "1.10 homogeneous": [],
+      "1.20 mixed": [],
+      "1.20 homogeneous": []
+    },
+    "recommended_primary": "BigQ8-Little-Little-LittleD64-LittleD64-p1-shared@balanced",
+    "recommended_controls": [
+      "Big-p1-shared@aware",
+      "BigQ8-BigQ8-p1-shared@balanced",
+      "Big-Big-p0-shared@balanced",
+      "BigQ8-BigQ8-p0-shared@balanced",
+      "BigQ8-BigQ8-p1-shared@aware",
+      "BigQ8-BigQ8-p1-shared@runtime-fifo"
+    ],
+    "roster_with_incomplete_primary_performance_or_QoS_failure": [
+      {
+        "tag": "Big-Little-Little-Little-Little-p0-shared",
+        "status": "above complete-system area budget",
+        "optimistic_batch_cycle_bound": 249402,
+        "partial_or_complete_policies": [
+          {
+            "name": "aware",
+            "cases": 12,
+            "max_observed_foreground_ratio": 1.170738255033557
+          },
+          {
+            "name": "balanced",
+            "cases": 12,
+            "max_observed_foreground_ratio": 1.1822818791946308
+          }
+        ]
+      },
+      {
+        "tag": "Big-Little-Little-Little-p0-shared",
+        "status": "foreground failed for every measured mapping",
+        "optimistic_batch_cycle_bound": 299283,
+        "partial_or_complete_policies": [
+          {
+            "name": "aware",
+            "cases": 6,
+            "max_observed_foreground_ratio": 1.1009395973154363
+          },
+          {
+            "name": "balanced",
+            "cases": 12,
+            "max_observed_foreground_ratio": 1.1500671140939598
+          }
+        ]
+      },
+      {
+        "tag": "Big-Little-Little-LittleD64-LittleD64-p1-shared",
+        "status": "above complete-system area budget",
+        "optimistic_batch_cycle_bound": 249402,
+        "partial_or_complete_policies": []
+      },
+      {
+        "tag": "Big-LittleD256-LittleD256-LittleD256-LittleD256-p0-shared",
+        "status": "above complete-system area budget",
+        "optimistic_batch_cycle_bound": 249402,
+        "partial_or_complete_policies": []
+      },
+      {
+        "tag": "Big-LittleD64-LittleD64-LittleD64-LittleD64-p0-shared",
+        "status": "foreground failed for every measured mapping",
+        "optimistic_batch_cycle_bound": 249402,
+        "partial_or_complete_policies": [
+          {
+            "name": "aware",
+            "cases": 12,
+            "max_observed_foreground_ratio": 1.246979865771812
+          },
+          {
+            "name": "balanced",
+            "cases": 12,
+            "max_observed_foreground_ratio": 1.1363758389261744
+          }
+        ]
+      },
+      {
+        "tag": "Big-LittleD64-LittleD64-LittleD64-p0-shared",
+        "status": "foreground failed for every measured mapping",
+        "optimistic_batch_cycle_bound": 299283,
+        "partial_or_complete_policies": [
+          {
+            "name": "aware",
+            "cases": 12,
+            "max_observed_foreground_ratio": 1.1522147651006711
+          },
+          {
+            "name": "balanced",
+            "cases": 12,
+            "max_observed_foreground_ratio": 1.1522147651006711
+          }
+        ]
+      },
+      {
+        "tag": "Big-LittleF8-LittleF8-LittleF8-LittleF8-p0-shared",
+        "status": "mapped tiles alone exceed the complete reference area",
+        "optimistic_batch_cycle_bound": 249402,
+        "partial_or_complete_policies": []
+      },
+      {
+        "tag": "Big-LittleF8-LittleF8-LittleF8-p0-shared",
+        "status": "foreground failed for every measured mapping",
+        "optimistic_batch_cycle_bound": 299283,
+        "partial_or_complete_policies": [
+          {
+            "name": "aware",
+            "cases": 2,
+            "max_observed_foreground_ratio": 1.1009395973154363
+          },
+          {
+            "name": "balanced",
+            "cases": 6,
+            "max_observed_foreground_ratio": 1.1441610738255032
+          }
+        ]
+      },
+      {
+        "tag": "BigF2Q8-BigF2Q8-LittleD64F8-p1-shared",
+        "status": "mapped tiles alone exceed the complete reference area",
+        "optimistic_batch_cycle_bound": 299283,
+        "partial_or_complete_policies": []
+      },
+      {
+        "tag": "BigF2Q8-Little-Little-Little-Little-p0-shared",
+        "status": "mapped tiles alone exceed the complete reference area",
+        "optimistic_batch_cycle_bound": 249402,
+        "partial_or_complete_policies": [
+          {
+            "name": "aware",
+            "cases": 12,
+            "max_observed_foreground_ratio": 1.1812080536912752
+          },
+          {
+            "name": "balanced",
+            "cases": 12,
+            "max_observed_foreground_ratio": 1.1578523489932886
+          }
+        ]
+      },
+      {
+        "tag": "BigF2Q8-Little-Little-Little-LittleD64-p1-shared",
+        "status": "above complete-system area budget",
+        "optimistic_batch_cycle_bound": 249402,
+        "partial_or_complete_policies": []
+      },
+      {
+        "tag": "BigF2Q8-LittleD256F8-LittleD256F8-LittleD256F8-LittleD256F8-p0-shared",
+        "status": "mapped tiles alone exceed the complete reference area",
+        "optimistic_batch_cycle_bound": 249402,
+        "partial_or_complete_policies": [
+          {
+            "name": "aware",
+            "cases": 12,
+            "max_observed_foreground_ratio": 1.1116778523489932
+          }
+        ]
+      },
+      {
+        "tag": "BigF2Q8-LittleD64F8-LittleD64F8-LittleD64F8-LittleD64F8-p0-shared",
+        "status": "foreground failed for every measured mapping",
+        "optimistic_batch_cycle_bound": 249402,
+        "partial_or_complete_policies": [
+          {
+            "name": "aware",
+            "cases": 12,
+            "max_observed_foreground_ratio": 1.2204026845637583
+          }
+        ]
+      },
+      {
+        "tag": "BigF2Q8-LittleF8-LittleF8-LittleF8-LittleF8-p0-shared",
+        "status": "foreground failed for every measured mapping",
+        "optimistic_batch_cycle_bound": 249402,
+        "partial_or_complete_policies": [
+          {
+            "name": "aware",
+            "cases": 12,
+            "max_observed_foreground_ratio": 1.1812080536912752
+          }
+        ]
+      },
+      {
+        "tag": "BigQ8-Little-Little-Little-Little-p0-shared",
+        "status": "mapped tiles alone exceed the complete reference area",
+        "optimistic_batch_cycle_bound": 249402,
+        "partial_or_complete_policies": [
+          {
+            "name": "aware",
+            "cases": 12,
+            "max_observed_foreground_ratio": 1.170738255033557
+          }
+        ]
+      },
+      {
+        "tag": "BigQ8-Little-Little-Little-LittleD64-p1-shared",
+        "status": "above complete-system area budget",
+        "optimistic_batch_cycle_bound": 249402,
+        "partial_or_complete_policies": []
+      },
+      {
+        "tag": "BigQ8-Little-Little-LittleD64-LittleD64-p0-shared",
+        "status": "foreground failed for every measured mapping",
+        "optimistic_batch_cycle_bound": 249402,
+        "partial_or_complete_policies": [
+          {
+            "name": "aware",
+            "cases": 12,
+            "max_observed_foreground_ratio": 1.1916778523489933
+          },
+          {
+            "name": "balanced",
+            "cases": 12,
+            "max_observed_foreground_ratio": 1.210738255033557
+          }
+        ]
+      },
+      {
+        "tag": "BigQ8-LittleD64-LittleD64-LittleD64-LittleD64-p0-shared",
+        "status": "foreground failed for every measured mapping",
+        "optimistic_batch_cycle_bound": 249402,
+        "partial_or_complete_policies": [
+          {
+            "name": "aware",
+            "cases": 12,
+            "max_observed_foreground_ratio": 1.246979865771812
+          }
+        ]
+      },
+      {
+        "tag": "BigQ8-LittleF8-LittleF8-LittleF8-LittleF8-p0-shared",
+        "status": "foreground failed for every measured mapping",
+        "optimistic_batch_cycle_bound": 249402,
+        "partial_or_complete_policies": [
+          {
+            "name": "aware",
+            "cases": 6,
+            "max_observed_foreground_ratio": 1.170738255033557
+          }
+        ]
+      },
+      {
+        "tag": "Little-Little-Little-Little-Little-Little-Little-Little-p0-shared",
+        "status": "excluded by single-thread width bound",
+        "optimistic_batch_cycle_bound": 187051,
+        "partial_or_complete_policies": [
+          {
+            "name": "aware",
+            "cases": 1,
+            "max_observed_foreground_ratio": 3.966383481673512
+          }
+        ]
+      },
+      {
+        "tag": "Little-Little-Little-Little-Little-Little-Little-p0-shared",
+        "status": "excluded by single-thread width bound",
+        "optimistic_batch_cycle_bound": 213773,
+        "partial_or_complete_policies": [
+          {
+            "name": "aware",
+            "cases": 1,
+            "max_observed_foreground_ratio": 3.9385264367665975
+          }
+        ]
+      },
+      {
+        "tag": "Little-Little-Little-Little-Little-Little-p0-shared",
+        "status": "excluded by single-thread width bound",
+        "optimistic_batch_cycle_bound": 249402,
+        "partial_or_complete_policies": [
+          {
+            "name": "aware",
+            "cases": 1,
+            "max_observed_foreground_ratio": 3.919876713312742
+          }
+        ]
+      },
+      {
+        "tag": "Little-Little-Little-Little-Little-p0-shared",
+        "status": "excluded by single-thread width bound",
+        "optimistic_batch_cycle_bound": 299283,
+        "partial_or_complete_policies": [
+          {
+            "name": "aware",
+            "cases": 1,
+            "max_observed_foreground_ratio": 3.874963268664416
+          }
+        ]
+      },
+      {
+        "tag": "Little-Little-Little-Little-p0-shared",
+        "status": "excluded by single-thread width bound",
+        "optimistic_batch_cycle_bound": 374103,
+        "partial_or_complete_policies": [
+          {
+            "name": "aware",
+            "cases": 1,
+            "max_observed_foreground_ratio": 3.837905432319657
+          }
+        ]
+      },
+      {
+        "tag": "Little-Little-Little-p0-shared",
+        "status": "excluded by single-thread width bound",
+        "optimistic_batch_cycle_bound": 498805,
+        "partial_or_complete_policies": [
+          {
+            "name": "aware",
+            "cases": 1,
+            "max_observed_foreground_ratio": 3.5401497985490304
+          }
+        ]
+      },
+      {
+        "tag": "Little-Little-p0-shared",
+        "status": "excluded by single-thread width bound",
+        "optimistic_batch_cycle_bound": 748207,
+        "partial_or_complete_policies": [
+          {
+            "name": "aware",
+            "cases": 1,
+            "max_observed_foreground_ratio": 3.250804824375241
+          }
+        ]
+      },
+      {
+        "tag": "Little-p0-shared",
+        "status": "excluded by single-thread width bound",
+        "optimistic_batch_cycle_bound": 1496415,
+        "partial_or_complete_policies": [
+          {
+            "name": "aware",
+            "cases": 1,
+            "max_observed_foreground_ratio": 2.971783804256264
+          }
+        ]
+      },
+      {
+        "tag": "LittleD256-LittleD256-LittleD256-LittleD256-p0-shared",
+        "status": "excluded by single-thread width bound",
+        "optimistic_batch_cycle_bound": 374103,
+        "partial_or_complete_policies": [
+          {
+            "name": "aware",
+            "cases": 1,
+            "max_observed_foreground_ratio": 3.2292884242420286
+          }
+        ]
+      }
+    ],
+    "reviewed_topologies": [
+      "BigF2Q8-LittleD256-LittleD256-LittleD256-LittleD256-p1-shared",
+      "BigQ8-LittleD256-LittleD256-LittleD256-LittleD256-p1-shared",
+      "BigF2Q8-LittleD256F8-LittleD256F8-LittleD256F8-LittleD256F8-p1-shared",
+      "BigQ8-Little-Little-Little-Little-p1-shared",
+      "Big-Little-Little-Little-Little-p1-shared",
+      "BigF2Q8-Little-Little-Little-Little-p1-shared",
+      "BigF2Q8-LittleD256-Little-LittleD64-LittleD64-p1-shared",
+      "BigQ8-Little-Little-LittleD64-LittleD64-p1-shared",
+      "BigF2Q8-Little-Little-LittleD64-LittleD64-p1-shared",
+      "BigQ8-LittleD256-LittleF8-LittleD64F8-LittleD64F8-p1-shared",
+      "BigQ8-LittleF8-LittleF8-LittleF8-LittleF8-p1-shared",
+      "BigF2Q8-LittleF8-LittleF8-LittleF8-LittleF8-p1-shared",
+      "BigQ8-LittleD256Q4-LittleD256Q4-LittleD256Q4-p1-shared",
+      "BigQ8-LittleD256-LittleD256-LittleD256-p1-shared",
+      "Big-LittleD256-LittleD256-LittleD256-p1-shared",
+      "Big-Little-Little-Little-p1-shared",
+      "Big-LittleD256-LittleD64-LittleD64-LittleD64-p1-shared",
+      "BigF2Q8-LittleD256F8-LittleD64F8-LittleD64F8-LittleD64F8-p1-shared",
+      "Big-LittleD256-LittleD256-p0-shared",
+      "BigQ8-LittleD256Q4-LittleD256Q4-LittleD256Q4-p0-shared",
+      "BigQ8-LittleD256-LittleD256-LittleD256-p0-shared",
+      "Big-LittleD256-LittleD256-LittleD256-p0-shared",
+      "BigF2Q8-LittleD64F8-LittleD64F8-LittleD64F8-LittleD64F8-LittleD64F8-p1-shared",
+      "BigF2Q8-LittleD64F8-LittleD64F8-LittleD64F8-LittleD64F8-p1-shared",
+      "BigQ8-LittleD64-LittleD64-LittleD64-LittleD64-p1-shared",
+      "Big-Little-Little-p1-shared",
+      "BigQ8-BigQ8-p1-shared",
+      "Big-Big-p1-shared",
+      "BigQ8-BigQ8-p0-shared",
+      "Big-Big-p0-shared",
+      "BigF2Q8-BigF2Q8-p1-shared",
+      "BigF2-BigF2-p1-shared",
+      "BigF2-BigF2-p0-shared",
+      "BigF2Q8-BigF2Q8-p0-shared",
+      "Big-Little-Little-p0-shared",
+      "Big-Little-p1-shared",
+      "Big-Little-p0-shared",
+      "Big-p0-shared",
+      "Big-p1-shared",
+      "Big-Little-Little-Little-Little-p0-shared",
+      "Big-Little-Little-Little-p0-shared",
+      "Big-Little-Little-LittleD64-LittleD64-p1-shared",
+      "Big-LittleD256-LittleD256-LittleD256-LittleD256-p0-shared",
+      "Big-LittleD64-LittleD64-LittleD64-LittleD64-p0-shared",
+      "Big-LittleD64-LittleD64-LittleD64-p0-shared",
+      "Big-LittleF8-LittleF8-LittleF8-LittleF8-p0-shared",
+      "Big-LittleF8-LittleF8-LittleF8-p0-shared",
+      "BigF2Q8-BigF2Q8-LittleD64F8-p1-shared",
+      "BigF2Q8-Little-Little-Little-Little-p0-shared",
+      "BigF2Q8-Little-Little-Little-LittleD64-p1-shared",
+      "BigF2Q8-LittleD256F8-LittleD256F8-LittleD256F8-LittleD256F8-p0-shared",
+      "BigF2Q8-LittleD64F8-LittleD64F8-LittleD64F8-LittleD64F8-p0-shared",
+      "BigF2Q8-LittleF8-LittleF8-LittleF8-LittleF8-p0-shared",
+      "BigQ8-Little-Little-Little-Little-p0-shared",
+      "BigQ8-Little-Little-Little-LittleD64-p1-shared",
+      "BigQ8-Little-Little-LittleD64-LittleD64-p0-shared",
+      "BigQ8-LittleD64-LittleD64-LittleD64-LittleD64-p0-shared",
+      "BigQ8-LittleF8-LittleF8-LittleF8-LittleF8-p0-shared",
+      "Little-Little-Little-Little-Little-Little-Little-Little-p0-shared",
+      "Little-Little-Little-Little-Little-Little-Little-p0-shared",
+      "Little-Little-Little-Little-Little-Little-p0-shared",
+      "Little-Little-Little-Little-Little-p0-shared",
+      "Little-Little-Little-Little-p0-shared",
+      "Little-Little-Little-p0-shared",
+      "Little-Little-p0-shared",
+      "Little-p0-shared",
+      "LittleD256-LittleD256-LittleD256-LittleD256-p0-shared"
+    ],
+    "coverage_table_sha256": "5b5b8c3c1fb0205be4b9f74f538b1942dbd2c7bf83f58c28a860ebf91edf3862",
+    "search_limits": "Finite local search over core count, front-end width and queue, and private cache/filter configurations in search-plan.json; modeled allocations are not measured performance. Incomplete rows with a partial foreground failure exclude that mapping only.",
+    "topology_count": 67,
+    "scope_evidence": {
+      "topology_table": "tables/coverage-at-freeze.csv",
+      "snapshot_sha256": "5b5b8c3c1fb0205be4b9f74f538b1942dbd2c7bf83f58c28a860ebf91edf3862",
+      "count_bounds": {
+        "reference": "Big-Big-p0-shared",
+        "reference_um2": 65875.470312,
+        "reference_netlist_sha256": "1641286325927e537ca6b3e9e1d2d936856af21ecce7b8f1fc153f7237564983",
+        "domain": "same fixed-hierarchy synthesis only; private caches and transistors are never shared between replicated tile instances; top-level shell is omitted from the candidate lower bound",
+        "mapped_tile_um2": {
+          "Big": 32777.9820959854,
+          "Little": 8519.63873700103,
+          "BigF2": 32489.268935987973,
+          "BigQ8": 32285.280155987683,
+          "LittleD64": 7873.753465000999,
+          "LittleD256": 9701.909365001238,
+          "LittleF8": 8309.276741000993,
+          "LittleQ4": 8566.746717001008,
+          "BigF2Q8": 32049.04041598975,
+          "LittleD256F8": 9546.995109001158,
+          "LittleD256Q4": 9784.563385001169,
+          "LittleD64F8": 7726.46454900095
+        },
+        "mapped_tile_netlist_sha256": {
+          "Big": "5740bd8c3234c9d07c668c80a2e2103cfeb180c420deaa2dd568c0c890f6679a",
+          "Little": "74c0acad1b13f99e450a852e15f8d4f67a2cc1cb1f1b6eede74b1fe89b1fbcfa",
+          "BigF2": "64e5477e007f7fb6961d5fd13d36e603d65e048cecd11be96fa34eaf67c13dd6",
+          "BigQ8": "4109dc824bcc7b1f2b3a2bf607c2464f5f0ed8dd4335e52ffb855c2610c76e20",
+          "LittleD64": "131e7d080723a9c456c5f4c3008cd5923a6d5b6afb11fdf5d54382b75e350bdc",
+          "LittleD256": "d713914c16ddb90388bf005e797242f19f6c9ce88f6250fa9f85d16390c574f1",
+          "LittleF8": "2bb1c2a8d349a531bfc1b077269da20cd8d7ac06a7b7e9eff2e09482847254a9",
+          "LittleQ4": "fbaf0502fa0dd5d4e7b05a0405794d29385805522f424fa178e544ac064df154",
+          "BigF2Q8": "5b7d821b2bcf23bddee63d26380671b0854850891b6c712988e9d97b61ee190d",
+          "LittleD256F8": "f0258117c07a21e095971b38a8b769cf5e8f450c24b4b0075cb845b33c84210f",
+          "LittleD256Q4": "011907ffc65321b054c9641c0d2fdac0c17d1ca9ec493943b1eb27344f5ab898",
+          "LittleD64F8": "15aac00fd6dfefc2e67e5497ba9750ee0393da0bb510d6a70c588c0ddd418baf"
+        },
+        "missing_tile_profiles": [],
+        "complete_tier_minima": {
+          "1": {
+            "profile": "LittleD64F8",
+            "um2": 7726.46454900095
+          },
+          "3": {
+            "profile": "BigF2Q8",
+            "um2": 32049.04041598975
+          }
+        },
+        "count_bounds": [
+          {
+            "big": 0,
+            "little": 0,
+            "minimum_tile_um2": 0.0,
+            "definitely_above_budget": false
+          },
+          {
+            "big": 0,
+            "little": 1,
+            "minimum_tile_um2": 7726.46454900095,
+            "definitely_above_budget": false
+          },
+          {
+            "big": 0,
+            "little": 2,
+            "minimum_tile_um2": 15452.9290980019,
+            "definitely_above_budget": false
+          },
+          {
+            "big": 0,
+            "little": 3,
+            "minimum_tile_um2": 23179.39364700285,
+            "definitely_above_budget": false
+          },
+          {
+            "big": 0,
+            "little": 4,
+            "minimum_tile_um2": 30905.8581960038,
+            "definitely_above_budget": false
+          },
+          {
+            "big": 0,
+            "little": 5,
+            "minimum_tile_um2": 38632.32274500475,
+            "definitely_above_budget": false
+          },
+          {
+            "big": 0,
+            "little": 6,
+            "minimum_tile_um2": 46358.7872940057,
+            "definitely_above_budget": false
+          },
+          {
+            "big": 0,
+            "little": 7,
+            "minimum_tile_um2": 54085.25184300665,
+            "definitely_above_budget": false
+          },
+          {
+            "big": 0,
+            "little": 8,
+            "minimum_tile_um2": 61811.7163920076,
+            "definitely_above_budget": false
+          },
+          {
+            "big": 0,
+            "little": 9,
+            "minimum_tile_um2": 69538.18094100856,
+            "definitely_above_budget": true
+          },
+          {
+            "big": 1,
+            "little": 0,
+            "minimum_tile_um2": 32049.04041598975,
+            "definitely_above_budget": false
+          },
+          {
+            "big": 1,
+            "little": 1,
+            "minimum_tile_um2": 39775.5049649907,
+            "definitely_above_budget": false
+          },
+          {
+            "big": 1,
+            "little": 2,
+            "minimum_tile_um2": 47501.96951399165,
+            "definitely_above_budget": false
+          },
+          {
+            "big": 1,
+            "little": 3,
+            "minimum_tile_um2": 55228.4340629926,
+            "definitely_above_budget": false
+          },
+          {
+            "big": 1,
+            "little": 4,
+            "minimum_tile_um2": 62954.89861199355,
+            "definitely_above_budget": false
+          },
+          {
+            "big": 1,
+            "little": 5,
+            "minimum_tile_um2": 70681.3631609945,
+            "definitely_above_budget": true
+          },
+          {
+            "big": 1,
+            "little": 6,
+            "minimum_tile_um2": 78407.82770999544,
+            "definitely_above_budget": true
+          },
+          {
+            "big": 1,
+            "little": 7,
+            "minimum_tile_um2": 86134.2922589964,
+            "definitely_above_budget": true
+          },
+          {
+            "big": 1,
+            "little": 8,
+            "minimum_tile_um2": 93860.75680799736,
+            "definitely_above_budget": true
+          },
+          {
+            "big": 1,
+            "little": 9,
+            "minimum_tile_um2": 101587.22135699831,
+            "definitely_above_budget": true
+          },
+          {
+            "big": 2,
+            "little": 0,
+            "minimum_tile_um2": 64098.0808319795,
+            "definitely_above_budget": false
+          },
+          {
+            "big": 2,
+            "little": 1,
+            "minimum_tile_um2": 71824.54538098045,
+            "definitely_above_budget": true
+          },
+          {
+            "big": 2,
+            "little": 2,
+            "minimum_tile_um2": 79551.0099299814,
+            "definitely_above_budget": true
+          },
+          {
+            "big": 2,
+            "little": 3,
+            "minimum_tile_um2": 87277.47447898236,
+            "definitely_above_budget": true
+          },
+          {
+            "big": 2,
+            "little": 4,
+            "minimum_tile_um2": 95003.9390279833,
+            "definitely_above_budget": true
+          },
+          {
+            "big": 2,
+            "little": 5,
+            "minimum_tile_um2": 102730.40357698424,
+            "definitely_above_budget": true
+          },
+          {
+            "big": 2,
+            "little": 6,
+            "minimum_tile_um2": 110456.8681259852,
+            "definitely_above_budget": true
+          },
+          {
+            "big": 2,
+            "little": 7,
+            "minimum_tile_um2": 118183.33267498616,
+            "definitely_above_budget": true
+          },
+          {
+            "big": 2,
+            "little": 8,
+            "minimum_tile_um2": 125909.7972239871,
+            "definitely_above_budget": true
+          },
+          {
+            "big": 2,
+            "little": 9,
+            "minimum_tile_um2": 133636.26177298807,
+            "definitely_above_budget": true
+          },
+          {
+            "big": 3,
+            "little": 0,
+            "minimum_tile_um2": 96147.12124796925,
+            "definitely_above_budget": true
+          },
+          {
+            "big": 3,
+            "little": 1,
+            "minimum_tile_um2": 103873.5857969702,
+            "definitely_above_budget": true
+          },
+          {
+            "big": 3,
+            "little": 2,
+            "minimum_tile_um2": 111600.05034597115,
+            "definitely_above_budget": true
+          },
+          {
+            "big": 3,
+            "little": 3,
+            "minimum_tile_um2": 119326.51489497209,
+            "definitely_above_budget": true
+          },
+          {
+            "big": 3,
+            "little": 4,
+            "minimum_tile_um2": 127052.97944397305,
+            "definitely_above_budget": true
+          },
+          {
+            "big": 3,
+            "little": 5,
+            "minimum_tile_um2": 134779.443992974,
+            "definitely_above_budget": true
+          },
+          {
+            "big": 3,
+            "little": 6,
+            "minimum_tile_um2": 142505.90854197496,
+            "definitely_above_budget": true
+          },
+          {
+            "big": 3,
+            "little": 7,
+            "minimum_tile_um2": 150232.3730909759,
+            "definitely_above_budget": true
+          },
+          {
+            "big": 3,
+            "little": 8,
+            "minimum_tile_um2": 157958.83763997685,
+            "definitely_above_budget": true
+          },
+          {
+            "big": 3,
+            "little": 9,
+            "minimum_tile_um2": 165685.3021889778,
+            "definitely_above_budget": true
+          }
+        ]
+      },
+      "cache_neighborhood": {
+        "model_sha256": "a71f70fa7792bc7c5da12acb8697472fa6ef55ec92761eb9f8bc999066270cd7",
+        "reference_sha256": "596fd2028725bdc4838342a1cf55d2bc6e289239e83c0082196d772a5b1e0771",
+        "screens": {
+          "BigQ8": {
+            "reviewed": [
+              {
+                "tag": "BigQ8-LittleD256-LittleD256-LittleD256-Little-p1-shared",
+                "predicted_cycles": 452796.0348758458,
+                "tile_area_lower_bound_um2": 69910.64698799243,
+                "finding": "mapped tiles already exceed reference area"
+              },
+              {
+                "tag": "BigQ8-LittleD256-LittleD256-LittleD256-LittleD64-p1-shared",
+                "predicted_cycles": 455085.2567060485,
+                "tile_area_lower_bound_um2": 69264.7617159924,
+                "finding": "mapped tiles already exceed reference area"
+              },
+              {
+                "tag": "BigQ8-LittleD256-LittleD256-Little-Little-p1-shared",
+                "predicted_cycles": 455096.00000000047,
+                "tile_area_lower_bound_um2": 68728.37635999222,
+                "finding": "mapped tiles already exceed reference area"
+              },
+              {
+                "tag": "BigQ8-LittleD256-Little-Little-Little-p1-shared",
+                "predicted_cycles": 456626.1492752978,
+                "tile_area_lower_bound_um2": 67546.10573199201,
+                "finding": "mapped tiles already exceed reference area"
+              },
+              {
+                "tag": "BigQ8-LittleD256-Little-Little-LittleD64-p1-shared",
+                "predicted_cycles": 457396.8498701254,
+                "tile_area_lower_bound_um2": 66900.22045999198,
+                "finding": "mapped tiles already exceed reference area"
+              },
+              {
+                "tag": "BigQ8-LittleD256-LittleD256-Little-LittleD64-p1-shared",
+                "predicted_cycles": 457396.8498701254,
+                "tile_area_lower_bound_um2": 68082.4910879922,
+                "finding": "mapped tiles already exceed reference area"
+              },
+              {
+                "tag": "BigQ8-Little-Little-Little-LittleD64-p1-shared",
+                "predicted_cycles": 463133.366461023,
+                "tile_area_lower_bound_um2": 65717.94983199178,
+                "full_area_um2": 66304.969792,
+                "finding": "complete linked area exceeds reference"
+              },
+              {
+                "tag": "BigQ8-LittleD256-Little-LittleD64-LittleD64-p1-shared",
+                "predicted_cycles": 471746.82576762384,
+                "tile_area_lower_bound_um2": 66254.33518799195,
+                "finding": "mapped tiles already exceed reference area"
+              },
+              {
+                "tag": "BigQ8-LittleD256-LittleD256-LittleD64-LittleD64-p1-shared",
+                "predicted_cycles": 471746.82576762384,
+                "tile_area_lower_bound_um2": 67436.60581599215,
+                "finding": "mapped tiles already exceed reference area"
+              },
+              {
+                "tag": "BigQ8-Little-Little-LittleD64-LittleD64-p1-shared",
+                "predicted_cycles": 472245.56060056295,
+                "tile_area_lower_bound_um2": 65072.06455999174,
+                "full_area_um2": 65659.08452,
+                "finding": "selected as the highest ranked new mixed allocation that fits"
+              }
+            ],
+            "chosen": "BigQ8-Little-Little-LittleD64-LittleD64-p1-shared"
+          },
+          "BigF2Q8": {
+            "reviewed": [
+              {
+                "tag": "BigF2Q8-LittleD256-LittleD256-LittleD256-Little-p1-shared",
+                "predicted_cycles": 454467.1314062371,
+                "tile_area_lower_bound_um2": 69674.4072479945,
+                "finding": "mapped tiles already exceed reference area"
+              },
+              {
+                "tag": "BigF2Q8-LittleD256-LittleD256-Little-Little-p1-shared",
+                "predicted_cycles": 455096.00000000047,
+                "tile_area_lower_bound_um2": 68492.13661999429,
+                "finding": "mapped tiles already exceed reference area"
+              },
+              {
+                "tag": "BigF2Q8-LittleD256-Little-Little-Little-p1-shared",
+                "predicted_cycles": 458035.0387674701,
+                "tile_area_lower_bound_um2": 67309.86599199408,
+                "finding": "mapped tiles already exceed reference area"
+              },
+              {
+                "tag": "BigF2Q8-LittleD256-LittleD256-LittleD256-LittleD64-p1-shared",
+                "predicted_cycles": 458779.8341554961,
+                "tile_area_lower_bound_um2": 69028.52197599446,
+                "finding": "mapped tiles already exceed reference area"
+              },
+              {
+                "tag": "BigF2Q8-LittleD256-Little-Little-LittleD64-p1-shared",
+                "predicted_cycles": 459414.6704488475,
+                "tile_area_lower_bound_um2": 66663.98071999406,
+                "finding": "mapped tiles already exceed reference area"
+              },
+              {
+                "tag": "BigF2Q8-LittleD256-LittleD256-Little-LittleD64-p1-shared",
+                "predicted_cycles": 459414.6704488475,
+                "tile_area_lower_bound_um2": 67846.25134799426,
+                "finding": "mapped tiles already exceed reference area"
+              },
+              {
+                "tag": "BigF2Q8-Little-Little-Little-LittleD64-p1-shared",
+                "predicted_cycles": 463745.63766478776,
+                "tile_area_lower_bound_um2": 65481.710091993846,
+                "full_area_um2": 66068.730052,
+                "finding": "complete linked area exceeds reference"
+              },
+              {
+                "tag": "BigF2Q8-LittleD256-LittleD256-LittleD64-LittleD64-p1-shared",
+                "predicted_cycles": 472160.1043196974,
+                "tile_area_lower_bound_um2": 67200.36607599423,
+                "finding": "mapped tiles already exceed reference area"
+              },
+              {
+                "tag": "BigF2Q8-Little-Little-LittleD64-LittleD64-p1-shared",
+                "predicted_cycles": 472580.1054681453,
+                "tile_area_lower_bound_um2": 64835.82481999381,
+                "full_area_um2": 65422.84478,
+                "finding": "selected as the highest ranked new mixed allocation that fits"
+              }
+            ],
+            "chosen": "BigF2Q8-Little-Little-LittleD64-LittleD64-p1-shared"
+          }
+        },
+        "finished": true
+      }
+    },
+    "primary_selection": "BigQ8-Little-Little-LittleD64-LittleD64-p1-shared@balanced",
+    "independent_homogeneous_controls": [
+      "Big-p1-shared@aware",
+      "BigQ8-BigQ8-p1-shared@balanced",
+      "Big-Big-p0-shared@balanced",
+      "BigQ8-BigQ8-p0-shared@balanced",
+      "BigQ8-BigQ8-p1-shared@aware",
+      "BigQ8-BigQ8-p1-shared@runtime-fifo"
+    ],
+    "strict_zero_secondary": [
+      "Big-LittleD256-LittleD256-LittleD256-p1-shared@balanced"
+    ],
+    "limits": [
+      "The rank is for the finite design-policy space. A measured foreground failure eliminates the measured policy; omitted mappings are not conclusive.",
+      "The 15 cache distributions for each of two big-core profiles were cost-modeled; only the declared area-screened shortlist was fully simulated. Optimization across arbitrary RTL parameter values is not claimed.",
+      "All primary systems use identical external memory and common fixed-hierarchy synthesis. The separately flattened course flow is a sensitivity check.",
+      "The 24 independent RV32IM jobs arrive together. Host planning, energy, arbitrary online arrivals and general cache coherence are outside the primary metric."
+    ]
+  },
+  "coverage_sha256": "b605b6d12b46ca65180b0e4aea90a86912458b2a8c3e48c08b1861e5e920e7da",
+  "note": "Scores certify only the recorded search scope. Equivalent schedules are deterministic replays, not independent inputs."
+}

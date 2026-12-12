@@ -1,0 +1,12 @@
+{
+  "verified": true,
+  "tag": "Big-p1-shared",
+  "flow": "partition",
+  "cores": [
+    "Big"
+  ],
+  "exe_sha256": "28904a9542b6b9474cc4437061ebd5d52f12bdc5dd7fc231f71949e7327925d0",
+  "netlist_sha256": "aa4d1e7f34b89f5367077478e1401a7a684d4fa6df2ccd25d248076cd89c8c0d",
+  "ppa_report_sha256": "633421a83e93013bf13bbb96feff4213fbceeeea847a567c83c9406923307592",
+  "simulation_build_sha256": "065a05b30d3daa5647255dfc68bb0b598b50cd89d0c3bddf2aac4b1e37cdb5c0"
+}

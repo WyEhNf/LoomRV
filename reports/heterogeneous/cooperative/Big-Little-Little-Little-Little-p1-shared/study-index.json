@@ -1,0 +1,4206 @@
+{
+  "topology": [
+    "Big",
+    "Little",
+    "Little",
+    "Little",
+    "Little"
+  ],
+  "calibration_seed": 131,
+  "rows": [
+    {
+      "kernel": "multiply",
+      "scale": 1,
+      "seed": 0,
+      "policy": "serial-big",
+      "measured_cycles": 14930,
+      "calibration_s131_cycles": {
+        "Big": 58866,
+        "Little": 111851
+      },
+      "weights": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "verified_words": 100,
+      "exe_sha256": "76ac24f3263391190d387a56bb80c6eb1656750010116eb074ed8ad5de289195",
+      "fixture_sha256": "4b35d3b46d0c8fc15755813a562e55222ac2d069466d1278b1ebe227a91f2e38",
+      "completed_on": [
+        0
+      ]
+    },
+    {
+      "kernel": "multiply",
+      "scale": 1,
+      "seed": 0,
+      "policy": "equal",
+      "measured_cycles": 6493,
+      "calibration_s131_cycles": {
+        "Big": 58866,
+        "Little": 111851
+      },
+      "weights": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "verified_words": 100,
+      "exe_sha256": "76ac24f3263391190d387a56bb80c6eb1656750010116eb074ed8ad5de289195",
+      "fixture_sha256": "c81144aedd2b2edd27832cdf27c2b3d360a88b66975ae48f96d319ad4b9f7bc0",
+      "completed_on": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "kernel": "multiply",
+      "scale": 1,
+      "seed": 0,
+      "policy": "proportional",
+      "measured_cycles": 5644,
+      "calibration_s131_cycles": {
+        "Big": 58866,
+        "Little": 111851
+      },
+      "weights": [
+        1900,
+        1000,
+        1000,
+        1000,
+        1000
+      ],
+      "verified_words": 100,
+      "exe_sha256": "76ac24f3263391190d387a56bb80c6eb1656750010116eb074ed8ad5de289195",
+      "fixture_sha256": "8b4f0a61a85c2a026fd9f1f81546bc01b69054e4e55814ddcff87de97971b7b4",
+      "completed_on": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "kernel": "multiply",
+      "scale": 1,
+      "seed": 0,
+      "policy": "cyclic-blocks",
+      "measured_cycles": 8250,
+      "calibration_s131_cycles": {
+        "Big": 58866,
+        "Little": 111851
+      },
+      "weights": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "verified_words": 100,
+      "exe_sha256": "76ac24f3263391190d387a56bb80c6eb1656750010116eb074ed8ad5de289195",
+      "fixture_sha256": "16f7737d9ec4e72cbb447abe9160e4fa2e77c3a60de56dd4983977419874bf6f",
+      "completed_on": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "kernel": "multiply",
+      "scale": 1,
+      "seed": 0,
+      "policy": "runtime-blocks",
+      "measured_cycles": 8228,
+      "calibration_s131_cycles": {
+        "Big": 58866,
+        "Little": 111851
+      },
+      "weights": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "verified_words": 100,
+      "exe_sha256": "76ac24f3263391190d387a56bb80c6eb1656750010116eb074ed8ad5de289195",
+      "fixture_sha256": "16f7737d9ec4e72cbb447abe9160e4fa2e77c3a60de56dd4983977419874bf6f",
+      "completed_on": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        0,
+        1,
+        2,
+        4,
+        3,
+        0,
+        1,
+        2,
+        4,
+        3,
+        0,
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "kernel": "multiply",
+      "scale": 1,
+      "seed": 0,
+      "policy": "weighted-blocks",
+      "measured_cycles": 7858,
+      "calibration_s131_cycles": {
+        "Big": 58866,
+        "Little": 111851
+      },
+      "weights": [
+        1900,
+        1000,
+        1000,
+        1000,
+        1000
+      ],
+      "verified_words": 100,
+      "exe_sha256": "76ac24f3263391190d387a56bb80c6eb1656750010116eb074ed8ad5de289195",
+      "fixture_sha256": "16f7737d9ec4e72cbb447abe9160e4fa2e77c3a60de56dd4983977419874bf6f",
+      "completed_on": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "kernel": "multiply",
+      "scale": 1,
+      "seed": 0,
+      "policy": "serial-little",
+      "measured_cycles": 28300,
+      "calibration_s131_cycles": {
+        "Big": 58866,
+        "Little": 111851
+      },
+      "weights": [
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "verified_words": 100,
+      "exe_sha256": "76ac24f3263391190d387a56bb80c6eb1656750010116eb074ed8ad5de289195",
+      "fixture_sha256": "4b35d3b46d0c8fc15755813a562e55222ac2d069466d1278b1ebe227a91f2e38",
+      "completed_on": [
+        1
+      ]
+    },
+    {
+      "kernel": "multiply",
+      "scale": 1,
+      "seed": 503,
+      "policy": "serial-big",
+      "measured_cycles": 14930,
+      "calibration_s131_cycles": {
+        "Big": 58866,
+        "Little": 111851
+      },
+      "weights": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "verified_words": 100,
+      "exe_sha256": "76ac24f3263391190d387a56bb80c6eb1656750010116eb074ed8ad5de289195",
+      "fixture_sha256": "c08ea0dcf798fbb5efc818819d66e9c91de4dab6b161afdae99a5c2f6deffddf",
+      "completed_on": [
+        0
+      ]
+    },
+    {
+      "kernel": "multiply",
+      "scale": 1,
+      "seed": 503,
+      "policy": "equal",
+      "measured_cycles": 6493,
+      "calibration_s131_cycles": {
+        "Big": 58866,
+        "Little": 111851
+      },
+      "weights": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "verified_words": 100,
+      "exe_sha256": "76ac24f3263391190d387a56bb80c6eb1656750010116eb074ed8ad5de289195",
+      "fixture_sha256": "61ce8860324d0eb4e901060597c84951e048a0929f5a21be91d508bef3daad32",
+      "completed_on": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "kernel": "multiply",
+      "scale": 1,
+      "seed": 503,
+      "policy": "proportional",
+      "measured_cycles": 5644,
+      "calibration_s131_cycles": {
+        "Big": 58866,
+        "Little": 111851
+      },
+      "weights": [
+        1900,
+        1000,
+        1000,
+        1000,
+        1000
+      ],
+      "verified_words": 100,
+      "exe_sha256": "76ac24f3263391190d387a56bb80c6eb1656750010116eb074ed8ad5de289195",
+      "fixture_sha256": "e69aef8e92c7da54ab3024c61d969e9f92f190203ac057e8d6761a92458a5719",
+      "completed_on": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "kernel": "multiply",
+      "scale": 1,
+      "seed": 503,
+      "policy": "cyclic-blocks",
+      "measured_cycles": 8250,
+      "calibration_s131_cycles": {
+        "Big": 58866,
+        "Little": 111851
+      },
+      "weights": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "verified_words": 100,
+      "exe_sha256": "76ac24f3263391190d387a56bb80c6eb1656750010116eb074ed8ad5de289195",
+      "fixture_sha256": "f8bf28353f48e034b9ea40cbaa3884a2ccd9242009879199dcd3965a2791ac45",
+      "completed_on": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "kernel": "multiply",
+      "scale": 1,
+      "seed": 503,
+      "policy": "runtime-blocks",
+      "measured_cycles": 8228,
+      "calibration_s131_cycles": {
+        "Big": 58866,
+        "Little": 111851
+      },
+      "weights": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "verified_words": 100,
+      "exe_sha256": "76ac24f3263391190d387a56bb80c6eb1656750010116eb074ed8ad5de289195",
+      "fixture_sha256": "f8bf28353f48e034b9ea40cbaa3884a2ccd9242009879199dcd3965a2791ac45",
+      "completed_on": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        0,
+        1,
+        2,
+        4,
+        3,
+        0,
+        1,
+        2,
+        4,
+        3,
+        0,
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "kernel": "multiply",
+      "scale": 1,
+      "seed": 503,
+      "policy": "weighted-blocks",
+      "measured_cycles": 7858,
+      "calibration_s131_cycles": {
+        "Big": 58866,
+        "Little": 111851
+      },
+      "weights": [
+        1900,
+        1000,
+        1000,
+        1000,
+        1000
+      ],
+      "verified_words": 100,
+      "exe_sha256": "76ac24f3263391190d387a56bb80c6eb1656750010116eb074ed8ad5de289195",
+      "fixture_sha256": "f8bf28353f48e034b9ea40cbaa3884a2ccd9242009879199dcd3965a2791ac45",
+      "completed_on": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "kernel": "multiply",
+      "scale": 1,
+      "seed": 503,
+      "policy": "serial-little",
+      "measured_cycles": 28300,
+      "calibration_s131_cycles": {
+        "Big": 58866,
+        "Little": 111851
+      },
+      "weights": [
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "verified_words": 100,
+      "exe_sha256": "76ac24f3263391190d387a56bb80c6eb1656750010116eb074ed8ad5de289195",
+      "fixture_sha256": "c08ea0dcf798fbb5efc818819d66e9c91de4dab6b161afdae99a5c2f6deffddf",
+      "completed_on": [
+        1
+      ]
+    },
+    {
+      "kernel": "multiply",
+      "scale": 4,
+      "seed": 0,
+      "policy": "serial-big",
+      "measured_cycles": 58866,
+      "calibration_s131_cycles": {
+        "Big": 58866,
+        "Little": 111851
+      },
+      "weights": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "verified_words": 400,
+      "exe_sha256": "76ac24f3263391190d387a56bb80c6eb1656750010116eb074ed8ad5de289195",
+      "fixture_sha256": "056ced11444e387e8c7f9862c9f784dff5dbf8d29ec1727b5613939444fb0cd6",
+      "completed_on": [
+        0
+      ]
+    },
+    {
+      "kernel": "multiply",
+      "scale": 4,
+      "seed": 0,
+      "policy": "equal",
+      "measured_cycles": 23229,
+      "calibration_s131_cycles": {
+        "Big": 58866,
+        "Little": 111851
+      },
+      "weights": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "verified_words": 400,
+      "exe_sha256": "76ac24f3263391190d387a56bb80c6eb1656750010116eb074ed8ad5de289195",
+      "fixture_sha256": "64d423e2386a8bd503e22ebbe14548dd65d279e8e4eb0079c49a6acfa6a0bdde",
+      "completed_on": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "kernel": "multiply",
+      "scale": 4,
+      "seed": 0,
+      "policy": "proportional",
+      "measured_cycles": 19962,
+      "calibration_s131_cycles": {
+        "Big": 58866,
+        "Little": 111851
+      },
+      "weights": [
+        1900,
+        1000,
+        1000,
+        1000,
+        1000
+      ],
+      "verified_words": 400,
+      "exe_sha256": "76ac24f3263391190d387a56bb80c6eb1656750010116eb074ed8ad5de289195",
+      "fixture_sha256": "ee66884f579dc5c2f137ed280221ed8267228ed70f18af7929f5d2834b7ecc3c",
+      "completed_on": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "kernel": "multiply",
+      "scale": 4,
+      "seed": 0,
+      "policy": "cyclic-blocks",
+      "measured_cycles": 25028,
+      "calibration_s131_cycles": {
+        "Big": 58866,
+        "Little": 111851
+      },
+      "weights": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "verified_words": 400,
+      "exe_sha256": "76ac24f3263391190d387a56bb80c6eb1656750010116eb074ed8ad5de289195",
+      "fixture_sha256": "3e3f36bf3d4176160f6cc008a153628b74f673cb5a933bde30ad47aacd69a642",
+      "completed_on": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "kernel": "multiply",
+      "scale": 4,
+      "seed": 0,
+      "policy": "runtime-blocks",
+      "measured_cycles": 24942,
+      "calibration_s131_cycles": {
+        "Big": 58866,
+        "Little": 111851
+      },
+      "weights": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "verified_words": 400,
+      "exe_sha256": "76ac24f3263391190d387a56bb80c6eb1656750010116eb074ed8ad5de289195",
+      "fixture_sha256": "3e3f36bf3d4176160f6cc008a153628b74f673cb5a933bde30ad47aacd69a642",
+      "completed_on": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        1,
+        0,
+        2,
+        3,
+        4,
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        0,
+        1,
+        3
+      ]
+    },
+    {
+      "kernel": "multiply",
+      "scale": 4,
+      "seed": 0,
+      "policy": "weighted-blocks",
+      "measured_cycles": 24403,
+      "calibration_s131_cycles": {
+        "Big": 58866,
+        "Little": 111851
+      },
+      "weights": [
+        1900,
+        1000,
+        1000,
+        1000,
+        1000
+      ],
+      "verified_words": 400,
+      "exe_sha256": "76ac24f3263391190d387a56bb80c6eb1656750010116eb074ed8ad5de289195",
+      "fixture_sha256": "3e3f36bf3d4176160f6cc008a153628b74f673cb5a933bde30ad47aacd69a642",
+      "completed_on": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "kernel": "multiply",
+      "scale": 4,
+      "seed": 0,
+      "policy": "serial-little",
+      "measured_cycles": 111851,
+      "calibration_s131_cycles": {
+        "Big": 58866,
+        "Little": 111851
+      },
+      "weights": [
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "verified_words": 400,
+      "exe_sha256": "76ac24f3263391190d387a56bb80c6eb1656750010116eb074ed8ad5de289195",
+      "fixture_sha256": "056ced11444e387e8c7f9862c9f784dff5dbf8d29ec1727b5613939444fb0cd6",
+      "completed_on": [
+        1
+      ]
+    },
+    {
+      "kernel": "multiply",
+      "scale": 4,
+      "seed": 503,
+      "policy": "serial-big",
+      "measured_cycles": 58866,
+      "calibration_s131_cycles": {
+        "Big": 58866,
+        "Little": 111851
+      },
+      "weights": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "verified_words": 400,
+      "exe_sha256": "76ac24f3263391190d387a56bb80c6eb1656750010116eb074ed8ad5de289195",
+      "fixture_sha256": "590763d96ce1e773c48ad493b91a7617370104559ca922f1594fe5f45b6fdad1",
+      "completed_on": [
+        0
+      ]
+    },
+    {
+      "kernel": "multiply",
+      "scale": 4,
+      "seed": 503,
+      "policy": "equal",
+      "measured_cycles": 23229,
+      "calibration_s131_cycles": {
+        "Big": 58866,
+        "Little": 111851
+      },
+      "weights": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "verified_words": 400,
+      "exe_sha256": "76ac24f3263391190d387a56bb80c6eb1656750010116eb074ed8ad5de289195",
+      "fixture_sha256": "d47714340886b14ee12308c81dcbfa7f877efbba64f94e7594a42a638bfe97cc",
+      "completed_on": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "kernel": "multiply",
+      "scale": 4,
+      "seed": 503,
+      "policy": "proportional",
+      "measured_cycles": 19962,
+      "calibration_s131_cycles": {
+        "Big": 58866,
+        "Little": 111851
+      },
+      "weights": [
+        1900,
+        1000,
+        1000,
+        1000,
+        1000
+      ],
+      "verified_words": 400,
+      "exe_sha256": "76ac24f3263391190d387a56bb80c6eb1656750010116eb074ed8ad5de289195",
+      "fixture_sha256": "75037b32fd9880b21409076dee2e8bb991467111182e4df5619b1ff7f1c6d2ba",
+      "completed_on": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "kernel": "multiply",
+      "scale": 4,
+      "seed": 503,
+      "policy": "cyclic-blocks",
+      "measured_cycles": 25028,
+      "calibration_s131_cycles": {
+        "Big": 58866,
+        "Little": 111851
+      },
+      "weights": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "verified_words": 400,
+      "exe_sha256": "76ac24f3263391190d387a56bb80c6eb1656750010116eb074ed8ad5de289195",
+      "fixture_sha256": "e10f546a73679ebe43828d7bc7a5a578f4b227f8236547492acf116d30f02ef2",
+      "completed_on": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "kernel": "multiply",
+      "scale": 4,
+      "seed": 503,
+      "policy": "runtime-blocks",
+      "measured_cycles": 24942,
+      "calibration_s131_cycles": {
+        "Big": 58866,
+        "Little": 111851
+      },
+      "weights": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "verified_words": 400,
+      "exe_sha256": "76ac24f3263391190d387a56bb80c6eb1656750010116eb074ed8ad5de289195",
+      "fixture_sha256": "e10f546a73679ebe43828d7bc7a5a578f4b227f8236547492acf116d30f02ef2",
+      "completed_on": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        1,
+        0,
+        2,
+        3,
+        4,
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        0,
+        1,
+        3
+      ]
+    },
+    {
+      "kernel": "multiply",
+      "scale": 4,
+      "seed": 503,
+      "policy": "weighted-blocks",
+      "measured_cycles": 24403,
+      "calibration_s131_cycles": {
+        "Big": 58866,
+        "Little": 111851
+      },
+      "weights": [
+        1900,
+        1000,
+        1000,
+        1000,
+        1000
+      ],
+      "verified_words": 400,
+      "exe_sha256": "76ac24f3263391190d387a56bb80c6eb1656750010116eb074ed8ad5de289195",
+      "fixture_sha256": "e10f546a73679ebe43828d7bc7a5a578f4b227f8236547492acf116d30f02ef2",
+      "completed_on": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "kernel": "multiply",
+      "scale": 4,
+      "seed": 503,
+      "policy": "serial-little",
+      "measured_cycles": 111851,
+      "calibration_s131_cycles": {
+        "Big": 58866,
+        "Little": 111851
+      },
+      "weights": [
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "verified_words": 400,
+      "exe_sha256": "76ac24f3263391190d387a56bb80c6eb1656750010116eb074ed8ad5de289195",
+      "fixture_sha256": "590763d96ce1e773c48ad493b91a7617370104559ca922f1594fe5f45b6fdad1",
+      "completed_on": [
+        1
+      ]
+    },
+    {
+      "kernel": "multiply",
+      "scale": 16,
+      "seed": 0,
+      "policy": "serial-big",
+      "measured_cycles": 234666,
+      "calibration_s131_cycles": {
+        "Big": 58866,
+        "Little": 111851
+      },
+      "weights": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "verified_words": 1600,
+      "exe_sha256": "76ac24f3263391190d387a56bb80c6eb1656750010116eb074ed8ad5de289195",
+      "fixture_sha256": "89879761992d0d9d32e14d22bc258cd6e056ab9d962b8ffac3129b08f75d4a99",
+      "completed_on": [
+        0
+      ]
+    },
+    {
+      "kernel": "multiply",
+      "scale": 16,
+      "seed": 0,
+      "policy": "equal",
+      "measured_cycles": 90123,
+      "calibration_s131_cycles": {
+        "Big": 58866,
+        "Little": 111851
+      },
+      "weights": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "verified_words": 1600,
+      "exe_sha256": "76ac24f3263391190d387a56bb80c6eb1656750010116eb074ed8ad5de289195",
+      "fixture_sha256": "f633f3c5f82a568e90e45d73438295b3a53e218a4f8ddc15a6397c31f19e2f8c",
+      "completed_on": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "kernel": "multiply",
+      "scale": 16,
+      "seed": 0,
+      "policy": "proportional",
+      "measured_cycles": 76679,
+      "calibration_s131_cycles": {
+        "Big": 58866,
+        "Little": 111851
+      },
+      "weights": [
+        1900,
+        1000,
+        1000,
+        1000,
+        1000
+      ],
+      "verified_words": 1600,
+      "exe_sha256": "76ac24f3263391190d387a56bb80c6eb1656750010116eb074ed8ad5de289195",
+      "fixture_sha256": "3222e729aab186de530a0e5751bae326320f9704602cd62da8441c9202f07795",
+      "completed_on": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "kernel": "multiply",
+      "scale": 16,
+      "seed": 0,
+      "policy": "cyclic-blocks",
+      "measured_cycles": 91706,
+      "calibration_s131_cycles": {
+        "Big": 58866,
+        "Little": 111851
+      },
+      "weights": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "verified_words": 1600,
+      "exe_sha256": "76ac24f3263391190d387a56bb80c6eb1656750010116eb074ed8ad5de289195",
+      "fixture_sha256": "598e41a8c29d9da3a76c022cd16b7c9c505aa22c76e464938e374644e5ebcbb9",
+      "completed_on": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "kernel": "multiply",
+      "scale": 16,
+      "seed": 0,
+      "policy": "runtime-blocks",
+      "measured_cycles": 91576,
+      "calibration_s131_cycles": {
+        "Big": 58866,
+        "Little": 111851
+      },
+      "weights": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "verified_words": 1600,
+      "exe_sha256": "76ac24f3263391190d387a56bb80c6eb1656750010116eb074ed8ad5de289195",
+      "fixture_sha256": "598e41a8c29d9da3a76c022cd16b7c9c505aa22c76e464938e374644e5ebcbb9",
+      "completed_on": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        1,
+        2,
+        4,
+        3,
+        0,
+        0,
+        1,
+        2,
+        4,
+        3,
+        0,
+        0,
+        1,
+        4
+      ]
+    },
+    {
+      "kernel": "multiply",
+      "scale": 16,
+      "seed": 0,
+      "policy": "weighted-blocks",
+      "measured_cycles": 91285,
+      "calibration_s131_cycles": {
+        "Big": 58866,
+        "Little": 111851
+      },
+      "weights": [
+        1900,
+        1000,
+        1000,
+        1000,
+        1000
+      ],
+      "verified_words": 1600,
+      "exe_sha256": "76ac24f3263391190d387a56bb80c6eb1656750010116eb074ed8ad5de289195",
+      "fixture_sha256": "598e41a8c29d9da3a76c022cd16b7c9c505aa22c76e464938e374644e5ebcbb9",
+      "completed_on": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "kernel": "multiply",
+      "scale": 16,
+      "seed": 0,
+      "policy": "serial-little",
+      "measured_cycles": 446051,
+      "calibration_s131_cycles": {
+        "Big": 58866,
+        "Little": 111851
+      },
+      "weights": [
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "verified_words": 1600,
+      "exe_sha256": "76ac24f3263391190d387a56bb80c6eb1656750010116eb074ed8ad5de289195",
+      "fixture_sha256": "89879761992d0d9d32e14d22bc258cd6e056ab9d962b8ffac3129b08f75d4a99",
+      "completed_on": [
+        1
+      ]
+    },
+    {
+      "kernel": "multiply",
+      "scale": 16,
+      "seed": 503,
+      "policy": "serial-big",
+      "measured_cycles": 234666,
+      "calibration_s131_cycles": {
+        "Big": 58866,
+        "Little": 111851
+      },
+      "weights": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "verified_words": 1600,
+      "exe_sha256": "76ac24f3263391190d387a56bb80c6eb1656750010116eb074ed8ad5de289195",
+      "fixture_sha256": "816085b7014ba66633a369774f342a62de97d0bd5e41752855c1d05f1ba2355b",
+      "completed_on": [
+        0
+      ]
+    },
+    {
+      "kernel": "multiply",
+      "scale": 16,
+      "seed": 503,
+      "policy": "equal",
+      "measured_cycles": 90123,
+      "calibration_s131_cycles": {
+        "Big": 58866,
+        "Little": 111851
+      },
+      "weights": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "verified_words": 1600,
+      "exe_sha256": "76ac24f3263391190d387a56bb80c6eb1656750010116eb074ed8ad5de289195",
+      "fixture_sha256": "4d88e837391a851f6326f2ef901b72bc7e610c2fb6cc5e323cbfe68f6b1e3473",
+      "completed_on": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "kernel": "multiply",
+      "scale": 16,
+      "seed": 503,
+      "policy": "proportional",
+      "measured_cycles": 76679,
+      "calibration_s131_cycles": {
+        "Big": 58866,
+        "Little": 111851
+      },
+      "weights": [
+        1900,
+        1000,
+        1000,
+        1000,
+        1000
+      ],
+      "verified_words": 1600,
+      "exe_sha256": "76ac24f3263391190d387a56bb80c6eb1656750010116eb074ed8ad5de289195",
+      "fixture_sha256": "ca2232e7c9f0788203b7ba28783178006385d7823054ba36988ed822c5f12514",
+      "completed_on": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "kernel": "multiply",
+      "scale": 16,
+      "seed": 503,
+      "policy": "cyclic-blocks",
+      "measured_cycles": 91706,
+      "calibration_s131_cycles": {
+        "Big": 58866,
+        "Little": 111851
+      },
+      "weights": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "verified_words": 1600,
+      "exe_sha256": "76ac24f3263391190d387a56bb80c6eb1656750010116eb074ed8ad5de289195",
+      "fixture_sha256": "f1a747010b4d9c4270fb0211ea6c640678dd49549a9ad2ddd2cba146a895e686",
+      "completed_on": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "kernel": "multiply",
+      "scale": 16,
+      "seed": 503,
+      "policy": "runtime-blocks",
+      "measured_cycles": 91576,
+      "calibration_s131_cycles": {
+        "Big": 58866,
+        "Little": 111851
+      },
+      "weights": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "verified_words": 1600,
+      "exe_sha256": "76ac24f3263391190d387a56bb80c6eb1656750010116eb074ed8ad5de289195",
+      "fixture_sha256": "f1a747010b4d9c4270fb0211ea6c640678dd49549a9ad2ddd2cba146a895e686",
+      "completed_on": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        1,
+        2,
+        4,
+        3,
+        0,
+        0,
+        1,
+        2,
+        4,
+        3,
+        0,
+        0,
+        1,
+        4
+      ]
+    },
+    {
+      "kernel": "multiply",
+      "scale": 16,
+      "seed": 503,
+      "policy": "weighted-blocks",
+      "measured_cycles": 91285,
+      "calibration_s131_cycles": {
+        "Big": 58866,
+        "Little": 111851
+      },
+      "weights": [
+        1900,
+        1000,
+        1000,
+        1000,
+        1000
+      ],
+      "verified_words": 1600,
+      "exe_sha256": "76ac24f3263391190d387a56bb80c6eb1656750010116eb074ed8ad5de289195",
+      "fixture_sha256": "f1a747010b4d9c4270fb0211ea6c640678dd49549a9ad2ddd2cba146a895e686",
+      "completed_on": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "kernel": "multiply",
+      "scale": 16,
+      "seed": 503,
+      "policy": "serial-little",
+      "measured_cycles": 446051,
+      "calibration_s131_cycles": {
+        "Big": 58866,
+        "Little": 111851
+      },
+      "weights": [
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "verified_words": 1600,
+      "exe_sha256": "76ac24f3263391190d387a56bb80c6eb1656750010116eb074ed8ad5de289195",
+      "fixture_sha256": "816085b7014ba66633a369774f342a62de97d0bd5e41752855c1d05f1ba2355b",
+      "completed_on": [
+        1
+      ]
+    },
+    {
+      "kernel": "vvadd",
+      "scale": 1,
+      "seed": 0,
+      "policy": "serial-big",
+      "measured_cycles": 6104,
+      "calibration_s131_cycles": {
+        "Big": 23653,
+        "Little": 25398
+      },
+      "weights": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "verified_words": 300,
+      "exe_sha256": "76ac24f3263391190d387a56bb80c6eb1656750010116eb074ed8ad5de289195",
+      "fixture_sha256": "426aba7bfd13c3045d78d8ffe108fa230fc42008a03a00ca4bb2c41c77c2eecc",
+      "completed_on": [
+        0
+      ]
+    },
+    {
+      "kernel": "vvadd",
+      "scale": 1,
+      "seed": 0,
+      "policy": "equal",
+      "measured_cycles": 2049,
+      "calibration_s131_cycles": {
+        "Big": 23653,
+        "Little": 25398
+      },
+      "weights": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "verified_words": 300,
+      "exe_sha256": "76ac24f3263391190d387a56bb80c6eb1656750010116eb074ed8ad5de289195",
+      "fixture_sha256": "a41d8f476cc0536ece0b5bcadcd24bdc46a5b1d647f5d3b59b2ef126d88d9be9",
+      "completed_on": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "kernel": "vvadd",
+      "scale": 1,
+      "seed": 0,
+      "policy": "proportional",
+      "measured_cycles": 2046,
+      "calibration_s131_cycles": {
+        "Big": 23653,
+        "Little": 25398
+      },
+      "weights": [
+        1074,
+        1000,
+        1000,
+        1000,
+        1000
+      ],
+      "verified_words": 300,
+      "exe_sha256": "76ac24f3263391190d387a56bb80c6eb1656750010116eb074ed8ad5de289195",
+      "fixture_sha256": "ad8974f8eac972eaf890ae9c9c0f9eb517835f8dadb1fe464038001aff40dffe",
+      "completed_on": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "kernel": "vvadd",
+      "scale": 1,
+      "seed": 0,
+      "policy": "cyclic-blocks",
+      "measured_cycles": 3516,
+      "calibration_s131_cycles": {
+        "Big": 23653,
+        "Little": 25398
+      },
+      "weights": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "verified_words": 300,
+      "exe_sha256": "76ac24f3263391190d387a56bb80c6eb1656750010116eb074ed8ad5de289195",
+      "fixture_sha256": "9e62d34827af1bf09e920151c0b3035e512b3293b333e23ae80036c134de1f73",
+      "completed_on": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "kernel": "vvadd",
+      "scale": 1,
+      "seed": 0,
+      "policy": "runtime-blocks",
+      "measured_cycles": 3498,
+      "calibration_s131_cycles": {
+        "Big": 23653,
+        "Little": 25398
+      },
+      "weights": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "verified_words": 300,
+      "exe_sha256": "76ac24f3263391190d387a56bb80c6eb1656750010116eb074ed8ad5de289195",
+      "fixture_sha256": "9e62d34827af1bf09e920151c0b3035e512b3293b333e23ae80036c134de1f73",
+      "completed_on": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        1,
+        4,
+        2,
+        3,
+        0,
+        1,
+        4,
+        2,
+        3,
+        0,
+        1,
+        4,
+        2,
+        3
+      ]
+    },
+    {
+      "kernel": "vvadd",
+      "scale": 1,
+      "seed": 0,
+      "policy": "weighted-blocks",
+      "measured_cycles": 3516,
+      "calibration_s131_cycles": {
+        "Big": 23653,
+        "Little": 25398
+      },
+      "weights": [
+        1074,
+        1000,
+        1000,
+        1000,
+        1000
+      ],
+      "verified_words": 300,
+      "exe_sha256": "76ac24f3263391190d387a56bb80c6eb1656750010116eb074ed8ad5de289195",
+      "fixture_sha256": "9e62d34827af1bf09e920151c0b3035e512b3293b333e23ae80036c134de1f73",
+      "completed_on": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "kernel": "vvadd",
+      "scale": 1,
+      "seed": 0,
+      "policy": "serial-little",
+      "measured_cycles": 6610,
+      "calibration_s131_cycles": {
+        "Big": 23653,
+        "Little": 25398
+      },
+      "weights": [
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "verified_words": 300,
+      "exe_sha256": "76ac24f3263391190d387a56bb80c6eb1656750010116eb074ed8ad5de289195",
+      "fixture_sha256": "426aba7bfd13c3045d78d8ffe108fa230fc42008a03a00ca4bb2c41c77c2eecc",
+      "completed_on": [
+        1
+      ]
+    },
+    {
+      "kernel": "vvadd",
+      "scale": 1,
+      "seed": 503,
+      "policy": "serial-big",
+      "measured_cycles": 6104,
+      "calibration_s131_cycles": {
+        "Big": 23653,
+        "Little": 25398
+      },
+      "weights": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "verified_words": 300,
+      "exe_sha256": "76ac24f3263391190d387a56bb80c6eb1656750010116eb074ed8ad5de289195",
+      "fixture_sha256": "fd79a03030b445b12f16072f6508e984aa38518a39411b78cab7b67709718ca3",
+      "completed_on": [
+        0
+      ]
+    },
+    {
+      "kernel": "vvadd",
+      "scale": 1,
+      "seed": 503,
+      "policy": "equal",
+      "measured_cycles": 2049,
+      "calibration_s131_cycles": {
+        "Big": 23653,
+        "Little": 25398
+      },
+      "weights": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "verified_words": 300,
+      "exe_sha256": "76ac24f3263391190d387a56bb80c6eb1656750010116eb074ed8ad5de289195",
+      "fixture_sha256": "1529aada2bfd6296c53c3ad3016158e516a304635b34dd943dfe169f30b8e99f",
+      "completed_on": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "kernel": "vvadd",
+      "scale": 1,
+      "seed": 503,
+      "policy": "proportional",
+      "measured_cycles": 2046,
+      "calibration_s131_cycles": {
+        "Big": 23653,
+        "Little": 25398
+      },
+      "weights": [
+        1074,
+        1000,
+        1000,
+        1000,
+        1000
+      ],
+      "verified_words": 300,
+      "exe_sha256": "76ac24f3263391190d387a56bb80c6eb1656750010116eb074ed8ad5de289195",
+      "fixture_sha256": "c940f3a64878d9600903bff486f6c1fbb0ac2514ca4318132350120bda447751",
+      "completed_on": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "kernel": "vvadd",
+      "scale": 1,
+      "seed": 503,
+      "policy": "cyclic-blocks",
+      "measured_cycles": 3516,
+      "calibration_s131_cycles": {
+        "Big": 23653,
+        "Little": 25398
+      },
+      "weights": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "verified_words": 300,
+      "exe_sha256": "76ac24f3263391190d387a56bb80c6eb1656750010116eb074ed8ad5de289195",
+      "fixture_sha256": "74efb6b69c203c4bd29289d93b5a704d141acef38af6c021d8f9773278406b3b",
+      "completed_on": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "kernel": "vvadd",
+      "scale": 1,
+      "seed": 503,
+      "policy": "runtime-blocks",
+      "measured_cycles": 3498,
+      "calibration_s131_cycles": {
+        "Big": 23653,
+        "Little": 25398
+      },
+      "weights": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "verified_words": 300,
+      "exe_sha256": "76ac24f3263391190d387a56bb80c6eb1656750010116eb074ed8ad5de289195",
+      "fixture_sha256": "74efb6b69c203c4bd29289d93b5a704d141acef38af6c021d8f9773278406b3b",
+      "completed_on": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        1,
+        4,
+        2,
+        3,
+        0,
+        1,
+        4,
+        2,
+        3,
+        0,
+        1,
+        4,
+        2,
+        3
+      ]
+    },
+    {
+      "kernel": "vvadd",
+      "scale": 1,
+      "seed": 503,
+      "policy": "weighted-blocks",
+      "measured_cycles": 3516,
+      "calibration_s131_cycles": {
+        "Big": 23653,
+        "Little": 25398
+      },
+      "weights": [
+        1074,
+        1000,
+        1000,
+        1000,
+        1000
+      ],
+      "verified_words": 300,
+      "exe_sha256": "76ac24f3263391190d387a56bb80c6eb1656750010116eb074ed8ad5de289195",
+      "fixture_sha256": "74efb6b69c203c4bd29289d93b5a704d141acef38af6c021d8f9773278406b3b",
+      "completed_on": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "kernel": "vvadd",
+      "scale": 1,
+      "seed": 503,
+      "policy": "serial-little",
+      "measured_cycles": 6610,
+      "calibration_s131_cycles": {
+        "Big": 23653,
+        "Little": 25398
+      },
+      "weights": [
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "verified_words": 300,
+      "exe_sha256": "76ac24f3263391190d387a56bb80c6eb1656750010116eb074ed8ad5de289195",
+      "fixture_sha256": "fd79a03030b445b12f16072f6508e984aa38518a39411b78cab7b67709718ca3",
+      "completed_on": [
+        1
+      ]
+    },
+    {
+      "kernel": "vvadd",
+      "scale": 4,
+      "seed": 0,
+      "policy": "serial-big",
+      "measured_cycles": 23653,
+      "calibration_s131_cycles": {
+        "Big": 23653,
+        "Little": 25398
+      },
+      "weights": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "verified_words": 1200,
+      "exe_sha256": "76ac24f3263391190d387a56bb80c6eb1656750010116eb074ed8ad5de289195",
+      "fixture_sha256": "a71cdf9103a831c23c117c68978572b47194ecda46f66c56e5e7754c1c106cd6",
+      "completed_on": [
+        0
+      ]
+    },
+    {
+      "kernel": "vvadd",
+      "scale": 4,
+      "seed": 0,
+      "policy": "equal",
+      "measured_cycles": 5862,
+      "calibration_s131_cycles": {
+        "Big": 23653,
+        "Little": 25398
+      },
+      "weights": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "verified_words": 1200,
+      "exe_sha256": "76ac24f3263391190d387a56bb80c6eb1656750010116eb074ed8ad5de289195",
+      "fixture_sha256": "3d6dfc2fbbabb48c267fda310ef61cf20920c8cdb5705839a0bf679c70258d87",
+      "completed_on": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "kernel": "vvadd",
+      "scale": 4,
+      "seed": 0,
+      "policy": "proportional",
+      "measured_cycles": 5822,
+      "calibration_s131_cycles": {
+        "Big": 23653,
+        "Little": 25398
+      },
+      "weights": [
+        1074,
+        1000,
+        1000,
+        1000,
+        1000
+      ],
+      "verified_words": 1200,
+      "exe_sha256": "76ac24f3263391190d387a56bb80c6eb1656750010116eb074ed8ad5de289195",
+      "fixture_sha256": "7f33858e19b710b2797243763e15d072fdf3c7b48b520b921d15f6e3ac8c2b03",
+      "completed_on": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "kernel": "vvadd",
+      "scale": 4,
+      "seed": 0,
+      "policy": "cyclic-blocks",
+      "measured_cycles": 7233,
+      "calibration_s131_cycles": {
+        "Big": 23653,
+        "Little": 25398
+      },
+      "weights": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "verified_words": 1200,
+      "exe_sha256": "76ac24f3263391190d387a56bb80c6eb1656750010116eb074ed8ad5de289195",
+      "fixture_sha256": "62d7935d63f8c0991baaf9263babdde7279c14d02d7458c277e7ebbb55ab281c",
+      "completed_on": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "kernel": "vvadd",
+      "scale": 4,
+      "seed": 0,
+      "policy": "runtime-blocks",
+      "measured_cycles": 7269,
+      "calibration_s131_cycles": {
+        "Big": 23653,
+        "Little": 25398
+      },
+      "weights": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "verified_words": 1200,
+      "exe_sha256": "76ac24f3263391190d387a56bb80c6eb1656750010116eb074ed8ad5de289195",
+      "fixture_sha256": "62d7935d63f8c0991baaf9263babdde7279c14d02d7458c277e7ebbb55ab281c",
+      "completed_on": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        1,
+        2,
+        4,
+        3,
+        0,
+        1,
+        2,
+        4,
+        3
+      ]
+    },
+    {
+      "kernel": "vvadd",
+      "scale": 4,
+      "seed": 0,
+      "policy": "weighted-blocks",
+      "measured_cycles": 7233,
+      "calibration_s131_cycles": {
+        "Big": 23653,
+        "Little": 25398
+      },
+      "weights": [
+        1074,
+        1000,
+        1000,
+        1000,
+        1000
+      ],
+      "verified_words": 1200,
+      "exe_sha256": "76ac24f3263391190d387a56bb80c6eb1656750010116eb074ed8ad5de289195",
+      "fixture_sha256": "62d7935d63f8c0991baaf9263babdde7279c14d02d7458c277e7ebbb55ab281c",
+      "completed_on": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "kernel": "vvadd",
+      "scale": 4,
+      "seed": 0,
+      "policy": "serial-little",
+      "measured_cycles": 25398,
+      "calibration_s131_cycles": {
+        "Big": 23653,
+        "Little": 25398
+      },
+      "weights": [
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "verified_words": 1200,
+      "exe_sha256": "76ac24f3263391190d387a56bb80c6eb1656750010116eb074ed8ad5de289195",
+      "fixture_sha256": "a71cdf9103a831c23c117c68978572b47194ecda46f66c56e5e7754c1c106cd6",
+      "completed_on": [
+        1
+      ]
+    },
+    {
+      "kernel": "vvadd",
+      "scale": 4,
+      "seed": 503,
+      "policy": "serial-big",
+      "measured_cycles": 23653,
+      "calibration_s131_cycles": {
+        "Big": 23653,
+        "Little": 25398
+      },
+      "weights": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "verified_words": 1200,
+      "exe_sha256": "76ac24f3263391190d387a56bb80c6eb1656750010116eb074ed8ad5de289195",
+      "fixture_sha256": "dc9a1262d7039372f95d2749cc94dcee4640e8c63b1d60ec88dcfe5cb235a040",
+      "completed_on": [
+        0
+      ]
+    },
+    {
+      "kernel": "vvadd",
+      "scale": 4,
+      "seed": 503,
+      "policy": "equal",
+      "measured_cycles": 5862,
+      "calibration_s131_cycles": {
+        "Big": 23653,
+        "Little": 25398
+      },
+      "weights": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "verified_words": 1200,
+      "exe_sha256": "76ac24f3263391190d387a56bb80c6eb1656750010116eb074ed8ad5de289195",
+      "fixture_sha256": "e0ac93f40162e4684fc8a43a6f1b8cf82d9f59eb727fae9fff8b4c0515d0d996",
+      "completed_on": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "kernel": "vvadd",
+      "scale": 4,
+      "seed": 503,
+      "policy": "proportional",
+      "measured_cycles": 5822,
+      "calibration_s131_cycles": {
+        "Big": 23653,
+        "Little": 25398
+      },
+      "weights": [
+        1074,
+        1000,
+        1000,
+        1000,
+        1000
+      ],
+      "verified_words": 1200,
+      "exe_sha256": "76ac24f3263391190d387a56bb80c6eb1656750010116eb074ed8ad5de289195",
+      "fixture_sha256": "c1b16498b0cdb74eb63b5ad86c26e4ebb7d83fde59f326cfd66db7bf1beca741",
+      "completed_on": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "kernel": "vvadd",
+      "scale": 4,
+      "seed": 503,
+      "policy": "cyclic-blocks",
+      "measured_cycles": 7233,
+      "calibration_s131_cycles": {
+        "Big": 23653,
+        "Little": 25398
+      },
+      "weights": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "verified_words": 1200,
+      "exe_sha256": "76ac24f3263391190d387a56bb80c6eb1656750010116eb074ed8ad5de289195",
+      "fixture_sha256": "65616df86e656bb7010e6669dd0c13f29246b32df684884a6198a8cd311a7e3c",
+      "completed_on": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "kernel": "vvadd",
+      "scale": 4,
+      "seed": 503,
+      "policy": "runtime-blocks",
+      "measured_cycles": 7269,
+      "calibration_s131_cycles": {
+        "Big": 23653,
+        "Little": 25398
+      },
+      "weights": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "verified_words": 1200,
+      "exe_sha256": "76ac24f3263391190d387a56bb80c6eb1656750010116eb074ed8ad5de289195",
+      "fixture_sha256": "65616df86e656bb7010e6669dd0c13f29246b32df684884a6198a8cd311a7e3c",
+      "completed_on": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        1,
+        2,
+        4,
+        3,
+        0,
+        1,
+        2,
+        4,
+        3
+      ]
+    },
+    {
+      "kernel": "vvadd",
+      "scale": 4,
+      "seed": 503,
+      "policy": "weighted-blocks",
+      "measured_cycles": 7233,
+      "calibration_s131_cycles": {
+        "Big": 23653,
+        "Little": 25398
+      },
+      "weights": [
+        1074,
+        1000,
+        1000,
+        1000,
+        1000
+      ],
+      "verified_words": 1200,
+      "exe_sha256": "76ac24f3263391190d387a56bb80c6eb1656750010116eb074ed8ad5de289195",
+      "fixture_sha256": "65616df86e656bb7010e6669dd0c13f29246b32df684884a6198a8cd311a7e3c",
+      "completed_on": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "kernel": "vvadd",
+      "scale": 4,
+      "seed": 503,
+      "policy": "serial-little",
+      "measured_cycles": 25398,
+      "calibration_s131_cycles": {
+        "Big": 23653,
+        "Little": 25398
+      },
+      "weights": [
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "verified_words": 1200,
+      "exe_sha256": "76ac24f3263391190d387a56bb80c6eb1656750010116eb074ed8ad5de289195",
+      "fixture_sha256": "dc9a1262d7039372f95d2749cc94dcee4640e8c63b1d60ec88dcfe5cb235a040",
+      "completed_on": [
+        1
+      ]
+    },
+    {
+      "kernel": "vvadd",
+      "scale": 16,
+      "seed": 0,
+      "policy": "serial-big",
+      "measured_cycles": 97095,
+      "calibration_s131_cycles": {
+        "Big": 23653,
+        "Little": 25398
+      },
+      "weights": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "verified_words": 4800,
+      "exe_sha256": "76ac24f3263391190d387a56bb80c6eb1656750010116eb074ed8ad5de289195",
+      "fixture_sha256": "f97e2480979be5b34a3f78ba3c710c17c827dd9c23ddf462c2be5ba86977ba31",
+      "completed_on": [
+        0
+      ]
+    },
+    {
+      "kernel": "vvadd",
+      "scale": 16,
+      "seed": 0,
+      "policy": "equal",
+      "measured_cycles": 21076,
+      "calibration_s131_cycles": {
+        "Big": 23653,
+        "Little": 25398
+      },
+      "weights": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "verified_words": 4800,
+      "exe_sha256": "76ac24f3263391190d387a56bb80c6eb1656750010116eb074ed8ad5de289195",
+      "fixture_sha256": "c3a135f84a2ba0aacc247021361d355e81ebef4810a55be157ae3a9077abb9cd",
+      "completed_on": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "kernel": "vvadd",
+      "scale": 16,
+      "seed": 0,
+      "policy": "proportional",
+      "measured_cycles": 20829,
+      "calibration_s131_cycles": {
+        "Big": 23653,
+        "Little": 25398
+      },
+      "weights": [
+        1074,
+        1000,
+        1000,
+        1000,
+        1000
+      ],
+      "verified_words": 4800,
+      "exe_sha256": "76ac24f3263391190d387a56bb80c6eb1656750010116eb074ed8ad5de289195",
+      "fixture_sha256": "f68c65bd79c668f3bedf46310d482b0621aad99799e1369f70816399889f1215",
+      "completed_on": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "kernel": "vvadd",
+      "scale": 16,
+      "seed": 0,
+      "policy": "cyclic-blocks",
+      "measured_cycles": 22650,
+      "calibration_s131_cycles": {
+        "Big": 23653,
+        "Little": 25398
+      },
+      "weights": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "verified_words": 4800,
+      "exe_sha256": "76ac24f3263391190d387a56bb80c6eb1656750010116eb074ed8ad5de289195",
+      "fixture_sha256": "16440b31cebf566f2d6fa1a59d431dc8021ff2dbe8e4f471215773ce59118dba",
+      "completed_on": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "kernel": "vvadd",
+      "scale": 16,
+      "seed": 0,
+      "policy": "runtime-blocks",
+      "measured_cycles": 22650,
+      "calibration_s131_cycles": {
+        "Big": 23653,
+        "Little": 25398
+      },
+      "weights": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "verified_words": 4800,
+      "exe_sha256": "76ac24f3263391190d387a56bb80c6eb1656750010116eb074ed8ad5de289195",
+      "fixture_sha256": "16440b31cebf566f2d6fa1a59d431dc8021ff2dbe8e4f471215773ce59118dba",
+      "completed_on": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "kernel": "vvadd",
+      "scale": 16,
+      "seed": 0,
+      "policy": "weighted-blocks",
+      "measured_cycles": 22650,
+      "calibration_s131_cycles": {
+        "Big": 23653,
+        "Little": 25398
+      },
+      "weights": [
+        1074,
+        1000,
+        1000,
+        1000,
+        1000
+      ],
+      "verified_words": 4800,
+      "exe_sha256": "76ac24f3263391190d387a56bb80c6eb1656750010116eb074ed8ad5de289195",
+      "fixture_sha256": "16440b31cebf566f2d6fa1a59d431dc8021ff2dbe8e4f471215773ce59118dba",
+      "completed_on": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "kernel": "vvadd",
+      "scale": 16,
+      "seed": 0,
+      "policy": "serial-little",
+      "measured_cycles": 100548,
+      "calibration_s131_cycles": {
+        "Big": 23653,
+        "Little": 25398
+      },
+      "weights": [
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "verified_words": 4800,
+      "exe_sha256": "76ac24f3263391190d387a56bb80c6eb1656750010116eb074ed8ad5de289195",
+      "fixture_sha256": "f97e2480979be5b34a3f78ba3c710c17c827dd9c23ddf462c2be5ba86977ba31",
+      "completed_on": [
+        1
+      ]
+    },
+    {
+      "kernel": "vvadd",
+      "scale": 16,
+      "seed": 503,
+      "policy": "serial-big",
+      "measured_cycles": 97095,
+      "calibration_s131_cycles": {
+        "Big": 23653,
+        "Little": 25398
+      },
+      "weights": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "verified_words": 4800,
+      "exe_sha256": "76ac24f3263391190d387a56bb80c6eb1656750010116eb074ed8ad5de289195",
+      "fixture_sha256": "ac04c8826dbf26ad5e77a0e335a3601b77eb0494b645dda7e0b02478ab2e6687",
+      "completed_on": [
+        0
+      ]
+    },
+    {
+      "kernel": "vvadd",
+      "scale": 16,
+      "seed": 503,
+      "policy": "equal",
+      "measured_cycles": 21076,
+      "calibration_s131_cycles": {
+        "Big": 23653,
+        "Little": 25398
+      },
+      "weights": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "verified_words": 4800,
+      "exe_sha256": "76ac24f3263391190d387a56bb80c6eb1656750010116eb074ed8ad5de289195",
+      "fixture_sha256": "71debffced0705c664400468acef7f63161e4d9d65de4497b3c970caa5443eb1",
+      "completed_on": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "kernel": "vvadd",
+      "scale": 16,
+      "seed": 503,
+      "policy": "proportional",
+      "measured_cycles": 20829,
+      "calibration_s131_cycles": {
+        "Big": 23653,
+        "Little": 25398
+      },
+      "weights": [
+        1074,
+        1000,
+        1000,
+        1000,
+        1000
+      ],
+      "verified_words": 4800,
+      "exe_sha256": "76ac24f3263391190d387a56bb80c6eb1656750010116eb074ed8ad5de289195",
+      "fixture_sha256": "bdb384fb130804cb7889af76af9efacf75491af8e89754d94d5b93c695a97daf",
+      "completed_on": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "kernel": "vvadd",
+      "scale": 16,
+      "seed": 503,
+      "policy": "cyclic-blocks",
+      "measured_cycles": 22650,
+      "calibration_s131_cycles": {
+        "Big": 23653,
+        "Little": 25398
+      },
+      "weights": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "verified_words": 4800,
+      "exe_sha256": "76ac24f3263391190d387a56bb80c6eb1656750010116eb074ed8ad5de289195",
+      "fixture_sha256": "e474b5afa61ebe01b05259a4fa00075d6516a81e0b5295e2fd90e4fbc1a7affa",
+      "completed_on": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "kernel": "vvadd",
+      "scale": 16,
+      "seed": 503,
+      "policy": "runtime-blocks",
+      "measured_cycles": 22650,
+      "calibration_s131_cycles": {
+        "Big": 23653,
+        "Little": 25398
+      },
+      "weights": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "verified_words": 4800,
+      "exe_sha256": "76ac24f3263391190d387a56bb80c6eb1656750010116eb074ed8ad5de289195",
+      "fixture_sha256": "e474b5afa61ebe01b05259a4fa00075d6516a81e0b5295e2fd90e4fbc1a7affa",
+      "completed_on": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "kernel": "vvadd",
+      "scale": 16,
+      "seed": 503,
+      "policy": "weighted-blocks",
+      "measured_cycles": 22650,
+      "calibration_s131_cycles": {
+        "Big": 23653,
+        "Little": 25398
+      },
+      "weights": [
+        1074,
+        1000,
+        1000,
+        1000,
+        1000
+      ],
+      "verified_words": 4800,
+      "exe_sha256": "76ac24f3263391190d387a56bb80c6eb1656750010116eb074ed8ad5de289195",
+      "fixture_sha256": "e474b5afa61ebe01b05259a4fa00075d6516a81e0b5295e2fd90e4fbc1a7affa",
+      "completed_on": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "kernel": "vvadd",
+      "scale": 16,
+      "seed": 503,
+      "policy": "serial-little",
+      "measured_cycles": 100548,
+      "calibration_s131_cycles": {
+        "Big": 23653,
+        "Little": 25398
+      },
+      "weights": [
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "verified_words": 4800,
+      "exe_sha256": "76ac24f3263391190d387a56bb80c6eb1656750010116eb074ed8ad5de289195",
+      "fixture_sha256": "ac04c8826dbf26ad5e77a0e335a3601b77eb0494b645dda7e0b02478ab2e6687",
+      "completed_on": [
+        1
+      ]
+    },
+    {
+      "kernel": "median",
+      "scale": 1,
+      "seed": 0,
+      "policy": "serial-big",
+      "measured_cycles": 8658,
+      "calibration_s131_cycles": {
+        "Big": 33906,
+        "Little": 40160
+      },
+      "weights": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "verified_words": 400,
+      "exe_sha256": "76ac24f3263391190d387a56bb80c6eb1656750010116eb074ed8ad5de289195",
+      "fixture_sha256": "167f43d741784377061ba0f6615ace49d327af8c8980afb81b71d300b01daf15",
+      "completed_on": [
+        0
+      ]
+    },
+    {
+      "kernel": "median",
+      "scale": 1,
+      "seed": 0,
+      "policy": "equal",
+      "measured_cycles": 2832,
+      "calibration_s131_cycles": {
+        "Big": 33906,
+        "Little": 40160
+      },
+      "weights": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "verified_words": 400,
+      "exe_sha256": "76ac24f3263391190d387a56bb80c6eb1656750010116eb074ed8ad5de289195",
+      "fixture_sha256": "38c2535f1fa971929f976070152546dd2fd0b1e971bbfa4ce366ae53e637122d",
+      "completed_on": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "kernel": "median",
+      "scale": 1,
+      "seed": 0,
+      "policy": "proportional",
+      "measured_cycles": 2774,
+      "calibration_s131_cycles": {
+        "Big": 33906,
+        "Little": 40160
+      },
+      "weights": [
+        1184,
+        1000,
+        1000,
+        1000,
+        1000
+      ],
+      "verified_words": 400,
+      "exe_sha256": "76ac24f3263391190d387a56bb80c6eb1656750010116eb074ed8ad5de289195",
+      "fixture_sha256": "446b99a96f305334c415ab3dfd0e01beea7af25dacc0644c89b9c205298e0993",
+      "completed_on": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "kernel": "median",
+      "scale": 1,
+      "seed": 0,
+      "policy": "cyclic-blocks",
+      "measured_cycles": 4483,
+      "calibration_s131_cycles": {
+        "Big": 33906,
+        "Little": 40160
+      },
+      "weights": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "verified_words": 400,
+      "exe_sha256": "76ac24f3263391190d387a56bb80c6eb1656750010116eb074ed8ad5de289195",
+      "fixture_sha256": "43bbc866851cae49ee0b9e9dd500a59bd3e4f270252dc86316f41559f25eda52",
+      "completed_on": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "kernel": "median",
+      "scale": 1,
+      "seed": 0,
+      "policy": "runtime-blocks",
+      "measured_cycles": 4483,
+      "calibration_s131_cycles": {
+        "Big": 33906,
+        "Little": 40160
+      },
+      "weights": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "verified_words": 400,
+      "exe_sha256": "76ac24f3263391190d387a56bb80c6eb1656750010116eb074ed8ad5de289195",
+      "fixture_sha256": "43bbc866851cae49ee0b9e9dd500a59bd3e4f270252dc86316f41559f25eda52",
+      "completed_on": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "kernel": "median",
+      "scale": 1,
+      "seed": 0,
+      "policy": "weighted-blocks",
+      "measured_cycles": 4483,
+      "calibration_s131_cycles": {
+        "Big": 33906,
+        "Little": 40160
+      },
+      "weights": [
+        1184,
+        1000,
+        1000,
+        1000,
+        1000
+      ],
+      "verified_words": 400,
+      "exe_sha256": "76ac24f3263391190d387a56bb80c6eb1656750010116eb074ed8ad5de289195",
+      "fixture_sha256": "43bbc866851cae49ee0b9e9dd500a59bd3e4f270252dc86316f41559f25eda52",
+      "completed_on": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "kernel": "median",
+      "scale": 1,
+      "seed": 0,
+      "policy": "serial-little",
+      "measured_cycles": 10326,
+      "calibration_s131_cycles": {
+        "Big": 33906,
+        "Little": 40160
+      },
+      "weights": [
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "verified_words": 400,
+      "exe_sha256": "76ac24f3263391190d387a56bb80c6eb1656750010116eb074ed8ad5de289195",
+      "fixture_sha256": "167f43d741784377061ba0f6615ace49d327af8c8980afb81b71d300b01daf15",
+      "completed_on": [
+        1
+      ]
+    },
+    {
+      "kernel": "median",
+      "scale": 1,
+      "seed": 503,
+      "policy": "serial-big",
+      "measured_cycles": 8768,
+      "calibration_s131_cycles": {
+        "Big": 33906,
+        "Little": 40160
+      },
+      "weights": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "verified_words": 400,
+      "exe_sha256": "76ac24f3263391190d387a56bb80c6eb1656750010116eb074ed8ad5de289195",
+      "fixture_sha256": "9df7d224df787da886e22d5c58b878d9ec0702d067a1099152a2c03b7274adf4",
+      "completed_on": [
+        0
+      ]
+    },
+    {
+      "kernel": "median",
+      "scale": 1,
+      "seed": 503,
+      "policy": "equal",
+      "measured_cycles": 2842,
+      "calibration_s131_cycles": {
+        "Big": 33906,
+        "Little": 40160
+      },
+      "weights": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "verified_words": 400,
+      "exe_sha256": "76ac24f3263391190d387a56bb80c6eb1656750010116eb074ed8ad5de289195",
+      "fixture_sha256": "ee5b6f6796acb98bec13ed0d7a74430c213ced37c6233495652807085eb871f4",
+      "completed_on": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "kernel": "median",
+      "scale": 1,
+      "seed": 503,
+      "policy": "proportional",
+      "measured_cycles": 2756,
+      "calibration_s131_cycles": {
+        "Big": 33906,
+        "Little": 40160
+      },
+      "weights": [
+        1184,
+        1000,
+        1000,
+        1000,
+        1000
+      ],
+      "verified_words": 400,
+      "exe_sha256": "76ac24f3263391190d387a56bb80c6eb1656750010116eb074ed8ad5de289195",
+      "fixture_sha256": "a5f08717ff0e2b274075a4a802f2a6ce1cbeb290f7f2e5baa1552caf27bc2322",
+      "completed_on": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "kernel": "median",
+      "scale": 1,
+      "seed": 503,
+      "policy": "cyclic-blocks",
+      "measured_cycles": 4517,
+      "calibration_s131_cycles": {
+        "Big": 33906,
+        "Little": 40160
+      },
+      "weights": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "verified_words": 400,
+      "exe_sha256": "76ac24f3263391190d387a56bb80c6eb1656750010116eb074ed8ad5de289195",
+      "fixture_sha256": "57e648a14d1064db5dd5adabc3254cb1e2908a0af5a1570be86a00355e3eab54",
+      "completed_on": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "kernel": "median",
+      "scale": 1,
+      "seed": 503,
+      "policy": "runtime-blocks",
+      "measured_cycles": 4474,
+      "calibration_s131_cycles": {
+        "Big": 33906,
+        "Little": 40160
+      },
+      "weights": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "verified_words": 400,
+      "exe_sha256": "76ac24f3263391190d387a56bb80c6eb1656750010116eb074ed8ad5de289195",
+      "fixture_sha256": "57e648a14d1064db5dd5adabc3254cb1e2908a0af5a1570be86a00355e3eab54",
+      "completed_on": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        1,
+        3,
+        2,
+        4,
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        1,
+        3,
+        2,
+        4
+      ]
+    },
+    {
+      "kernel": "median",
+      "scale": 1,
+      "seed": 503,
+      "policy": "weighted-blocks",
+      "measured_cycles": 4517,
+      "calibration_s131_cycles": {
+        "Big": 33906,
+        "Little": 40160
+      },
+      "weights": [
+        1184,
+        1000,
+        1000,
+        1000,
+        1000
+      ],
+      "verified_words": 400,
+      "exe_sha256": "76ac24f3263391190d387a56bb80c6eb1656750010116eb074ed8ad5de289195",
+      "fixture_sha256": "57e648a14d1064db5dd5adabc3254cb1e2908a0af5a1570be86a00355e3eab54",
+      "completed_on": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "kernel": "median",
+      "scale": 1,
+      "seed": 503,
+      "policy": "serial-little",
+      "measured_cycles": 10316,
+      "calibration_s131_cycles": {
+        "Big": 33906,
+        "Little": 40160
+      },
+      "weights": [
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "verified_words": 400,
+      "exe_sha256": "76ac24f3263391190d387a56bb80c6eb1656750010116eb074ed8ad5de289195",
+      "fixture_sha256": "9df7d224df787da886e22d5c58b878d9ec0702d067a1099152a2c03b7274adf4",
+      "completed_on": [
+        1
+      ]
+    },
+    {
+      "kernel": "median",
+      "scale": 4,
+      "seed": 0,
+      "policy": "serial-big",
+      "measured_cycles": 33938,
+      "calibration_s131_cycles": {
+        "Big": 33906,
+        "Little": 40160
+      },
+      "weights": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "verified_words": 1600,
+      "exe_sha256": "76ac24f3263391190d387a56bb80c6eb1656750010116eb074ed8ad5de289195",
+      "fixture_sha256": "88254b59760c601f84c544523bebe8809f45fb98f8620d9e6487ad6b980b35b2",
+      "completed_on": [
+        0
+      ]
+    },
+    {
+      "kernel": "median",
+      "scale": 4,
+      "seed": 0,
+      "policy": "equal",
+      "measured_cycles": 8903,
+      "calibration_s131_cycles": {
+        "Big": 33906,
+        "Little": 40160
+      },
+      "weights": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "verified_words": 1600,
+      "exe_sha256": "76ac24f3263391190d387a56bb80c6eb1656750010116eb074ed8ad5de289195",
+      "fixture_sha256": "cfc29084013a063579fc639b8db49604bf3e045700fff5d74dd180c6d9b4b407",
+      "completed_on": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "kernel": "median",
+      "scale": 4,
+      "seed": 0,
+      "policy": "proportional",
+      "measured_cycles": 8602,
+      "calibration_s131_cycles": {
+        "Big": 33906,
+        "Little": 40160
+      },
+      "weights": [
+        1184,
+        1000,
+        1000,
+        1000,
+        1000
+      ],
+      "verified_words": 1600,
+      "exe_sha256": "76ac24f3263391190d387a56bb80c6eb1656750010116eb074ed8ad5de289195",
+      "fixture_sha256": "34a279b87eb75f41830dd4f49f7bad493d442790c62581a7e38633381d3207e4",
+      "completed_on": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "kernel": "median",
+      "scale": 4,
+      "seed": 0,
+      "policy": "cyclic-blocks",
+      "measured_cycles": 10296,
+      "calibration_s131_cycles": {
+        "Big": 33906,
+        "Little": 40160
+      },
+      "weights": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "verified_words": 1600,
+      "exe_sha256": "76ac24f3263391190d387a56bb80c6eb1656750010116eb074ed8ad5de289195",
+      "fixture_sha256": "e0edf7fc6125a8c0bb004960d791a5a6f861910424622ffd5f73c501842f27c3",
+      "completed_on": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "kernel": "median",
+      "scale": 4,
+      "seed": 0,
+      "policy": "runtime-blocks",
+      "measured_cycles": 10266,
+      "calibration_s131_cycles": {
+        "Big": 33906,
+        "Little": 40160
+      },
+      "weights": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "verified_words": 1600,
+      "exe_sha256": "76ac24f3263391190d387a56bb80c6eb1656750010116eb074ed8ad5de289195",
+      "fixture_sha256": "e0edf7fc6125a8c0bb004960d791a5a6f861910424622ffd5f73c501842f27c3",
+      "completed_on": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        1,
+        4,
+        2,
+        3,
+        0,
+        1,
+        3,
+        4,
+        2,
+        0,
+        1,
+        3,
+        2,
+        4
+      ]
+    },
+    {
+      "kernel": "median",
+      "scale": 4,
+      "seed": 0,
+      "policy": "weighted-blocks",
+      "measured_cycles": 10296,
+      "calibration_s131_cycles": {
+        "Big": 33906,
+        "Little": 40160
+      },
+      "weights": [
+        1184,
+        1000,
+        1000,
+        1000,
+        1000
+      ],
+      "verified_words": 1600,
+      "exe_sha256": "76ac24f3263391190d387a56bb80c6eb1656750010116eb074ed8ad5de289195",
+      "fixture_sha256": "e0edf7fc6125a8c0bb004960d791a5a6f861910424622ffd5f73c501842f27c3",
+      "completed_on": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "kernel": "median",
+      "scale": 4,
+      "seed": 0,
+      "policy": "serial-little",
+      "measured_cycles": 39943,
+      "calibration_s131_cycles": {
+        "Big": 33906,
+        "Little": 40160
+      },
+      "weights": [
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "verified_words": 1600,
+      "exe_sha256": "76ac24f3263391190d387a56bb80c6eb1656750010116eb074ed8ad5de289195",
+      "fixture_sha256": "88254b59760c601f84c544523bebe8809f45fb98f8620d9e6487ad6b980b35b2",
+      "completed_on": [
+        1
+      ]
+    },
+    {
+      "kernel": "median",
+      "scale": 4,
+      "seed": 503,
+      "policy": "serial-big",
+      "measured_cycles": 34110,
+      "calibration_s131_cycles": {
+        "Big": 33906,
+        "Little": 40160
+      },
+      "weights": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "verified_words": 1600,
+      "exe_sha256": "76ac24f3263391190d387a56bb80c6eb1656750010116eb074ed8ad5de289195",
+      "fixture_sha256": "1c09a85eebd18c2b857325d0a78b70a54d109cfef550e7dc58458baf9ed83e78",
+      "completed_on": [
+        0
+      ]
+    },
+    {
+      "kernel": "median",
+      "scale": 4,
+      "seed": 503,
+      "policy": "equal",
+      "measured_cycles": 8913,
+      "calibration_s131_cycles": {
+        "Big": 33906,
+        "Little": 40160
+      },
+      "weights": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "verified_words": 1600,
+      "exe_sha256": "76ac24f3263391190d387a56bb80c6eb1656750010116eb074ed8ad5de289195",
+      "fixture_sha256": "3f4f9da489c6dd82b77fca8eeb6ccd6326b156e40036e5aa71431222df972b1a",
+      "completed_on": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "kernel": "median",
+      "scale": 4,
+      "seed": 503,
+      "policy": "proportional",
+      "measured_cycles": 8544,
+      "calibration_s131_cycles": {
+        "Big": 33906,
+        "Little": 40160
+      },
+      "weights": [
+        1184,
+        1000,
+        1000,
+        1000,
+        1000
+      ],
+      "verified_words": 1600,
+      "exe_sha256": "76ac24f3263391190d387a56bb80c6eb1656750010116eb074ed8ad5de289195",
+      "fixture_sha256": "73a4af591430ecb76d07d2415c2ee0ad408717b79257d5affa55fdd28b1d8a4e",
+      "completed_on": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "kernel": "median",
+      "scale": 4,
+      "seed": 503,
+      "policy": "cyclic-blocks",
+      "measured_cycles": 10310,
+      "calibration_s131_cycles": {
+        "Big": 33906,
+        "Little": 40160
+      },
+      "weights": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "verified_words": 1600,
+      "exe_sha256": "76ac24f3263391190d387a56bb80c6eb1656750010116eb074ed8ad5de289195",
+      "fixture_sha256": "59089f814b7951b02b6b4d8ecea09cbf3db07be832cb5035f28bd14badf6ac6d",
+      "completed_on": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "kernel": "median",
+      "scale": 4,
+      "seed": 503,
+      "policy": "runtime-blocks",
+      "measured_cycles": 10310,
+      "calibration_s131_cycles": {
+        "Big": 33906,
+        "Little": 40160
+      },
+      "weights": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "verified_words": 1600,
+      "exe_sha256": "76ac24f3263391190d387a56bb80c6eb1656750010116eb074ed8ad5de289195",
+      "fixture_sha256": "59089f814b7951b02b6b4d8ecea09cbf3db07be832cb5035f28bd14badf6ac6d",
+      "completed_on": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "kernel": "median",
+      "scale": 4,
+      "seed": 503,
+      "policy": "weighted-blocks",
+      "measured_cycles": 10310,
+      "calibration_s131_cycles": {
+        "Big": 33906,
+        "Little": 40160
+      },
+      "weights": [
+        1184,
+        1000,
+        1000,
+        1000,
+        1000
+      ],
+      "verified_words": 1600,
+      "exe_sha256": "76ac24f3263391190d387a56bb80c6eb1656750010116eb074ed8ad5de289195",
+      "fixture_sha256": "59089f814b7951b02b6b4d8ecea09cbf3db07be832cb5035f28bd14badf6ac6d",
+      "completed_on": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "kernel": "median",
+      "scale": 4,
+      "seed": 503,
+      "policy": "serial-little",
+      "measured_cycles": 40020,
+      "calibration_s131_cycles": {
+        "Big": 33906,
+        "Little": 40160
+      },
+      "weights": [
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "verified_words": 1600,
+      "exe_sha256": "76ac24f3263391190d387a56bb80c6eb1656750010116eb074ed8ad5de289195",
+      "fixture_sha256": "1c09a85eebd18c2b857325d0a78b70a54d109cfef550e7dc58458baf9ed83e78",
+      "completed_on": [
+        1
+      ]
+    },
+    {
+      "kernel": "median",
+      "scale": 16,
+      "seed": 0,
+      "policy": "serial-big",
+      "measured_cycles": 135232,
+      "calibration_s131_cycles": {
+        "Big": 33906,
+        "Little": 40160
+      },
+      "weights": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "verified_words": 6400,
+      "exe_sha256": "76ac24f3263391190d387a56bb80c6eb1656750010116eb074ed8ad5de289195",
+      "fixture_sha256": "7edd4d8f5e0e5ef37c7d9d0859e7cc1d444f9c50eb4a056713fd84d9e7d81549",
+      "completed_on": [
+        0
+      ]
+    },
+    {
+      "kernel": "median",
+      "scale": 16,
+      "seed": 0,
+      "policy": "equal",
+      "measured_cycles": 32798,
+      "calibration_s131_cycles": {
+        "Big": 33906,
+        "Little": 40160
+      },
+      "weights": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "verified_words": 6400,
+      "exe_sha256": "76ac24f3263391190d387a56bb80c6eb1656750010116eb074ed8ad5de289195",
+      "fixture_sha256": "acdd274cad9415f8bae6d61c2a8393c5d9860241229d25487f4b3ba77a86bb1c",
+      "completed_on": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "kernel": "median",
+      "scale": 16,
+      "seed": 0,
+      "policy": "proportional",
+      "measured_cycles": 31625,
+      "calibration_s131_cycles": {
+        "Big": 33906,
+        "Little": 40160
+      },
+      "weights": [
+        1184,
+        1000,
+        1000,
+        1000,
+        1000
+      ],
+      "verified_words": 6400,
+      "exe_sha256": "76ac24f3263391190d387a56bb80c6eb1656750010116eb074ed8ad5de289195",
+      "fixture_sha256": "d5396531b15a90715c8d6e5814dd6f87f474d55a177000f8d8eea269adf33a26",
+      "completed_on": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "kernel": "median",
+      "scale": 16,
+      "seed": 0,
+      "policy": "cyclic-blocks",
+      "measured_cycles": 34190,
+      "calibration_s131_cycles": {
+        "Big": 33906,
+        "Little": 40160
+      },
+      "weights": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "verified_words": 6400,
+      "exe_sha256": "76ac24f3263391190d387a56bb80c6eb1656750010116eb074ed8ad5de289195",
+      "fixture_sha256": "f09d310ce05a87fc39ccdb9e7fc4dc90c83908add50f5c68b9e0e031282c5274",
+      "completed_on": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "kernel": "median",
+      "scale": 16,
+      "seed": 0,
+      "policy": "runtime-blocks",
+      "measured_cycles": 34172,
+      "calibration_s131_cycles": {
+        "Big": 33906,
+        "Little": 40160
+      },
+      "weights": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "verified_words": 6400,
+      "exe_sha256": "76ac24f3263391190d387a56bb80c6eb1656750010116eb074ed8ad5de289195",
+      "fixture_sha256": "f09d310ce05a87fc39ccdb9e7fc4dc90c83908add50f5c68b9e0e031282c5274",
+      "completed_on": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        1,
+        2,
+        4,
+        3
+      ]
+    },
+    {
+      "kernel": "median",
+      "scale": 16,
+      "seed": 0,
+      "policy": "weighted-blocks",
+      "measured_cycles": 34190,
+      "calibration_s131_cycles": {
+        "Big": 33906,
+        "Little": 40160
+      },
+      "weights": [
+        1184,
+        1000,
+        1000,
+        1000,
+        1000
+      ],
+      "verified_words": 6400,
+      "exe_sha256": "76ac24f3263391190d387a56bb80c6eb1656750010116eb074ed8ad5de289195",
+      "fixture_sha256": "f09d310ce05a87fc39ccdb9e7fc4dc90c83908add50f5c68b9e0e031282c5274",
+      "completed_on": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "kernel": "median",
+      "scale": 16,
+      "seed": 0,
+      "policy": "serial-little",
+      "measured_cycles": 158659,
+      "calibration_s131_cycles": {
+        "Big": 33906,
+        "Little": 40160
+      },
+      "weights": [
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "verified_words": 6400,
+      "exe_sha256": "76ac24f3263391190d387a56bb80c6eb1656750010116eb074ed8ad5de289195",
+      "fixture_sha256": "7edd4d8f5e0e5ef37c7d9d0859e7cc1d444f9c50eb4a056713fd84d9e7d81549",
+      "completed_on": [
+        1
+      ]
+    },
+    {
+      "kernel": "median",
+      "scale": 16,
+      "seed": 503,
+      "policy": "serial-big",
+      "measured_cycles": 135401,
+      "calibration_s131_cycles": {
+        "Big": 33906,
+        "Little": 40160
+      },
+      "weights": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "verified_words": 6400,
+      "exe_sha256": "76ac24f3263391190d387a56bb80c6eb1656750010116eb074ed8ad5de289195",
+      "fixture_sha256": "aff8142b3000066d5b43b5f410ecc4c633107d86c01513b4c2e8e46cf4400f69",
+      "completed_on": [
+        0
+      ]
+    },
+    {
+      "kernel": "median",
+      "scale": 16,
+      "seed": 503,
+      "policy": "equal",
+      "measured_cycles": 32803,
+      "calibration_s131_cycles": {
+        "Big": 33906,
+        "Little": 40160
+      },
+      "weights": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "verified_words": 6400,
+      "exe_sha256": "76ac24f3263391190d387a56bb80c6eb1656750010116eb074ed8ad5de289195",
+      "fixture_sha256": "fcddbf2ee0fedc2f74201dcafb6f11231dd62d13ad34ad3d5fe35e1e428c9ae8",
+      "completed_on": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "kernel": "median",
+      "scale": 16,
+      "seed": 503,
+      "policy": "proportional",
+      "measured_cycles": 31561,
+      "calibration_s131_cycles": {
+        "Big": 33906,
+        "Little": 40160
+      },
+      "weights": [
+        1184,
+        1000,
+        1000,
+        1000,
+        1000
+      ],
+      "verified_words": 6400,
+      "exe_sha256": "76ac24f3263391190d387a56bb80c6eb1656750010116eb074ed8ad5de289195",
+      "fixture_sha256": "46d176aa27f02ce5b190fd38842940731f901ead4ccab871415b0e024b107b51",
+      "completed_on": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "kernel": "median",
+      "scale": 16,
+      "seed": 503,
+      "policy": "cyclic-blocks",
+      "measured_cycles": 34316,
+      "calibration_s131_cycles": {
+        "Big": 33906,
+        "Little": 40160
+      },
+      "weights": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "verified_words": 6400,
+      "exe_sha256": "76ac24f3263391190d387a56bb80c6eb1656750010116eb074ed8ad5de289195",
+      "fixture_sha256": "b242d7354c6c6e0de93e6651231fc50afa8d03d21b4541ed0f210664b8101d10",
+      "completed_on": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "kernel": "median",
+      "scale": 16,
+      "seed": 503,
+      "policy": "runtime-blocks",
+      "measured_cycles": 34292,
+      "calibration_s131_cycles": {
+        "Big": 33906,
+        "Little": 40160
+      },
+      "weights": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "verified_words": 6400,
+      "exe_sha256": "76ac24f3263391190d387a56bb80c6eb1656750010116eb074ed8ad5de289195",
+      "fixture_sha256": "b242d7354c6c6e0de93e6651231fc50afa8d03d21b4541ed0f210664b8101d10",
+      "completed_on": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        1,
+        2,
+        4,
+        3,
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "kernel": "median",
+      "scale": 16,
+      "seed": 503,
+      "policy": "weighted-blocks",
+      "measured_cycles": 34316,
+      "calibration_s131_cycles": {
+        "Big": 33906,
+        "Little": 40160
+      },
+      "weights": [
+        1184,
+        1000,
+        1000,
+        1000,
+        1000
+      ],
+      "verified_words": 6400,
+      "exe_sha256": "76ac24f3263391190d387a56bb80c6eb1656750010116eb074ed8ad5de289195",
+      "fixture_sha256": "b242d7354c6c6e0de93e6651231fc50afa8d03d21b4541ed0f210664b8101d10",
+      "completed_on": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        1,
+        2,
+        3,
+        4,
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "kernel": "median",
+      "scale": 16,
+      "seed": 503,
+      "policy": "serial-little",
+      "measured_cycles": 158740,
+      "calibration_s131_cycles": {
+        "Big": 33906,
+        "Little": 40160
+      },
+      "weights": [
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "verified_words": 6400,
+      "exe_sha256": "76ac24f3263391190d387a56bb80c6eb1656750010116eb074ed8ad5de289195",
+      "fixture_sha256": "aff8142b3000066d5b43b5f410ecc4c633107d86c01513b4c2e8e46cf4400f69",
+      "completed_on": [
+        1
+      ]
+    }
+  ]
+}

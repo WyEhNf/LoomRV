@@ -1,0 +1,12 @@
+{
+  "exe_sha256": "b575f79f3835c0b63d65249e1588046f2e5a18c169cd662e7ab27775b0f8c31e",
+  "image_sha256": "2600ba94be3f76e45abdb5bc46055b9b6ceface1dcb1b770583bd9ce0465b22e",
+  "expected": 88,
+  "latency": 10,
+  "case": "correctness_basicopt1",
+  "profile": "LittleD256Q4",
+  "pass": true,
+  "cycles": 764148,
+  "elapsed_s": 5.08,
+  "log": "PASS cycles=764148 result=88 expected=88"
+}

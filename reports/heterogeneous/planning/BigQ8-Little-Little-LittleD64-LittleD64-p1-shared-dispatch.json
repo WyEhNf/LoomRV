@@ -1,0 +1,119 @@
+{
+  "definition": "Identical cold jobs on one active tile; other tiles parked. Subtract isolated service from consecutive observed result-to-result intervals. Includes restart and drain; excludes input and descriptor loading.",
+  "rows": [
+    {
+      "tile": 0,
+      "profile": "BigQ8",
+      "program": "vvadd",
+      "isolated_cold_cycles": 3725,
+      "completion_cycles": [
+        3725,
+        7456,
+        11187,
+        14918
+      ],
+      "extra_cycles_over_cold_service": [
+        6,
+        6,
+        6
+      ],
+      "source": "dispatch-four-0-vvadd.json",
+      "exe_sha256": "7a9a33a7429c6eb138232af4e2dfcc9476e0d13c3d904bf5713959868a45b445"
+    },
+    {
+      "tile": 0,
+      "profile": "BigQ8",
+      "program": "multiply",
+      "isolated_cold_cycles": 17507,
+      "completion_cycles": [
+        17507,
+        35020,
+        52533,
+        70046
+      ],
+      "extra_cycles_over_cold_service": [
+        6,
+        6,
+        6
+      ],
+      "source": "dispatch-four-0-multiply.json",
+      "exe_sha256": "7a9a33a7429c6eb138232af4e2dfcc9476e0d13c3d904bf5713959868a45b445"
+    },
+    {
+      "tile": 1,
+      "profile": "Little",
+      "program": "vvadd",
+      "isolated_cold_cycles": 9007,
+      "completion_cycles": [
+        9007,
+        18020,
+        27033,
+        36046
+      ],
+      "extra_cycles_over_cold_service": [
+        6,
+        6,
+        6
+      ],
+      "source": "dispatch-four-1-vvadd.json",
+      "exe_sha256": "7a9a33a7429c6eb138232af4e2dfcc9476e0d13c3d904bf5713959868a45b445"
+    },
+    {
+      "tile": 1,
+      "profile": "Little",
+      "program": "multiply",
+      "isolated_cold_cycles": 23982,
+      "completion_cycles": [
+        23982,
+        47970,
+        71958,
+        95946
+      ],
+      "extra_cycles_over_cold_service": [
+        6,
+        6,
+        6
+      ],
+      "source": "dispatch-four-1-multiply.json",
+      "exe_sha256": "7a9a33a7429c6eb138232af4e2dfcc9476e0d13c3d904bf5713959868a45b445"
+    },
+    {
+      "tile": 3,
+      "profile": "LittleD64",
+      "program": "vvadd",
+      "isolated_cold_cycles": 9089,
+      "completion_cycles": [
+        9089,
+        18184,
+        27279,
+        36374
+      ],
+      "extra_cycles_over_cold_service": [
+        6,
+        6,
+        6
+      ],
+      "source": "dispatch-four-3-vvadd.json",
+      "exe_sha256": "7a9a33a7429c6eb138232af4e2dfcc9476e0d13c3d904bf5713959868a45b445"
+    },
+    {
+      "tile": 3,
+      "profile": "LittleD64",
+      "program": "multiply",
+      "isolated_cold_cycles": 24333,
+      "completion_cycles": [
+        24333,
+        48672,
+        73011,
+        97350
+      ],
+      "extra_cycles_over_cold_service": [
+        6,
+        6,
+        6
+      ],
+      "source": "dispatch-four-3-multiply.json",
+      "exe_sha256": "7a9a33a7429c6eb138232af4e2dfcc9476e0d13c3d904bf5713959868a45b445"
+    }
+  ]
+}

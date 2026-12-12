@@ -1,0 +1,287 @@
+{
+  "reference": "Big-Big-p0-shared",
+  "reference_um2": 65875.470312,
+  "reference_netlist_sha256": "1641286325927e537ca6b3e9e1d2d936856af21ecce7b8f1fc153f7237564983",
+  "domain": "same fixed-hierarchy synthesis only; private caches and transistors are never shared between replicated tile instances; top-level shell is omitted from the candidate lower bound",
+  "mapped_tile_um2": {
+    "Big": 32777.9820959854,
+    "Little": 8519.63873700103,
+    "BigF2": 32489.268935987973,
+    "BigQ8": 32285.280155987683,
+    "LittleD64": 7873.753465000999,
+    "LittleD256": 9701.909365001238,
+    "LittleF8": 8309.276741000993,
+    "LittleQ4": 8566.746717001008,
+    "BigF2Q8": 32049.04041598975,
+    "LittleD256F8": 9546.995109001158,
+    "LittleD256Q4": 9784.563385001169,
+    "LittleD64F8": 7726.46454900095
+  },
+  "mapped_tile_netlist_sha256": {
+    "Big": "5740bd8c3234c9d07c668c80a2e2103cfeb180c420deaa2dd568c0c890f6679a",
+    "Little": "74c0acad1b13f99e450a852e15f8d4f67a2cc1cb1f1b6eede74b1fe89b1fbcfa",
+    "BigF2": "64e5477e007f7fb6961d5fd13d36e603d65e048cecd11be96fa34eaf67c13dd6",
+    "BigQ8": "4109dc824bcc7b1f2b3a2bf607c2464f5f0ed8dd4335e52ffb855c2610c76e20",
+    "LittleD64": "131e7d080723a9c456c5f4c3008cd5923a6d5b6afb11fdf5d54382b75e350bdc",
+    "LittleD256": "d713914c16ddb90388bf005e797242f19f6c9ce88f6250fa9f85d16390c574f1",
+    "LittleF8": "2bb1c2a8d349a531bfc1b077269da20cd8d7ac06a7b7e9eff2e09482847254a9",
+    "LittleQ4": "fbaf0502fa0dd5d4e7b05a0405794d29385805522f424fa178e544ac064df154",
+    "BigF2Q8": "5b7d821b2bcf23bddee63d26380671b0854850891b6c712988e9d97b61ee190d",
+    "LittleD256F8": "f0258117c07a21e095971b38a8b769cf5e8f450c24b4b0075cb845b33c84210f",
+    "LittleD256Q4": "011907ffc65321b054c9641c0d2fdac0c17d1ca9ec493943b1eb27344f5ab898",
+    "LittleD64F8": "15aac00fd6dfefc2e67e5497ba9750ee0393da0bb510d6a70c588c0ddd418baf"
+  },
+  "missing_tile_profiles": [],
+  "complete_tier_minima": {
+    "1": {
+      "profile": "LittleD64F8",
+      "um2": 7726.46454900095
+    },
+    "3": {
+      "profile": "BigF2Q8",
+      "um2": 32049.04041598975
+    }
+  },
+  "count_bounds": [
+    {
+      "big": 0,
+      "little": 0,
+      "minimum_tile_um2": 0.0,
+      "definitely_above_budget": false
+    },
+    {
+      "big": 0,
+      "little": 1,
+      "minimum_tile_um2": 7726.46454900095,
+      "definitely_above_budget": false
+    },
+    {
+      "big": 0,
+      "little": 2,
+      "minimum_tile_um2": 15452.9290980019,
+      "definitely_above_budget": false
+    },
+    {
+      "big": 0,
+      "little": 3,
+      "minimum_tile_um2": 23179.39364700285,
+      "definitely_above_budget": false
+    },
+    {
+      "big": 0,
+      "little": 4,
+      "minimum_tile_um2": 30905.8581960038,
+      "definitely_above_budget": false
+    },
+    {
+      "big": 0,
+      "little": 5,
+      "minimum_tile_um2": 38632.32274500475,
+      "definitely_above_budget": false
+    },
+    {
+      "big": 0,
+      "little": 6,
+      "minimum_tile_um2": 46358.7872940057,
+      "definitely_above_budget": false
+    },
+    {
+      "big": 0,
+      "little": 7,
+      "minimum_tile_um2": 54085.25184300665,
+      "definitely_above_budget": false
+    },
+    {
+      "big": 0,
+      "little": 8,
+      "minimum_tile_um2": 61811.7163920076,
+      "definitely_above_budget": false
+    },
+    {
+      "big": 0,
+      "little": 9,
+      "minimum_tile_um2": 69538.18094100856,
+      "definitely_above_budget": true
+    },
+    {
+      "big": 1,
+      "little": 0,
+      "minimum_tile_um2": 32049.04041598975,
+      "definitely_above_budget": false
+    },
+    {
+      "big": 1,
+      "little": 1,
+      "minimum_tile_um2": 39775.5049649907,
+      "definitely_above_budget": false
+    },
+    {
+      "big": 1,
+      "little": 2,
+      "minimum_tile_um2": 47501.96951399165,
+      "definitely_above_budget": false
+    },
+    {
+      "big": 1,
+      "little": 3,
+      "minimum_tile_um2": 55228.4340629926,
+      "definitely_above_budget": false
+    },
+    {
+      "big": 1,
+      "little": 4,
+      "minimum_tile_um2": 62954.89861199355,
+      "definitely_above_budget": false
+    },
+    {
+      "big": 1,
+      "little": 5,
+      "minimum_tile_um2": 70681.3631609945,
+      "definitely_above_budget": true
+    },
+    {
+      "big": 1,
+      "little": 6,
+      "minimum_tile_um2": 78407.82770999544,
+      "definitely_above_budget": true
+    },
+    {
+      "big": 1,
+      "little": 7,
+      "minimum_tile_um2": 86134.2922589964,
+      "definitely_above_budget": true
+    },
+    {
+      "big": 1,
+      "little": 8,
+      "minimum_tile_um2": 93860.75680799736,
+      "definitely_above_budget": true
+    },
+    {
+      "big": 1,
+      "little": 9,
+      "minimum_tile_um2": 101587.22135699831,
+      "definitely_above_budget": true
+    },
+    {
+      "big": 2,
+      "little": 0,
+      "minimum_tile_um2": 64098.0808319795,
+      "definitely_above_budget": false
+    },
+    {
+      "big": 2,
+      "little": 1,
+      "minimum_tile_um2": 71824.54538098045,
+      "definitely_above_budget": true
+    },
+    {
+      "big": 2,
+      "little": 2,
+      "minimum_tile_um2": 79551.0099299814,
+      "definitely_above_budget": true
+    },
+    {
+      "big": 2,
+      "little": 3,
+      "minimum_tile_um2": 87277.47447898236,
+      "definitely_above_budget": true
+    },
+    {
+      "big": 2,
+      "little": 4,
+      "minimum_tile_um2": 95003.9390279833,
+      "definitely_above_budget": true
+    },
+    {
+      "big": 2,
+      "little": 5,
+      "minimum_tile_um2": 102730.40357698424,
+      "definitely_above_budget": true
+    },
+    {
+      "big": 2,
+      "little": 6,
+      "minimum_tile_um2": 110456.8681259852,
+      "definitely_above_budget": true
+    },
+    {
+      "big": 2,
+      "little": 7,
+      "minimum_tile_um2": 118183.33267498616,
+      "definitely_above_budget": true
+    },
+    {
+      "big": 2,
+      "little": 8,
+      "minimum_tile_um2": 125909.7972239871,
+      "definitely_above_budget": true
+    },
+    {
+      "big": 2,
+      "little": 9,
+      "minimum_tile_um2": 133636.26177298807,
+      "definitely_above_budget": true
+    },
+    {
+      "big": 3,
+      "little": 0,
+      "minimum_tile_um2": 96147.12124796925,
+      "definitely_above_budget": true
+    },
+    {
+      "big": 3,
+      "little": 1,
+      "minimum_tile_um2": 103873.5857969702,
+      "definitely_above_budget": true
+    },
+    {
+      "big": 3,
+      "little": 2,
+      "minimum_tile_um2": 111600.05034597115,
+      "definitely_above_budget": true
+    },
+    {
+      "big": 3,
+      "little": 3,
+      "minimum_tile_um2": 119326.51489497209,
+      "definitely_above_budget": true
+    },
+    {
+      "big": 3,
+      "little": 4,
+      "minimum_tile_um2": 127052.97944397305,
+      "definitely_above_budget": true
+    },
+    {
+      "big": 3,
+      "little": 5,
+      "minimum_tile_um2": 134779.443992974,
+      "definitely_above_budget": true
+    },
+    {
+      "big": 3,
+      "little": 6,
+      "minimum_tile_um2": 142505.90854197496,
+      "definitely_above_budget": true
+    },
+    {
+      "big": 3,
+      "little": 7,
+      "minimum_tile_um2": 150232.3730909759,
+      "definitely_above_budget": true
+    },
+    {
+      "big": 3,
+      "little": 8,
+      "minimum_tile_um2": 157958.83763997685,
+      "definitely_above_budget": true
+    },
+    {
+      "big": 3,
+      "little": 9,
+      "minimum_tile_um2": 165685.3021889778,
+      "definitely_above_budget": true
+    }
+  ]
+}

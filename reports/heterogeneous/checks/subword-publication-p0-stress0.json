@@ -1,0 +1,45 @@
+{
+  "producer_core": 0,
+  "stress": 0,
+  "exe_sha256": "037ca73244f12e56aa35f5d5595e0bb2699fd597687302464c7098b8120db369",
+  "images": [
+    "13e2d90546dc66f1156fbf89dd39bce1c247e465d487b7a9f13771e563374b46",
+    "cf03788906436b9857e2a99a53cbd52f852b98554f9ec4ab44a44107038e795e"
+  ],
+  "source_sha256": "07cd74170717731b67cf691ad043bb1182eb801084c0a01cc42357282a069e2d",
+  "fixture_sha256": "8de810df57b9d67cadd3d09719509510b56466a73007c41af0bfc7bec73b1c49",
+  "pass": true,
+  "measurement": {
+    "cycles": 287,
+    "checked_output_words": 3,
+    "drained_cycles": 288,
+    "reads": 120,
+    "writes": 7,
+    "jobs": [
+      {
+        "id": 0,
+        "core": 0,
+        "name": "producer",
+        "completed": 121,
+        "result": 7
+      },
+      {
+        "id": 1,
+        "core": 1,
+        "name": "consumer",
+        "completed": 287,
+        "result": 13
+      }
+    ],
+    "cores": [
+      {
+        "busy": 109,
+        "bus_wait": 12
+      },
+      {
+        "busy": 275,
+        "bus_wait": 13
+      }
+    ]
+  }
+}

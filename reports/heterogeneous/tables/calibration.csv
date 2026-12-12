@@ -1,0 +1,97 @@
+topology,policy,scenarios,complete,unique_manifests,worst_foreground_ratio,geometric_cycles,phase,flat_area_um2,flat_fmax_mhz,flat_status,partition_area_um2,partition_fmax_mhz,partition_status
+Big-Big-p0-shared,aware,12,True,6,1.0368423458426659,665524.3648698023,calibration,65788.83595171086,455.92163846838827,feasible,65875.470312,486.6920152091255,feasible
+Big-Big-p0-shared,balanced,12,True,6,1.0368423458426659,663454.6317543853,calibration,65788.83595171086,455.92163846838827,feasible,65875.470312,486.6920152091255,feasible
+Big-Big-p0-shared,cyclic,4,False,4,1.1787919463087249,,calibration,65788.83595171086,455.92163846838827,fails observed foreground,65875.470312,486.6920152091255,fails observed foreground
+Big-Big-p0-shared,runtime-fifo,12,True,12,1.1787919463087249,676953.5785949567,calibration,65788.83595171086,455.92163846838827,fails observed foreground,65875.470312,486.6920152091255,fails observed foreground
+Big-Big-p1-shared,aware,12,True,6,1.0,662702.1643301825,calibration,,,unmeasured hardware,,,unmeasured hardware
+Big-Big-p1-shared,balanced,12,True,6,1.0,662096.6898640987,calibration,,,unmeasured hardware,,,unmeasured hardware
+Big-Little-Little-Little-Little-p0-shared,aware,12,True,6,1.170738255033557,507770.23532956064,calibration,,,fails observed foreground,,,fails observed foreground
+Big-Little-Little-Little-Little-p0-shared,balanced,12,True,6,1.1822818791946308,501148.36593528837,calibration,,,fails observed foreground,,,fails observed foreground
+Big-Little-Little-Little-Little-p1-shared,aware,12,True,6,1.0,472236.82530875446,calibration,,,unmeasured hardware,,,unmeasured hardware
+Big-Little-Little-Little-Little-p1-shared,balanced,12,True,6,1.0,483042.55282560637,calibration,,,unmeasured hardware,,,unmeasured hardware
+Big-Little-Little-Little-Little-p1-shared,cyclic,12,True,12,1.0,1008543.138691731,calibration,,,unmeasured hardware,,,unmeasured hardware
+Big-Little-Little-Little-Little-p1-shared,fifo-predicted,4,False,4,1.0,,calibration,,,incomplete cases,,,incomplete cases
+Big-Little-Little-Little-Little-p1-shared,runtime-fifo,12,True,12,1.0,684817.724409387,calibration,,,unmeasured hardware,,,unmeasured hardware
+Big-Little-Little-Little-p0-shared,aware,6,False,6,1.1009395973154363,,calibration,,,fails observed foreground,58800.731847,425.07264425072646,fails observed foreground
+Big-Little-Little-Little-p0-shared,balanced,12,True,6,1.1500671140939598,540961.3613065265,calibration,,,fails observed foreground,58800.731847,425.07264425072646,fails observed foreground
+Big-Little-Little-Little-p1-shared,aware,12,True,6,1.0,603493.6542045386,calibration,,,unmeasured hardware,58809.304887,425.07264425072646,feasible
+Big-Little-Little-Little-p1-shared,balanced,12,True,6,1.0,524221.93049362535,calibration,,,unmeasured hardware,58809.304887,425.07264425072646,feasible
+Big-Little-Little-p0-shared,aware,12,True,6,1.0354362416107383,763021.3286151498,calibration,,,unmeasured hardware,50230.17975,425.07264425072646,feasible
+Big-Little-Little-p1-shared,aware,12,True,6,1.0,715653.5677667442,calibration,,,unmeasured hardware,50238.00921,425.07264425072646,feasible
+Big-Little-Little-p1-shared,balanced,12,True,6,1.0,632414.6499513083,calibration,,,unmeasured hardware,50238.00921,425.07264425072646,feasible
+Big-Little-p0-shared,aware,6,False,6,1.01744966442953,,calibration,,,incomplete cases,41617.126953,425.07264425072646,incomplete cases
+Big-Little-p0-shared,cyclic,4,False,4,1.0432214765100671,,calibration,,,incomplete cases,41617.126953,425.07264425072646,incomplete cases
+Big-Little-p0-shared,runtime-fifo,4,False,4,1.0432214765100671,,calibration,,,incomplete cases,41617.126953,425.07264425072646,incomplete cases
+Big-Little-p1-shared,aware,12,True,6,1.0,898629.6325880126,calibration,,,unmeasured hardware,41622.084153,425.07264425072646,feasible
+Big-Little-p1-shared,balanced,12,True,6,1.0,811409.6585167308,calibration,,,unmeasured hardware,41622.084153,425.07264425072646,feasible
+Big-LittleD256-LittleD256-LittleD256-p0-shared,aware,6,False,6,1.0604026845637584,,calibration,,,incomplete cases,,,incomplete cases
+Big-LittleD256-LittleD256-LittleD256-p0-shared,balanced,12,True,6,1.1218791946308724,499178.69969419675,calibration,,,fails observed foreground,,,fails observed foreground
+Big-LittleD256-LittleD256-LittleD256-p1-shared,aware,12,True,6,1.0,606299.7783736307,calibration,,,unmeasured hardware,62356.116771,418.9852700490998,feasible
+Big-LittleD256-LittleD256-LittleD256-p1-shared,balanced,12,True,6,1.0,498086.45339925244,calibration,,,unmeasured hardware,62356.116771,418.9852700490998,feasible
+Big-LittleD256-LittleD256-p0-shared,aware,12,True,6,1.0256717212024475,700933.3402122672,calibration,,,unmeasured hardware,,,unmeasured hardware
+Big-LittleD256-LittleD256-p0-shared,balanced,12,True,6,1.0499328859060402,615570.559001956,calibration,,,unmeasured hardware,,,unmeasured hardware
+Big-LittleD256-LittleD64-LittleD64-LittleD64-p1-shared,aware,12,True,6,1.0,528403.5775216721,calibration,,,unmeasured hardware,,,unmeasured hardware
+Big-LittleD256-LittleD64-LittleD64-LittleD64-p1-shared,balanced,12,True,6,1.0,528109.8892026531,calibration,,,unmeasured hardware,,,unmeasured hardware
+Big-p0-shared,aware,12,True,6,1.0,1319686.000000001,calibration,,,unmeasured hardware,33032.111496,486.6920152091255,feasible
+BigF2-BigF2-p0-shared,aware,12,True,6,1.037736957927112,672958.3758330926,calibration,,,unmeasured hardware,,,unmeasured hardware
+BigF2-BigF2-p0-shared,balanced,12,True,6,1.0695302013422818,669331.2063503399,calibration,,,unmeasured hardware,,,unmeasured hardware
+BigF2Q8-BigF2Q8-p0-shared,aware,12,True,6,1.0377891980488314,672808.4460972984,calibration,,,unmeasured hardware,,,unmeasured hardware
+BigF2Q8-BigF2Q8-p1-shared,aware,12,True,6,1.023255164712451,669753.615813125,calibration,,,unmeasured hardware,,,unmeasured hardware
+BigF2Q8-BigF2Q8-p1-shared,balanced,12,True,6,1.023255164712451,669213.5032310815,calibration,,,unmeasured hardware,,,unmeasured hardware
+BigF2Q8-Little-Little-Little-Little-p0-shared,aware,12,True,6,1.1812080536912752,507757.5568292681,calibration,,,fails observed foreground,,,fails observed foreground
+BigF2Q8-Little-Little-Little-Little-p0-shared,balanced,12,True,6,1.1578523489932886,505407.00077273144,calibration,,,fails observed foreground,,,fails observed foreground
+BigF2Q8-Little-Little-Little-Little-p1-shared,aware,12,True,6,1.023255164712451,474207.37858769967,calibration,,,unmeasured hardware,,,unmeasured hardware
+BigF2Q8-Little-Little-Little-Little-p1-shared,balanced,12,True,6,1.023255164712451,489148.9005647339,calibration,,,unmeasured hardware,,,unmeasured hardware
+BigF2Q8-LittleD256-Little-LittleD64-LittleD64-p1-shared,aware,12,True,6,1.023255164712451,512396.33988661616,calibration,,,unmeasured hardware,,,unmeasured hardware
+BigF2Q8-LittleD256-Little-LittleD64-LittleD64-p1-shared,balanced,12,True,6,1.023255164712451,478424.67117831076,calibration,,,unmeasured hardware,,,unmeasured hardware
+BigF2Q8-LittleD256-LittleD256-LittleD256-LittleD256-p1-shared,aware,12,True,6,1.023255164712451,442550.30734204093,calibration,,,unmeasured hardware,,,unmeasured hardware
+BigF2Q8-LittleD256-LittleD256-LittleD256-LittleD256-p1-shared,balanced,12,True,6,1.023255164712451,443384.1796788593,calibration,,,unmeasured hardware,,,unmeasured hardware
+BigF2Q8-LittleD256F8-LittleD256F8-LittleD256F8-LittleD256F8-p0-shared,aware,12,True,6,1.1116778523489932,475258.39219422283,calibration,,,fails observed foreground,,,fails observed foreground
+BigF2Q8-LittleD256F8-LittleD256F8-LittleD256F8-LittleD256F8-p1-shared,aware,12,True,6,1.023255164712451,452803.8512043189,calibration,,,unmeasured hardware,,,unmeasured hardware
+BigF2Q8-LittleD256F8-LittleD256F8-LittleD256F8-LittleD256F8-p1-shared,balanced,12,True,6,1.023255164712451,459511.44342631643,calibration,,,unmeasured hardware,,,unmeasured hardware
+BigF2Q8-LittleD256F8-LittleD64F8-LittleD64F8-LittleD64F8-p1-shared,aware,12,True,6,1.023255164712451,537999.9737946482,calibration,,,unmeasured hardware,,,unmeasured hardware
+BigF2Q8-LittleD256F8-LittleD64F8-LittleD64F8-LittleD64F8-p1-shared,balanced,12,True,6,1.023255164712451,537755.019923939,calibration,,,unmeasured hardware,,,unmeasured hardware
+BigF2Q8-LittleD64F8-LittleD64F8-LittleD64F8-LittleD64F8-LittleD64F8-p1-shared,aware,12,True,6,1.023255164712451,626427.571763629,calibration,,,unmeasured hardware,,,unmeasured hardware
+BigF2Q8-LittleD64F8-LittleD64F8-LittleD64F8-LittleD64F8-LittleD64F8-p1-shared,balanced,12,True,6,1.023255164712451,624464.759008008,calibration,,,unmeasured hardware,,,unmeasured hardware
+BigF2Q8-LittleD64F8-LittleD64F8-LittleD64F8-LittleD64F8-p0-shared,aware,12,True,6,1.2204026845637583,632347.017878222,calibration,,,fails observed foreground,,,fails observed foreground
+BigF2Q8-LittleD64F8-LittleD64F8-LittleD64F8-LittleD64F8-p1-shared,aware,12,True,6,1.023255164712451,624909.906574456,calibration,,,unmeasured hardware,,,unmeasured hardware
+BigF2Q8-LittleD64F8-LittleD64F8-LittleD64F8-LittleD64F8-p1-shared,balanced,12,True,6,1.023255164712451,627122.6711738461,calibration,,,unmeasured hardware,,,unmeasured hardware
+BigF2Q8-LittleF8-LittleF8-LittleF8-LittleF8-p0-shared,aware,12,True,6,1.1812080536912752,510592.4589532108,calibration,,,fails observed foreground,,,fails observed foreground
+BigF2Q8-LittleF8-LittleF8-LittleF8-LittleF8-p1-shared,aware,12,True,6,1.023255164712451,487200.544202186,calibration,,,unmeasured hardware,,,unmeasured hardware
+BigF2Q8-LittleF8-LittleF8-LittleF8-LittleF8-p1-shared,balanced,12,True,6,1.023255164712451,491647.07215750637,calibration,,,unmeasured hardware,,,unmeasured hardware
+BigQ8-BigQ8-p0-shared,aware,12,True,6,1.0367901057209463,665426.8014675629,calibration,,,unmeasured hardware,64890.066432,459.19282511210764,feasible
+BigQ8-BigQ8-p0-shared,balanced,12,True,6,1.0153020134228188,662216.6694780082,calibration,,,unmeasured hardware,64890.066432,459.19282511210764,feasible
+BigQ8-BigQ8-p0-shared,runtime-fifo,12,True,12,1.1787919463087249,676875.4804476732,calibration,,,fails observed foreground,64890.066432,459.19282511210764,fails observed foreground
+BigQ8-BigQ8-p1-shared,aware,12,True,6,1.000057123272021,662732.9029122852,calibration,,,unmeasured hardware,64895.023632,459.19282511210764,feasible
+BigQ8-BigQ8-p1-shared,balanced,12,True,6,1.000057123272021,662091.2287843561,calibration,,,unmeasured hardware,64895.023632,459.19282511210764,feasible
+BigQ8-BigQ8-p1-shared,runtime-fifo,12,True,12,1.000057123272021,676910.2895724537,calibration,,,unmeasured hardware,64895.023632,459.19282511210764,feasible
+BigQ8-Little-Little-Little-Little-p0-shared,aware,12,True,6,1.170738255033557,507866.12486217223,calibration,,,fails observed foreground,,,fails observed foreground
+BigQ8-Little-Little-Little-Little-p1-shared,aware,12,True,6,1.000057123272021,471976.3118036819,calibration,,,unmeasured hardware,,,unmeasured hardware
+BigQ8-Little-Little-Little-Little-p1-shared,balanced,12,True,6,1.000057123272021,487237.594825226,calibration,,,unmeasured hardware,,,unmeasured hardware
+BigQ8-Little-Little-LittleD64-LittleD64-p1-shared,aware,12,True,6,1.000057123272021,517811.4016476607,calibration,,,unmeasured hardware,65659.08452,425.07264425072646,feasible
+BigQ8-Little-Little-LittleD64-LittleD64-p1-shared,balanced,2,False,2,1.000057123272021,,calibration,,,incomplete cases,65659.08452,425.07264425072646,incomplete cases
+BigQ8-LittleD256-LittleD256-LittleD256-LittleD256-p1-shared,aware,12,True,6,1.000057123272021,444291.63983574504,calibration,,,unmeasured hardware,,,unmeasured hardware
+BigQ8-LittleD256-LittleD256-LittleD256-LittleD256-p1-shared,balanced,12,True,6,1.000057123272021,447086.6020280168,calibration,,,unmeasured hardware,,,unmeasured hardware
+BigQ8-LittleD256-LittleD256-LittleD256-p0-shared,aware,12,True,6,1.0604026845637584,620957.0559984803,calibration,,,unmeasured hardware,,,unmeasured hardware
+BigQ8-LittleD256-LittleD256-LittleD256-p0-shared,balanced,12,True,6,1.1218791946308724,499160.25963203516,calibration,,,fails observed foreground,,,fails observed foreground
+BigQ8-LittleD256-LittleD256-LittleD256-p1-shared,aware,12,True,6,1.000057123272021,606353.0967159468,calibration,,,unmeasured hardware,61863.414831,418.9852700490998,feasible
+BigQ8-LittleD256-LittleD256-LittleD256-p1-shared,balanced,12,True,6,1.000057123272021,498071.229697716,calibration,,,unmeasured hardware,61863.414831,418.9852700490998,feasible
+BigQ8-LittleD256-LittleF8-LittleD64F8-LittleD64F8-p1-shared,aware,12,True,6,1.000057123272021,527654.7989519398,calibration,,,unmeasured hardware,,,unmeasured hardware
+BigQ8-LittleD256-LittleF8-LittleD64F8-LittleD64F8-p1-shared,balanced,12,True,6,1.000057123272021,480231.7098507523,calibration,,,unmeasured hardware,,,unmeasured hardware
+BigQ8-LittleD256Q4-LittleD256Q4-LittleD256Q4-p0-shared,aware,12,True,6,1.0604026845637584,620927.5387033244,calibration,,,unmeasured hardware,,,unmeasured hardware
+BigQ8-LittleD256Q4-LittleD256Q4-LittleD256Q4-p0-shared,balanced,12,True,6,1.1049664429530202,501545.9411439778,calibration,,,fails observed foreground,,,fails observed foreground
+BigQ8-LittleD256Q4-LittleD256Q4-LittleD256Q4-p1-shared,aware,12,True,6,1.000057123272021,606414.6120019634,calibration,,,unmeasured hardware,,,unmeasured hardware
+BigQ8-LittleD256Q4-LittleD256Q4-LittleD256Q4-p1-shared,balanced,12,True,6,1.000057123272021,496909.0074247213,calibration,,,unmeasured hardware,,,unmeasured hardware
+BigQ8-LittleD64-LittleD64-LittleD64-LittleD64-p0-shared,aware,12,True,6,1.246979865771812,631721.8060898674,calibration,,,fails observed foreground,,,fails observed foreground
+BigQ8-LittleF8-LittleF8-LittleF8-LittleF8-p0-shared,aware,6,False,6,1.170738255033557,,calibration,,,fails observed foreground,,,fails observed foreground
+BigQ8-LittleF8-LittleF8-LittleF8-LittleF8-p1-shared,aware,12,True,6,1.000057123272021,487179.3587501061,calibration,,,unmeasured hardware,,,unmeasured hardware
+BigQ8-LittleF8-LittleF8-LittleF8-LittleF8-p1-shared,balanced,12,True,6,1.000057123272021,486149.4278202121,calibration,,,unmeasured hardware,,,unmeasured hardware
+Little-Little-Little-Little-Little-Little-Little-Little-p0-shared,aware,1,False,1,3.966383481673512,,calibration,,,fails observed foreground,,,fails observed foreground
+Little-Little-Little-Little-Little-Little-Little-p0-shared,aware,1,False,1,3.9385264367665975,,calibration,,,fails observed foreground,,,fails observed foreground
+Little-Little-Little-Little-Little-Little-p0-shared,aware,1,False,1,3.919876713312742,,calibration,,,fails observed foreground,,,fails observed foreground
+Little-Little-Little-Little-Little-p0-shared,aware,1,False,1,3.874963268664416,,calibration,,,fails observed foreground,,,fails observed foreground
+Little-Little-Little-Little-p0-shared,aware,1,False,1,3.837905432319657,,calibration,,,fails observed foreground,34542.388488,425.07264425072646,fails observed foreground
+Little-Little-Little-p0-shared,aware,1,False,1,3.5401497985490304,,calibration,,,fails observed foreground,,,fails observed foreground
+Little-Little-p0-shared,aware,1,False,1,3.250804824375241,,calibration,,,fails observed foreground,17358.783594,425.07264425072646,fails observed foreground
+Little-p0-shared,aware,1,False,1,2.971783804256264,,calibration,,,fails observed foreground,8773.768137,425.07264425072646,fails observed foreground
+LittleD256-LittleD256-LittleD256-LittleD256-p0-shared,aware,1,False,1,3.2292884242420286,,calibration,,,fails observed foreground,,,fails observed foreground

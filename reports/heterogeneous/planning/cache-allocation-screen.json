@@ -1,0 +1,1367 @@
+{
+  "method": "Six fixed foregrounds, four copies per type, isolated per-core service costs plus seven predicted restart clocks. No shared-memory timing or held-out measurements are inputs. The faster fixed policy is chosen across the complete six-case set.",
+  "costs": {
+    "BigF2Q8": {
+      "median": 7566,
+      "multiply": 17553,
+      "qsort": 146612,
+      "rsort": 153293,
+      "towers": 4798,
+      "vvadd": 3693
+    },
+    "BigQ8": {
+      "median": 7518,
+      "multiply": 17507,
+      "qsort": 143249,
+      "rsort": 153139,
+      "towers": 4719,
+      "vvadd": 3725
+    },
+    "LittleD64": {
+      "median": 12110,
+      "multiply": 24333,
+      "qsort": 250527,
+      "rsort": 611633,
+      "towers": 7515,
+      "vvadd": 9089
+    },
+    "Little": {
+      "median": 12249,
+      "multiply": 23982,
+      "qsort": 231173,
+      "rsort": 455096,
+      "towers": 7515,
+      "vvadd": 9007
+    },
+    "LittleD256": {
+      "median": 10016,
+      "multiply": 23983,
+      "qsort": 213920,
+      "rsort": 394658,
+      "towers": 7515,
+      "vvadd": 8076
+    }
+  },
+  "rows": [
+    {
+      "tag": "BigF2Q8-LittleD256-LittleD256-LittleD256-LittleD256-p1-shared",
+      "big": "BigF2Q8",
+      "cache_lines": [
+        256,
+        256,
+        256,
+        256
+      ],
+      "cores": [
+        "BigF2Q8",
+        "LittleD256",
+        "LittleD256",
+        "LittleD256",
+        "LittleD256"
+      ],
+      "known_roster": true,
+      "policies": {
+        "aware": {
+          "by_foreground": {
+            "median": 427847,
+            "multiply": 427847,
+            "qsort": 452914,
+            "rsort": 427847,
+            "towers": 427847,
+            "vvadd": 427847
+          },
+          "geomean_predicted_cycles": 431926.350833283
+        },
+        "balanced": {
+          "by_foreground": {
+            "median": 427847,
+            "multiply": 427847,
+            "qsort": 450721,
+            "rsort": 427847,
+            "towers": 427847,
+            "vvadd": 427847
+          },
+          "geomean_predicted_cycles": 431577.08248125797
+        }
+      },
+      "better_predicted_policy": "balanced",
+      "predicted_cycles": 431577.08248125797
+    },
+    {
+      "tag": "BigF2Q8-LittleD256-LittleD256-LittleD256-Little-p1-shared",
+      "big": "BigF2Q8",
+      "cache_lines": [
+        256,
+        256,
+        256,
+        128
+      ],
+      "cores": [
+        "BigF2Q8",
+        "LittleD256",
+        "LittleD256",
+        "LittleD256",
+        "Little"
+      ],
+      "known_roster": false,
+      "policies": {
+        "aware": {
+          "by_foreground": {
+            "median": 460785,
+            "multiply": 462353,
+            "qsort": 462353,
+            "rsort": 453212,
+            "towers": 458017,
+            "vvadd": 456912
+          },
+          "geomean_predicted_cycles": 458926.92951909814
+        },
+        "balanced": {
+          "by_foreground": {
+            "median": 455096,
+            "multiply": 455096,
+            "qsort": 453212,
+            "rsort": 453212,
+            "towers": 455096,
+            "vvadd": 455096
+          },
+          "geomean_predicted_cycles": 454467.1314062371
+        }
+      },
+      "better_predicted_policy": "balanced",
+      "predicted_cycles": 454467.1314062371
+    },
+    {
+      "tag": "BigF2Q8-LittleD256-LittleD256-Little-Little-p1-shared",
+      "big": "BigF2Q8",
+      "cache_lines": [
+        256,
+        256,
+        128,
+        128
+      ],
+      "cores": [
+        "BigF2Q8",
+        "LittleD256",
+        "LittleD256",
+        "Little",
+        "Little"
+      ],
+      "known_roster": false,
+      "policies": {
+        "aware": {
+          "by_foreground": {
+            "median": 462353,
+            "multiply": 462353,
+            "qsort": 462353,
+            "rsort": 462353,
+            "towers": 462353,
+            "vvadd": 462353
+          },
+          "geomean_predicted_cycles": 462352.9999999996
+        },
+        "balanced": {
+          "by_foreground": {
+            "median": 455096,
+            "multiply": 455096,
+            "qsort": 455096,
+            "rsort": 455096,
+            "towers": 455096,
+            "vvadd": 455096
+          },
+          "geomean_predicted_cycles": 455096.00000000047
+        }
+      },
+      "better_predicted_policy": "balanced",
+      "predicted_cycles": 455096.00000000047
+    },
+    {
+      "tag": "BigF2Q8-LittleD256-Little-Little-Little-p1-shared",
+      "big": "BigF2Q8",
+      "cache_lines": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "cores": [
+        "BigF2Q8",
+        "LittleD256",
+        "Little",
+        "Little",
+        "Little"
+      ],
+      "known_roster": false,
+      "policies": {
+        "aware": {
+          "by_foreground": {
+            "median": 462353,
+            "multiply": 462353,
+            "qsort": 462353,
+            "rsort": 462353,
+            "towers": 462353,
+            "vvadd": 462353
+          },
+          "geomean_predicted_cycles": 462352.9999999996
+        },
+        "balanced": {
+          "by_foreground": {
+            "median": 460785,
+            "multiply": 462353,
+            "qsort": 455096,
+            "rsort": 455096,
+            "towers": 458017,
+            "vvadd": 456912
+          },
+          "geomean_predicted_cycles": 458035.0387674701
+        }
+      },
+      "better_predicted_policy": "balanced",
+      "predicted_cycles": 458035.0387674701
+    },
+    {
+      "tag": "BigF2Q8-LittleD256-LittleD256-LittleD256-LittleD64-p1-shared",
+      "big": "BigF2Q8",
+      "cache_lines": [
+        256,
+        256,
+        256,
+        64
+      ],
+      "cores": [
+        "BigF2Q8",
+        "LittleD256",
+        "LittleD256",
+        "LittleD256",
+        "LittleD64"
+      ],
+      "known_roster": false,
+      "policies": {
+        "aware": {
+          "by_foreground": {
+            "median": 460785,
+            "multiply": 470772,
+            "qsort": 501061,
+            "rsort": 453212,
+            "towers": 458017,
+            "vvadd": 456912
+          },
+          "geomean_predicted_cycles": 466518.8396929362
+        },
+        "balanced": {
+          "by_foreground": {
+            "median": 460785,
+            "multiply": 470772,
+            "qsort": 453212,
+            "rsort": 453212,
+            "towers": 458017,
+            "vvadd": 456912
+          },
+          "geomean_predicted_cycles": 458779.8341554961
+        }
+      },
+      "better_predicted_policy": "balanced",
+      "predicted_cycles": 458779.8341554961
+    },
+    {
+      "tag": "BigF2Q8-LittleD256-Little-Little-LittleD64-p1-shared",
+      "big": "BigF2Q8",
+      "cache_lines": [
+        256,
+        128,
+        128,
+        64
+      ],
+      "cores": [
+        "BigF2Q8",
+        "LittleD256",
+        "Little",
+        "Little",
+        "LittleD64"
+      ],
+      "known_roster": false,
+      "policies": {
+        "aware": {
+          "by_foreground": {
+            "median": 462353,
+            "multiply": 470772,
+            "qsort": 462353,
+            "rsort": 462353,
+            "towers": 462353,
+            "vvadd": 462353
+          },
+          "geomean_predicted_cycles": 463745.63766478776
+        },
+        "balanced": {
+          "by_foreground": {
+            "median": 460785,
+            "multiply": 470772,
+            "qsort": 455096,
+            "rsort": 455096,
+            "towers": 458017,
+            "vvadd": 456912
+          },
+          "geomean_predicted_cycles": 459414.6704488475
+        }
+      },
+      "better_predicted_policy": "balanced",
+      "predicted_cycles": 459414.6704488475
+    },
+    {
+      "tag": "BigF2Q8-LittleD256-LittleD256-Little-LittleD64-p1-shared",
+      "big": "BigF2Q8",
+      "cache_lines": [
+        256,
+        256,
+        128,
+        64
+      ],
+      "cores": [
+        "BigF2Q8",
+        "LittleD256",
+        "LittleD256",
+        "Little",
+        "LittleD64"
+      ],
+      "known_roster": false,
+      "policies": {
+        "aware": {
+          "by_foreground": {
+            "median": 462353,
+            "multiply": 470772,
+            "qsort": 462353,
+            "rsort": 462353,
+            "towers": 462353,
+            "vvadd": 462353
+          },
+          "geomean_predicted_cycles": 463745.63766478776
+        },
+        "balanced": {
+          "by_foreground": {
+            "median": 460785,
+            "multiply": 470772,
+            "qsort": 455096,
+            "rsort": 455096,
+            "towers": 458017,
+            "vvadd": 456912
+          },
+          "geomean_predicted_cycles": 459414.6704488475
+        }
+      },
+      "better_predicted_policy": "balanced",
+      "predicted_cycles": 459414.6704488475
+    },
+    {
+      "tag": "BigF2Q8-Little-Little-Little-Little-p1-shared",
+      "big": "BigF2Q8",
+      "cache_lines": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "cores": [
+        "BigF2Q8",
+        "Little",
+        "Little",
+        "Little",
+        "Little"
+      ],
+      "known_roster": true,
+      "policies": {
+        "aware": {
+          "by_foreground": {
+            "median": 462353,
+            "multiply": 462353,
+            "qsort": 462353,
+            "rsort": 462353,
+            "towers": 462353,
+            "vvadd": 462353
+          },
+          "geomean_predicted_cycles": 462352.9999999996
+        },
+        "balanced": {
+          "by_foreground": {
+            "median": 462353,
+            "multiply": 462353,
+            "qsort": 462353,
+            "rsort": 462353,
+            "towers": 462353,
+            "vvadd": 462353
+          },
+          "geomean_predicted_cycles": 462352.9999999996
+        }
+      },
+      "better_predicted_policy": "aware",
+      "predicted_cycles": 462352.9999999996
+    },
+    {
+      "tag": "BigF2Q8-Little-Little-Little-LittleD64-p1-shared",
+      "big": "BigF2Q8",
+      "cache_lines": [
+        128,
+        128,
+        128,
+        64
+      ],
+      "cores": [
+        "BigF2Q8",
+        "Little",
+        "Little",
+        "Little",
+        "LittleD64"
+      ],
+      "known_roster": false,
+      "policies": {
+        "aware": {
+          "by_foreground": {
+            "median": 462353,
+            "multiply": 470772,
+            "qsort": 462353,
+            "rsort": 462353,
+            "towers": 462353,
+            "vvadd": 462353
+          },
+          "geomean_predicted_cycles": 463745.63766478776
+        },
+        "balanced": {
+          "by_foreground": {
+            "median": 462353,
+            "multiply": 470772,
+            "qsort": 462353,
+            "rsort": 462353,
+            "towers": 462353,
+            "vvadd": 462353
+          },
+          "geomean_predicted_cycles": 463745.63766478776
+        }
+      },
+      "better_predicted_policy": "aware",
+      "predicted_cycles": 463745.63766478776
+    },
+    {
+      "tag": "BigF2Q8-LittleD256-Little-LittleD64-LittleD64-p1-shared",
+      "big": "BigF2Q8",
+      "cache_lines": [
+        256,
+        128,
+        64,
+        64
+      ],
+      "cores": [
+        "BigF2Q8",
+        "LittleD256",
+        "Little",
+        "LittleD64",
+        "LittleD64"
+      ],
+      "known_roster": true,
+      "policies": {
+        "aware": {
+          "by_foreground": {
+            "median": 501061,
+            "multiply": 501061,
+            "qsort": 501061,
+            "rsort": 501061,
+            "towers": 501061,
+            "vvadd": 501061
+          },
+          "geomean_predicted_cycles": 501061.0000000012
+        },
+        "balanced": {
+          "by_foreground": {
+            "median": 467466,
+            "multiply": 477453,
+            "qsort": 501061,
+            "rsort": 459893,
+            "towers": 464698,
+            "vvadd": 463593
+          },
+          "geomean_predicted_cycles": 472160.1043196974
+        }
+      },
+      "better_predicted_policy": "balanced",
+      "predicted_cycles": 472160.1043196974
+    },
+    {
+      "tag": "BigF2Q8-LittleD256-LittleD256-LittleD64-LittleD64-p1-shared",
+      "big": "BigF2Q8",
+      "cache_lines": [
+        256,
+        256,
+        64,
+        64
+      ],
+      "cores": [
+        "BigF2Q8",
+        "LittleD256",
+        "LittleD256",
+        "LittleD64",
+        "LittleD64"
+      ],
+      "known_roster": false,
+      "policies": {
+        "aware": {
+          "by_foreground": {
+            "median": 501061,
+            "multiply": 501061,
+            "qsort": 501061,
+            "rsort": 501061,
+            "towers": 501061,
+            "vvadd": 501061
+          },
+          "geomean_predicted_cycles": 501061.0000000012
+        },
+        "balanced": {
+          "by_foreground": {
+            "median": 467466,
+            "multiply": 477453,
+            "qsort": 501061,
+            "rsort": 459893,
+            "towers": 464698,
+            "vvadd": 463593
+          },
+          "geomean_predicted_cycles": 472160.1043196974
+        }
+      },
+      "better_predicted_policy": "balanced",
+      "predicted_cycles": 472160.1043196974
+    },
+    {
+      "tag": "BigF2Q8-Little-Little-LittleD64-LittleD64-p1-shared",
+      "big": "BigF2Q8",
+      "cache_lines": [
+        128,
+        128,
+        64,
+        64
+      ],
+      "cores": [
+        "BigF2Q8",
+        "Little",
+        "Little",
+        "LittleD64",
+        "LittleD64"
+      ],
+      "known_roster": false,
+      "policies": {
+        "aware": {
+          "by_foreground": {
+            "median": 501061,
+            "multiply": 501061,
+            "qsort": 501061,
+            "rsort": 501061,
+            "towers": 501061,
+            "vvadd": 501061
+          },
+          "geomean_predicted_cycles": 501061.0000000012
+        },
+        "balanced": {
+          "by_foreground": {
+            "median": 467466,
+            "multiply": 477453,
+            "qsort": 501061,
+            "rsort": 462353,
+            "towers": 464698,
+            "vvadd": 463593
+          },
+          "geomean_predicted_cycles": 472580.1054681453
+        }
+      },
+      "better_predicted_policy": "balanced",
+      "predicted_cycles": 472580.1054681453
+    },
+    {
+      "tag": "BigF2Q8-Little-LittleD64-LittleD64-LittleD64-p1-shared",
+      "big": "BigF2Q8",
+      "cache_lines": [
+        128,
+        64,
+        64,
+        64
+      ],
+      "cores": [
+        "BigF2Q8",
+        "Little",
+        "LittleD64",
+        "LittleD64",
+        "LittleD64"
+      ],
+      "known_roster": false,
+      "policies": {
+        "aware": {
+          "by_foreground": {
+            "median": 501061,
+            "multiply": 501061,
+            "qsort": 606512,
+            "rsort": 501061,
+            "towers": 501061,
+            "vvadd": 501061
+          },
+          "geomean_predicted_cycles": 517267.7475735859
+        },
+        "balanced": {
+          "by_foreground": {
+            "median": 501061,
+            "multiply": 501061,
+            "qsort": 606512,
+            "rsort": 501061,
+            "towers": 501061,
+            "vvadd": 501061
+          },
+          "geomean_predicted_cycles": 517267.7475735859
+        }
+      },
+      "better_predicted_policy": "aware",
+      "predicted_cycles": 517267.7475735859
+    },
+    {
+      "tag": "BigF2Q8-LittleD256-LittleD64-LittleD64-LittleD64-p1-shared",
+      "big": "BigF2Q8",
+      "cache_lines": [
+        256,
+        64,
+        64,
+        64
+      ],
+      "cores": [
+        "BigF2Q8",
+        "LittleD256",
+        "LittleD64",
+        "LittleD64",
+        "LittleD64"
+      ],
+      "known_roster": false,
+      "policies": {
+        "aware": {
+          "by_foreground": {
+            "median": 501061,
+            "multiply": 501061,
+            "qsort": 606512,
+            "rsort": 501061,
+            "towers": 501061,
+            "vvadd": 501061
+          },
+          "geomean_predicted_cycles": 517267.7475735859
+        },
+        "balanced": {
+          "by_foreground": {
+            "median": 501061,
+            "multiply": 501061,
+            "qsort": 606512,
+            "rsort": 501061,
+            "towers": 501061,
+            "vvadd": 501061
+          },
+          "geomean_predicted_cycles": 517267.7475735859
+        }
+      },
+      "better_predicted_policy": "aware",
+      "predicted_cycles": 517267.7475735859
+    },
+    {
+      "tag": "BigF2Q8-LittleD64-LittleD64-LittleD64-LittleD64-p1-shared",
+      "big": "BigF2Q8",
+      "cache_lines": [
+        64,
+        64,
+        64,
+        64
+      ],
+      "cores": [
+        "BigF2Q8",
+        "LittleD64",
+        "LittleD64",
+        "LittleD64",
+        "LittleD64"
+      ],
+      "known_roster": false,
+      "policies": {
+        "aware": {
+          "by_foreground": {
+            "median": 611633,
+            "multiply": 611633,
+            "qsort": 611633,
+            "rsort": 611633,
+            "towers": 611633,
+            "vvadd": 611633
+          },
+          "geomean_predicted_cycles": 611633.0000000005
+        },
+        "balanced": {
+          "by_foreground": {
+            "median": 611912,
+            "multiply": 611633,
+            "qsort": 611633,
+            "rsort": 611633,
+            "towers": 611633,
+            "vvadd": 611806
+          },
+          "geomean_predicted_cycles": 611708.3232916504
+        }
+      },
+      "better_predicted_policy": "aware",
+      "predicted_cycles": 611633.0000000005
+    },
+    {
+      "tag": "BigQ8-LittleD256-LittleD256-LittleD256-LittleD256-p1-shared",
+      "big": "BigQ8",
+      "cache_lines": [
+        256,
+        256,
+        256,
+        256
+      ],
+      "cores": [
+        "BigQ8",
+        "LittleD256",
+        "LittleD256",
+        "LittleD256",
+        "LittleD256"
+      ],
+      "known_roster": true,
+      "policies": {
+        "aware": {
+          "by_foreground": {
+            "median": 427847,
+            "multiply": 427847,
+            "qsort": 452661,
+            "rsort": 427847,
+            "towers": 427847,
+            "vvadd": 427847
+          },
+          "geomean_predicted_cycles": 431886.1287712646
+        },
+        "balanced": {
+          "by_foreground": {
+            "median": 427847,
+            "multiply": 427847,
+            "qsort": 449541,
+            "rsort": 427847,
+            "towers": 427847,
+            "vvadd": 427847
+          },
+          "geomean_predicted_cycles": 431388.56328185654
+        }
+      },
+      "better_predicted_policy": "balanced",
+      "predicted_cycles": 431388.56328185654
+    },
+    {
+      "tag": "BigQ8-LittleD256-LittleD256-LittleD256-Little-p1-shared",
+      "big": "BigQ8",
+      "cache_lines": [
+        256,
+        256,
+        256,
+        128
+      ],
+      "cores": [
+        "BigQ8",
+        "LittleD256",
+        "LittleD256",
+        "LittleD256",
+        "Little"
+      ],
+      "known_roster": false,
+      "policies": {
+        "aware": {
+          "by_foreground": {
+            "median": 457066,
+            "multiply": 462353,
+            "qsort": 462353,
+            "rsort": 449541,
+            "towers": 454267,
+            "vvadd": 453273
+          },
+          "geomean_predicted_cycles": 456451.2882406682
+        },
+        "balanced": {
+          "by_foreground": {
+            "median": 455096,
+            "multiply": 455096,
+            "qsort": 449541,
+            "rsort": 449541,
+            "towers": 454267,
+            "vvadd": 453273
+          },
+          "geomean_predicted_cycles": 452796.0348758458
+        }
+      },
+      "better_predicted_policy": "balanced",
+      "predicted_cycles": 452796.0348758458
+    },
+    {
+      "tag": "BigQ8-LittleD256-LittleD256-LittleD256-LittleD64-p1-shared",
+      "big": "BigQ8",
+      "cache_lines": [
+        256,
+        256,
+        256,
+        64
+      ],
+      "cores": [
+        "BigQ8",
+        "LittleD256",
+        "LittleD256",
+        "LittleD256",
+        "LittleD64"
+      ],
+      "known_roster": false,
+      "policies": {
+        "aware": {
+          "by_foreground": {
+            "median": 457066,
+            "multiply": 467055,
+            "qsort": 501061,
+            "rsort": 449541,
+            "towers": 454267,
+            "vvadd": 453273
+          },
+          "geomean_predicted_cycles": 463389.6345224269
+        },
+        "balanced": {
+          "by_foreground": {
+            "median": 457066,
+            "multiply": 467055,
+            "qsort": 449541,
+            "rsort": 449541,
+            "towers": 454267,
+            "vvadd": 453273
+          },
+          "geomean_predicted_cycles": 455085.2567060485
+        }
+      },
+      "better_predicted_policy": "balanced",
+      "predicted_cycles": 455085.2567060485
+    },
+    {
+      "tag": "BigQ8-LittleD256-LittleD256-Little-Little-p1-shared",
+      "big": "BigQ8",
+      "cache_lines": [
+        256,
+        256,
+        128,
+        128
+      ],
+      "cores": [
+        "BigQ8",
+        "LittleD256",
+        "LittleD256",
+        "Little",
+        "Little"
+      ],
+      "known_roster": false,
+      "policies": {
+        "aware": {
+          "by_foreground": {
+            "median": 462353,
+            "multiply": 462353,
+            "qsort": 462353,
+            "rsort": 462353,
+            "towers": 462353,
+            "vvadd": 462353
+          },
+          "geomean_predicted_cycles": 462352.9999999996
+        },
+        "balanced": {
+          "by_foreground": {
+            "median": 455096,
+            "multiply": 455096,
+            "qsort": 455096,
+            "rsort": 455096,
+            "towers": 455096,
+            "vvadd": 455096
+          },
+          "geomean_predicted_cycles": 455096.00000000047
+        }
+      },
+      "better_predicted_policy": "balanced",
+      "predicted_cycles": 455096.00000000047
+    },
+    {
+      "tag": "BigQ8-LittleD256-Little-Little-Little-p1-shared",
+      "big": "BigQ8",
+      "cache_lines": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "cores": [
+        "BigQ8",
+        "LittleD256",
+        "Little",
+        "Little",
+        "Little"
+      ],
+      "known_roster": false,
+      "policies": {
+        "aware": {
+          "by_foreground": {
+            "median": 462353,
+            "multiply": 462353,
+            "qsort": 462353,
+            "rsort": 462353,
+            "towers": 462353,
+            "vvadd": 462353
+          },
+          "geomean_predicted_cycles": 462352.9999999996
+        },
+        "balanced": {
+          "by_foreground": {
+            "median": 457066,
+            "multiply": 462353,
+            "qsort": 455096,
+            "rsort": 455096,
+            "towers": 455096,
+            "vvadd": 455096
+          },
+          "geomean_predicted_cycles": 456626.1492752978
+        }
+      },
+      "better_predicted_policy": "balanced",
+      "predicted_cycles": 456626.1492752978
+    },
+    {
+      "tag": "BigQ8-LittleD256-Little-Little-LittleD64-p1-shared",
+      "big": "BigQ8",
+      "cache_lines": [
+        256,
+        128,
+        128,
+        64
+      ],
+      "cores": [
+        "BigQ8",
+        "LittleD256",
+        "Little",
+        "Little",
+        "LittleD64"
+      ],
+      "known_roster": false,
+      "policies": {
+        "aware": {
+          "by_foreground": {
+            "median": 462353,
+            "multiply": 467055,
+            "qsort": 462353,
+            "rsort": 462353,
+            "towers": 462353,
+            "vvadd": 462353
+          },
+          "geomean_predicted_cycles": 463133.366461023
+        },
+        "balanced": {
+          "by_foreground": {
+            "median": 457066,
+            "multiply": 467055,
+            "qsort": 455096,
+            "rsort": 455096,
+            "towers": 455096,
+            "vvadd": 455096
+          },
+          "geomean_predicted_cycles": 457396.8498701254
+        }
+      },
+      "better_predicted_policy": "balanced",
+      "predicted_cycles": 457396.8498701254
+    },
+    {
+      "tag": "BigQ8-LittleD256-LittleD256-Little-LittleD64-p1-shared",
+      "big": "BigQ8",
+      "cache_lines": [
+        256,
+        256,
+        128,
+        64
+      ],
+      "cores": [
+        "BigQ8",
+        "LittleD256",
+        "LittleD256",
+        "Little",
+        "LittleD64"
+      ],
+      "known_roster": false,
+      "policies": {
+        "aware": {
+          "by_foreground": {
+            "median": 462353,
+            "multiply": 467055,
+            "qsort": 462353,
+            "rsort": 462353,
+            "towers": 462353,
+            "vvadd": 462353
+          },
+          "geomean_predicted_cycles": 463133.366461023
+        },
+        "balanced": {
+          "by_foreground": {
+            "median": 457066,
+            "multiply": 467055,
+            "qsort": 455096,
+            "rsort": 455096,
+            "towers": 455096,
+            "vvadd": 455096
+          },
+          "geomean_predicted_cycles": 457396.8498701254
+        }
+      },
+      "better_predicted_policy": "balanced",
+      "predicted_cycles": 457396.8498701254
+    },
+    {
+      "tag": "BigQ8-Little-Little-Little-Little-p1-shared",
+      "big": "BigQ8",
+      "cache_lines": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "cores": [
+        "BigQ8",
+        "Little",
+        "Little",
+        "Little",
+        "Little"
+      ],
+      "known_roster": true,
+      "policies": {
+        "aware": {
+          "by_foreground": {
+            "median": 462353,
+            "multiply": 462353,
+            "qsort": 462353,
+            "rsort": 462353,
+            "towers": 462353,
+            "vvadd": 462353
+          },
+          "geomean_predicted_cycles": 462352.9999999996
+        },
+        "balanced": {
+          "by_foreground": {
+            "median": 462353,
+            "multiply": 462353,
+            "qsort": 462353,
+            "rsort": 462353,
+            "towers": 462353,
+            "vvadd": 462353
+          },
+          "geomean_predicted_cycles": 462352.9999999996
+        }
+      },
+      "better_predicted_policy": "aware",
+      "predicted_cycles": 462352.9999999996
+    },
+    {
+      "tag": "BigQ8-Little-Little-Little-LittleD64-p1-shared",
+      "big": "BigQ8",
+      "cache_lines": [
+        128,
+        128,
+        128,
+        64
+      ],
+      "cores": [
+        "BigQ8",
+        "Little",
+        "Little",
+        "Little",
+        "LittleD64"
+      ],
+      "known_roster": false,
+      "policies": {
+        "aware": {
+          "by_foreground": {
+            "median": 462353,
+            "multiply": 467055,
+            "qsort": 462353,
+            "rsort": 462353,
+            "towers": 462353,
+            "vvadd": 462353
+          },
+          "geomean_predicted_cycles": 463133.366461023
+        },
+        "balanced": {
+          "by_foreground": {
+            "median": 462353,
+            "multiply": 467055,
+            "qsort": 462353,
+            "rsort": 462353,
+            "towers": 462353,
+            "vvadd": 462353
+          },
+          "geomean_predicted_cycles": 463133.366461023
+        }
+      },
+      "better_predicted_policy": "aware",
+      "predicted_cycles": 463133.366461023
+    },
+    {
+      "tag": "BigQ8-LittleD256-Little-LittleD64-LittleD64-p1-shared",
+      "big": "BigQ8",
+      "cache_lines": [
+        256,
+        128,
+        64,
+        64
+      ],
+      "cores": [
+        "BigQ8",
+        "LittleD256",
+        "Little",
+        "LittleD64",
+        "LittleD64"
+      ],
+      "known_roster": false,
+      "policies": {
+        "aware": {
+          "by_foreground": {
+            "median": 501061,
+            "multiply": 501061,
+            "qsort": 501061,
+            "rsort": 501061,
+            "towers": 501061,
+            "vvadd": 501061
+          },
+          "geomean_predicted_cycles": 501061.0000000012
+        },
+        "balanced": {
+          "by_foreground": {
+            "median": 466956,
+            "multiply": 476945,
+            "qsort": 501061,
+            "rsort": 459431,
+            "towers": 464157,
+            "vvadd": 463163
+          },
+          "geomean_predicted_cycles": 471746.82576762384
+        }
+      },
+      "better_predicted_policy": "balanced",
+      "predicted_cycles": 471746.82576762384
+    },
+    {
+      "tag": "BigQ8-LittleD256-LittleD256-LittleD64-LittleD64-p1-shared",
+      "big": "BigQ8",
+      "cache_lines": [
+        256,
+        256,
+        64,
+        64
+      ],
+      "cores": [
+        "BigQ8",
+        "LittleD256",
+        "LittleD256",
+        "LittleD64",
+        "LittleD64"
+      ],
+      "known_roster": false,
+      "policies": {
+        "aware": {
+          "by_foreground": {
+            "median": 501061,
+            "multiply": 501061,
+            "qsort": 501061,
+            "rsort": 501061,
+            "towers": 501061,
+            "vvadd": 501061
+          },
+          "geomean_predicted_cycles": 501061.0000000012
+        },
+        "balanced": {
+          "by_foreground": {
+            "median": 466956,
+            "multiply": 476945,
+            "qsort": 501061,
+            "rsort": 459431,
+            "towers": 464157,
+            "vvadd": 463163
+          },
+          "geomean_predicted_cycles": 471746.82576762384
+        }
+      },
+      "better_predicted_policy": "balanced",
+      "predicted_cycles": 471746.82576762384
+    },
+    {
+      "tag": "BigQ8-Little-Little-LittleD64-LittleD64-p1-shared",
+      "big": "BigQ8",
+      "cache_lines": [
+        128,
+        128,
+        64,
+        64
+      ],
+      "cores": [
+        "BigQ8",
+        "Little",
+        "Little",
+        "LittleD64",
+        "LittleD64"
+      ],
+      "known_roster": false,
+      "policies": {
+        "aware": {
+          "by_foreground": {
+            "median": 501061,
+            "multiply": 501061,
+            "qsort": 501061,
+            "rsort": 501061,
+            "towers": 501061,
+            "vvadd": 501061
+          },
+          "geomean_predicted_cycles": 501061.0000000012
+        },
+        "balanced": {
+          "by_foreground": {
+            "median": 466956,
+            "multiply": 476945,
+            "qsort": 501061,
+            "rsort": 462353,
+            "towers": 464157,
+            "vvadd": 463163
+          },
+          "geomean_predicted_cycles": 472245.56060056295
+        }
+      },
+      "better_predicted_policy": "balanced",
+      "predicted_cycles": 472245.56060056295
+    },
+    {
+      "tag": "BigQ8-Little-LittleD64-LittleD64-LittleD64-p1-shared",
+      "big": "BigQ8",
+      "cache_lines": [
+        128,
+        64,
+        64,
+        64
+      ],
+      "cores": [
+        "BigQ8",
+        "Little",
+        "LittleD64",
+        "LittleD64",
+        "LittleD64"
+      ],
+      "known_roster": false,
+      "policies": {
+        "aware": {
+          "by_foreground": {
+            "median": 501061,
+            "multiply": 501061,
+            "qsort": 602687,
+            "rsort": 501061,
+            "towers": 501061,
+            "vvadd": 501061
+          },
+          "geomean_predicted_cycles": 516722.6172888908
+        },
+        "balanced": {
+          "by_foreground": {
+            "median": 501061,
+            "multiply": 501061,
+            "qsort": 602687,
+            "rsort": 501061,
+            "towers": 501061,
+            "vvadd": 501061
+          },
+          "geomean_predicted_cycles": 516722.6172888908
+        }
+      },
+      "better_predicted_policy": "aware",
+      "predicted_cycles": 516722.6172888908
+    },
+    {
+      "tag": "BigQ8-LittleD256-LittleD64-LittleD64-LittleD64-p1-shared",
+      "big": "BigQ8",
+      "cache_lines": [
+        256,
+        64,
+        64,
+        64
+      ],
+      "cores": [
+        "BigQ8",
+        "LittleD256",
+        "LittleD64",
+        "LittleD64",
+        "LittleD64"
+      ],
+      "known_roster": false,
+      "policies": {
+        "aware": {
+          "by_foreground": {
+            "median": 501061,
+            "multiply": 501061,
+            "qsort": 602687,
+            "rsort": 501061,
+            "towers": 501061,
+            "vvadd": 501061
+          },
+          "geomean_predicted_cycles": 516722.6172888908
+        },
+        "balanced": {
+          "by_foreground": {
+            "median": 501061,
+            "multiply": 501061,
+            "qsort": 602687,
+            "rsort": 501061,
+            "towers": 501061,
+            "vvadd": 501061
+          },
+          "geomean_predicted_cycles": 516722.6172888908
+        }
+      },
+      "better_predicted_policy": "aware",
+      "predicted_cycles": 516722.6172888908
+    },
+    {
+      "tag": "BigQ8-LittleD64-LittleD64-LittleD64-LittleD64-p1-shared",
+      "big": "BigQ8",
+      "cache_lines": [
+        64,
+        64,
+        64,
+        64
+      ],
+      "cores": [
+        "BigQ8",
+        "LittleD64",
+        "LittleD64",
+        "LittleD64",
+        "LittleD64"
+      ],
+      "known_roster": false,
+      "policies": {
+        "aware": {
+          "by_foreground": {
+            "median": 611633,
+            "multiply": 611633,
+            "qsort": 611633,
+            "rsort": 611633,
+            "towers": 611633,
+            "vvadd": 611633
+          },
+          "geomean_predicted_cycles": 611633.0000000005
+        },
+        "balanced": {
+          "by_foreground": {
+            "median": 611912,
+            "multiply": 611912,
+            "qsort": 611633,
+            "rsort": 611712,
+            "towers": 611633,
+            "vvadd": 611806
+          },
+          "geomean_predicted_cycles": 611767.9887619461
+        }
+      },
+      "better_predicted_policy": "aware",
+      "predicted_cycles": 611633.0000000005
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "verified": true,
+  "tag": "Little-Little-p0-shared",
+  "flow": "partition",
+  "cores": [
+    "Little",
+    "Little"
+  ],
+  "exe_sha256": "4f37b06ba33e70606850c397fa9a847be03bdc346492f33d6b94b558692f3cc3",
+  "netlist_sha256": "c68247f17670de03d69bdd3d17d074d1080c27bb84da4cb2009db904f7c96a1a",
+  "ppa_report_sha256": "deb34d530e9faeb20946fdb7b1b3b0a5040234add2c092ea4c3ab9608dec5eb7",
+  "simulation_build_sha256": "658f3c82bcfe8bf1b2b262f8a8b79c560bf80cc61cde353f5c9622e780c72007"
+}

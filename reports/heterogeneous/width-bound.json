@@ -1,0 +1,106 @@
+{
+  "profiles": [
+    "Little",
+    "LittleD64",
+    "LittleD256",
+    "LittleF8",
+    "LittleQ4",
+    "LittleD256F8",
+    "LittleD256Q4",
+    "LittleD64F8"
+  ],
+  "method": "One immutable unmodified single-thread foreground per job, FE_WIDTH=BE_WIDTH=1. Through its mandatory last exit store, all earlier architectural instructions must pass single-lane dispatch. Subtract one cycle for start-edge convention. Additional independent jobs, extra memory ports and cache parameters cannot shorten this instruction-issue lower bound.",
+  "cases": {
+    "median": {
+      "instructions_through_exit": 6961,
+      "golden_result": 0,
+      "reference_big_cycles": 7518,
+      "FE1_optimistic_minimum_cycles": 6960,
+      "lower_bound_ratio": 0.9257781324820431,
+      "violated_tolerance": [],
+      "trace_sha256": "aa90a3171db87384615900372c69351c4b610cf394b217022d8789a1d5c355a9",
+      "image_sha256": "f744d083b624c0a4c6ffd11ecfc8d9bfa4150de0ef2dc4f712b55c80df2f9c7b"
+    },
+    "multiply": {
+      "instructions_through_exit": 21722,
+      "golden_result": 0,
+      "reference_big_cycles": 17506,
+      "FE1_optimistic_minimum_cycles": 21721,
+      "lower_bound_ratio": 1.240774591568605,
+      "violated_tolerance": [
+        0,
+        0.1,
+        0.2
+      ],
+      "trace_sha256": "6a0759ecd896761140a23de0ce7e198e8e3cd25fe3197a84164ad403fd3b9d57",
+      "image_sha256": "b0f919fb75b044c55eacaa6257e37cebbdb0fde0b89b9b6595c2a2b5045ed98a"
+    },
+    "qsort": {
+      "instructions_through_exit": 139900,
+      "golden_result": 0,
+      "reference_big_cycles": 143280,
+      "FE1_optimistic_minimum_cycles": 139899,
+      "lower_bound_ratio": 0.9764028475711892,
+      "violated_tolerance": [],
+      "trace_sha256": "8edd53a0bb99bc6a4ca0a9fbe15b3f75f859455e59a87598060c68d7c05bc941",
+      "image_sha256": "7c16681f12753d7f65a34a19586f50dd11698b50c133a0f91198528a3c720d45"
+    },
+    "rsort": {
+      "instructions_through_exit": 195719,
+      "golden_result": 0,
+      "reference_big_cycles": 153139,
+      "FE1_optimistic_minimum_cycles": 195718,
+      "lower_bound_ratio": 1.2780415178367366,
+      "violated_tolerance": [
+        0,
+        0.1,
+        0.2
+      ],
+      "trace_sha256": "b4028e30c1e8d520ba7ff00b4fe05a052feefc95fc96f8a732a68615d6a752b6",
+      "image_sha256": "5f8be6b419b77f0119ab120050642641763fe44e5d0d9c6d262349cc99e84100"
+    },
+    "towers": {
+      "instructions_through_exit": 5278,
+      "golden_result": 0,
+      "reference_big_cycles": 4719,
+      "FE1_optimistic_minimum_cycles": 5277,
+      "lower_bound_ratio": 1.1182453909726637,
+      "violated_tolerance": [
+        0,
+        0.1
+      ],
+      "trace_sha256": "3946215d6fc6f2884da484db75a2baad70890d7fd30fb36cc95c299c6d62beca",
+      "image_sha256": "d11db70f511e791eee92b05e28cbbfddd5e99876caf130aece4a02b51b3e274a"
+    },
+    "vvadd": {
+      "instructions_through_exit": 4524,
+      "golden_result": 0,
+      "reference_big_cycles": 3725,
+      "FE1_optimistic_minimum_cycles": 4523,
+      "lower_bound_ratio": 1.2142281879194632,
+      "violated_tolerance": [
+        0,
+        0.1,
+        0.2
+      ],
+      "trace_sha256": "b2a06076ff835c6e35e77e4a79a4059acc73c5ae36cc3a16bf4405b9295d98b6",
+      "image_sha256": "88d3596214484a39f37f31100f1ca7a7e5f9953b61978da0c881b4069eb52f92"
+    }
+  },
+  "primary_batch_instructions": 1496416,
+  "batch_lower_bound_by_total_dispatch_width": {
+    "1": 1496415,
+    "2": 748207,
+    "3": 498805,
+    "4": 374103,
+    "5": 299283,
+    "6": 249402,
+    "7": 213773,
+    "8": 187051,
+    "9": 166268,
+    "10": 149641,
+    "11": 136037,
+    "12": 124701
+  },
+  "batch_bound_method": "Four copies of each immutable binary. Each architectural instruction through a job's exit must pass its core's in-order dispatch, even when the exit MMIO is observed before all pipeline state drains. Sum physical dispatch slots across cores, assume ideal utilization, and conservatively discount a cycle."
+}

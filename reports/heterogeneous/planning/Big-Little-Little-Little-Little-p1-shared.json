@@ -1,0 +1,188 @@
+{
+  "topology": [
+    "Big",
+    "Little",
+    "Little",
+    "Little",
+    "Little"
+  ],
+  "python": "3.13.12",
+  "host_cpu": "AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD",
+  "sample_repetitions": 200,
+  "priority": 1,
+  "one_time_cost_table_assumption": "isolated RTL costs already loaded; numbers include construction/shuffling of the batch and planning, exclude file IO and performance-model calibration",
+  "descriptor_load_clocks": 24,
+  "formal_hardware_timing": "start edge to last visible checked result; descriptor preload occurs before simultaneous release",
+  "walltime_note": "host timings are contextual measurements, not RTL clock cycles. Store a fixed manifest once if replaying identical work.",
+  "planner": [
+    {
+      "front": "median",
+      "policy": "aware",
+      "median_us": 293.05,
+      "min_us": 150.9,
+      "p90_us": 319.8
+    },
+    {
+      "front": "median",
+      "policy": "cyclic",
+      "median_us": 64.4,
+      "min_us": 47.6,
+      "p90_us": 76.7
+    },
+    {
+      "front": "median",
+      "policy": "fifo-predicted",
+      "median_us": 79.05,
+      "min_us": 46.0,
+      "p90_us": 97.1
+    },
+    {
+      "front": "median",
+      "policy": "runtime-fifo",
+      "median_us": 21.9,
+      "min_us": 20.1,
+      "p90_us": 22.7
+    },
+    {
+      "front": "multiply",
+      "policy": "aware",
+      "median_us": 295.35,
+      "min_us": 150.1,
+      "p90_us": 316.7
+    },
+    {
+      "front": "multiply",
+      "policy": "cyclic",
+      "median_us": 61.7,
+      "min_us": 33.4,
+      "p90_us": 65.0
+    },
+    {
+      "front": "multiply",
+      "policy": "fifo-predicted",
+      "median_us": 93.0,
+      "min_us": 45.9,
+      "p90_us": 96.8
+    },
+    {
+      "front": "multiply",
+      "policy": "runtime-fifo",
+      "median_us": 20.05,
+      "min_us": 14.5,
+      "p90_us": 21.2
+    },
+    {
+      "front": "qsort",
+      "policy": "aware",
+      "median_us": 153.65,
+      "min_us": 149.5,
+      "p90_us": 230.0
+    },
+    {
+      "front": "qsort",
+      "policy": "cyclic",
+      "median_us": 40.05,
+      "min_us": 33.0,
+      "p90_us": 52.6
+    },
+    {
+      "front": "qsort",
+      "policy": "fifo-predicted",
+      "median_us": 92.7,
+      "min_us": 47.0,
+      "p90_us": 99.2
+    },
+    {
+      "front": "qsort",
+      "policy": "runtime-fifo",
+      "median_us": 21.65,
+      "min_us": 18.3,
+      "p90_us": 22.6
+    },
+    {
+      "front": "rsort",
+      "policy": "aware",
+      "median_us": 290.0,
+      "min_us": 152.0,
+      "p90_us": 340.0
+    },
+    {
+      "front": "rsort",
+      "policy": "cyclic",
+      "median_us": 34.7,
+      "min_us": 33.3,
+      "p90_us": 62.2
+    },
+    {
+      "front": "rsort",
+      "policy": "fifo-predicted",
+      "median_us": 83.1,
+      "min_us": 46.5,
+      "p90_us": 107.3
+    },
+    {
+      "front": "rsort",
+      "policy": "runtime-fifo",
+      "median_us": 21.5,
+      "min_us": 14.7,
+      "p90_us": 22.6
+    },
+    {
+      "front": "towers",
+      "policy": "aware",
+      "median_us": 204.8,
+      "min_us": 151.8,
+      "p90_us": 308.8
+    },
+    {
+      "front": "towers",
+      "policy": "cyclic",
+      "median_us": 35.7,
+      "min_us": 33.5,
+      "p90_us": 55.5
+    },
+    {
+      "front": "towers",
+      "policy": "fifo-predicted",
+      "median_us": 47.85,
+      "min_us": 45.5,
+      "p90_us": 76.6
+    },
+    {
+      "front": "towers",
+      "policy": "runtime-fifo",
+      "median_us": 21.7,
+      "min_us": 18.4,
+      "p90_us": 22.3
+    },
+    {
+      "front": "vvadd",
+      "policy": "aware",
+      "median_us": 155.25,
+      "min_us": 149.2,
+      "p90_us": 230.7
+    },
+    {
+      "front": "vvadd",
+      "policy": "cyclic",
+      "median_us": 35.9,
+      "min_us": 33.3,
+      "p90_us": 63.7
+    },
+    {
+      "front": "vvadd",
+      "policy": "fifo-predicted",
+      "median_us": 94.5,
+      "min_us": 45.3,
+      "p90_us": 96.4
+    },
+    {
+      "front": "vvadd",
+      "policy": "runtime-fifo",
+      "median_us": 14.5,
+      "min_us": 14.1,
+      "p90_us": 18.5
+    }
+  ],
+  "offline_integer_solver": []
+}

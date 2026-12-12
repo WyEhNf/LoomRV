@@ -1,0 +1,10 @@
+{
+  "foreground": "vvadd",
+  "model": "Big-Little-Little-Little-Little-p1-shared",
+  "isolated_foreground_cycles": 3889,
+  "co_run_foreground_cycles": 3941,
+  "stress_latency_ratio": 1.0133710465415273,
+  "batch_cycles": 695721,
+  "exe_sha256": "76ac24f3263391190d387a56bb80c6eb1656750010116eb074ed8ad5de289195",
+  "note": "Staggered AR, AW and W acceptance; excluded from primary ranking."
+}

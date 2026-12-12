@@ -1,0 +1,19 @@
+{
+  "pass": true,
+  "counts": {
+    "priority": 0,
+    "cycles": 3200,
+    "reads": 1037,
+    "writes": 967,
+    "exits": 138,
+    "read_full": 1038,
+    "write_full": 533,
+    "aw_first": 607,
+    "w_first": 602
+  },
+  "source_sha256": {
+    "cluster_fabric.sv": "971bd9b8bbc9d4d45341b2a6ac244ccb1f2592c08acaac3c473549a244ec538a",
+    "fabric_tb.sv": "96a8cba542594f617a657f51d63546dd7c0d8eac7d7ccb51767b59275948a0b3"
+  },
+  "log": "PASS priority=0 cycles=3200 reads=1037 writes=967 exits=138 read_full=1038 write_full=533 aw_first=607 w_first=602\nE:\\Verilog_cpu\\experiments\\heterogeneous\\fabric_tb.sv:101: $finish called at 32030 (1s)\n"
+}

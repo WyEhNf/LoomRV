@@ -1,0 +1,418 @@
+{
+  "phase": "calibration only",
+  "primary_flow": "partition",
+  "complete_reference_um2": 65875.470312,
+  "ranked_best_physical_and_performance": {
+    "1.00": {
+      "mixed": {
+        "key": "Big-LittleD256-LittleD256-LittleD256-p1-shared@balanced",
+        "calibration_cycles": 498086.45339925244,
+        "max_foreground_ratio": 1.0,
+        "area_um2": 62356.116771,
+        "fmax_mhz": 418.9852700490998,
+        "physical_status": "qualified hardware"
+      },
+      "homogeneous": {
+        "key": "Big-p1-shared@aware",
+        "calibration_cycles": 1319686.000000001,
+        "max_foreground_ratio": 1.0,
+        "area_um2": 33030.974256,
+        "fmax_mhz": 486.6920152091255,
+        "physical_status": "qualified hardware"
+      }
+    },
+    "1.10": {
+      "mixed": {
+        "key": "BigQ8-Little-Little-LittleD64-LittleD64-p1-shared@balanced",
+        "calibration_cycles": 479515.77413733385,
+        "max_foreground_ratio": 1.000057123272021,
+        "area_um2": 65659.08452,
+        "fmax_mhz": 425.07264425072646,
+        "physical_status": "qualified hardware"
+      },
+      "homogeneous": {
+        "key": "BigQ8-BigQ8-p1-shared@balanced",
+        "calibration_cycles": 662091.2287843561,
+        "max_foreground_ratio": 1.000057123272021,
+        "area_um2": 64895.023632,
+        "fmax_mhz": 459.19282511210764,
+        "physical_status": "qualified hardware"
+      }
+    },
+    "1.20": {
+      "mixed": {
+        "key": "BigQ8-Little-Little-LittleD64-LittleD64-p1-shared@balanced",
+        "calibration_cycles": 479515.77413733385,
+        "max_foreground_ratio": 1.000057123272021,
+        "area_um2": 65659.08452,
+        "fmax_mhz": 425.07264425072646,
+        "physical_status": "qualified hardware"
+      },
+      "homogeneous": {
+        "key": "BigQ8-BigQ8-p1-shared@balanced",
+        "calibration_cycles": 662091.2287843561,
+        "max_foreground_ratio": 1.000057123272021,
+        "area_um2": 64895.023632,
+        "fmax_mhz": 459.19282511210764,
+        "physical_status": "qualified hardware"
+      }
+    }
+  },
+  "unresolved_faster_measured_by_tolerance_and_class": {
+    "1.00 mixed": [],
+    "1.00 homogeneous": [],
+    "1.10 mixed": [],
+    "1.10 homogeneous": [],
+    "1.20 mixed": [],
+    "1.20 homogeneous": []
+  },
+  "recommended_primary": "BigQ8-Little-Little-LittleD64-LittleD64-p1-shared@balanced",
+  "recommended_controls": [
+    "Big-p1-shared@aware",
+    "BigQ8-BigQ8-p1-shared@balanced",
+    "Big-Big-p0-shared@balanced",
+    "BigQ8-BigQ8-p0-shared@balanced",
+    "BigQ8-BigQ8-p1-shared@aware",
+    "BigQ8-BigQ8-p1-shared@runtime-fifo"
+  ],
+  "roster_with_incomplete_primary_performance_or_QoS_failure": [
+    {
+      "tag": "Big-Little-Little-Little-Little-p0-shared",
+      "status": "above complete-system area budget",
+      "optimistic_batch_cycle_bound": 249402,
+      "partial_or_complete_policies": [
+        {
+          "name": "aware",
+          "cases": 12,
+          "max_observed_foreground_ratio": 1.170738255033557
+        },
+        {
+          "name": "balanced",
+          "cases": 12,
+          "max_observed_foreground_ratio": 1.1822818791946308
+        }
+      ]
+    },
+    {
+      "tag": "Big-Little-Little-Little-p0-shared",
+      "status": "foreground failed for every measured mapping",
+      "optimistic_batch_cycle_bound": 299283,
+      "partial_or_complete_policies": [
+        {
+          "name": "aware",
+          "cases": 6,
+          "max_observed_foreground_ratio": 1.1009395973154363
+        },
+        {
+          "name": "balanced",
+          "cases": 12,
+          "max_observed_foreground_ratio": 1.1500671140939598
+        }
+      ]
+    },
+    {
+      "tag": "Big-Little-Little-LittleD64-LittleD64-p1-shared",
+      "status": "above complete-system area budget",
+      "optimistic_batch_cycle_bound": 249402,
+      "partial_or_complete_policies": []
+    },
+    {
+      "tag": "Big-LittleD256-LittleD256-LittleD256-LittleD256-p0-shared",
+      "status": "above complete-system area budget",
+      "optimistic_batch_cycle_bound": 249402,
+      "partial_or_complete_policies": []
+    },
+    {
+      "tag": "Big-LittleD64-LittleD64-LittleD64-LittleD64-p0-shared",
+      "status": "foreground failed for every measured mapping",
+      "optimistic_batch_cycle_bound": 249402,
+      "partial_or_complete_policies": [
+        {
+          "name": "aware",
+          "cases": 12,
+          "max_observed_foreground_ratio": 1.246979865771812
+        },
+        {
+          "name": "balanced",
+          "cases": 12,
+          "max_observed_foreground_ratio": 1.1363758389261744
+        }
+      ]
+    },
+    {
+      "tag": "Big-LittleD64-LittleD64-LittleD64-p0-shared",
+      "status": "foreground failed for every measured mapping",
+      "optimistic_batch_cycle_bound": 299283,
+      "partial_or_complete_policies": [
+        {
+          "name": "aware",
+          "cases": 12,
+          "max_observed_foreground_ratio": 1.1522147651006711
+        },
+        {
+          "name": "balanced",
+          "cases": 12,
+          "max_observed_foreground_ratio": 1.1522147651006711
+        }
+      ]
+    },
+    {
+      "tag": "Big-LittleF8-LittleF8-LittleF8-LittleF8-p0-shared",
+      "status": "mapped tiles alone exceed the complete reference area",
+      "optimistic_batch_cycle_bound": 249402,
+      "partial_or_complete_policies": []
+    },
+    {
+      "tag": "Big-LittleF8-LittleF8-LittleF8-p0-shared",
+      "status": "foreground failed for every measured mapping",
+      "optimistic_batch_cycle_bound": 299283,
+      "partial_or_complete_policies": [
+        {
+          "name": "aware",
+          "cases": 2,
+          "max_observed_foreground_ratio": 1.1009395973154363
+        },
+        {
+          "name": "balanced",
+          "cases": 6,
+          "max_observed_foreground_ratio": 1.1441610738255032
+        }
+      ]
+    },
+    {
+      "tag": "BigF2Q8-BigF2Q8-LittleD64F8-p1-shared",
+      "status": "mapped tiles alone exceed the complete reference area",
+      "optimistic_batch_cycle_bound": 299283,
+      "partial_or_complete_policies": []
+    },
+    {
+      "tag": "BigF2Q8-Little-Little-Little-Little-p0-shared",
+      "status": "mapped tiles alone exceed the complete reference area",
+      "optimistic_batch_cycle_bound": 249402,
+      "partial_or_complete_policies": [
+        {
+          "name": "aware",
+          "cases": 12,
+          "max_observed_foreground_ratio": 1.1812080536912752
+        },
+        {
+          "name": "balanced",
+          "cases": 12,
+          "max_observed_foreground_ratio": 1.1578523489932886
+        }
+      ]
+    },
+    {
+      "tag": "BigF2Q8-Little-Little-Little-LittleD64-p1-shared",
+      "status": "above complete-system area budget",
+      "optimistic_batch_cycle_bound": 249402,
+      "partial_or_complete_policies": []
+    },
+    {
+      "tag": "BigF2Q8-LittleD256F8-LittleD256F8-LittleD256F8-LittleD256F8-p0-shared",
+      "status": "mapped tiles alone exceed the complete reference area",
+      "optimistic_batch_cycle_bound": 249402,
+      "partial_or_complete_policies": [
+        {
+          "name": "aware",
+          "cases": 12,
+          "max_observed_foreground_ratio": 1.1116778523489932
+        }
+      ]
+    },
+    {
+      "tag": "BigF2Q8-LittleD64F8-LittleD64F8-LittleD64F8-LittleD64F8-p0-shared",
+      "status": "foreground failed for every measured mapping",
+      "optimistic_batch_cycle_bound": 249402,
+      "partial_or_complete_policies": [
+        {
+          "name": "aware",
+          "cases": 12,
+          "max_observed_foreground_ratio": 1.2204026845637583
+        }
+      ]
+    },
+    {
+      "tag": "BigF2Q8-LittleF8-LittleF8-LittleF8-LittleF8-p0-shared",
+      "status": "foreground failed for every measured mapping",
+      "optimistic_batch_cycle_bound": 249402,
+      "partial_or_complete_policies": [
+        {
+          "name": "aware",
+          "cases": 12,
+          "max_observed_foreground_ratio": 1.1812080536912752
+        }
+      ]
+    },
+    {
+      "tag": "BigQ8-Little-Little-Little-Little-p0-shared",
+      "status": "mapped tiles alone exceed the complete reference area",
+      "optimistic_batch_cycle_bound": 249402,
+      "partial_or_complete_policies": [
+        {
+          "name": "aware",
+          "cases": 12,
+          "max_observed_foreground_ratio": 1.170738255033557
+        }
+      ]
+    },
+    {
+      "tag": "BigQ8-Little-Little-Little-LittleD64-p1-shared",
+      "status": "above complete-system area budget",
+      "optimistic_batch_cycle_bound": 249402,
+      "partial_or_complete_policies": []
+    },
+    {
+      "tag": "BigQ8-Little-Little-LittleD64-LittleD64-p0-shared",
+      "status": "foreground failed for every measured mapping",
+      "optimistic_batch_cycle_bound": 249402,
+      "partial_or_complete_policies": [
+        {
+          "name": "aware",
+          "cases": 12,
+          "max_observed_foreground_ratio": 1.1916778523489933
+        },
+        {
+          "name": "balanced",
+          "cases": 12,
+          "max_observed_foreground_ratio": 1.210738255033557
+        }
+      ]
+    },
+    {
+      "tag": "BigQ8-LittleD64-LittleD64-LittleD64-LittleD64-p0-shared",
+      "status": "foreground failed for every measured mapping",
+      "optimistic_batch_cycle_bound": 249402,
+      "partial_or_complete_policies": [
+        {
+          "name": "aware",
+          "cases": 12,
+          "max_observed_foreground_ratio": 1.246979865771812
+        }
+      ]
+    },
+    {
+      "tag": "BigQ8-LittleF8-LittleF8-LittleF8-LittleF8-p0-shared",
+      "status": "foreground failed for every measured mapping",
+      "optimistic_batch_cycle_bound": 249402,
+      "partial_or_complete_policies": [
+        {
+          "name": "aware",
+          "cases": 6,
+          "max_observed_foreground_ratio": 1.170738255033557
+        }
+      ]
+    },
+    {
+      "tag": "Little-Little-Little-Little-Little-Little-Little-Little-p0-shared",
+      "status": "excluded by single-thread width bound",
+      "optimistic_batch_cycle_bound": 187051,
+      "partial_or_complete_policies": [
+        {
+          "name": "aware",
+          "cases": 1,
+          "max_observed_foreground_ratio": 3.966383481673512
+        }
+      ]
+    },
+    {
+      "tag": "Little-Little-Little-Little-Little-Little-Little-p0-shared",
+      "status": "excluded by single-thread width bound",
+      "optimistic_batch_cycle_bound": 213773,
+      "partial_or_complete_policies": [
+        {
+          "name": "aware",
+          "cases": 1,
+          "max_observed_foreground_ratio": 3.9385264367665975
+        }
+      ]
+    },
+    {
+      "tag": "Little-Little-Little-Little-Little-Little-p0-shared",
+      "status": "excluded by single-thread width bound",
+      "optimistic_batch_cycle_bound": 249402,
+      "partial_or_complete_policies": [
+        {
+          "name": "aware",
+          "cases": 1,
+          "max_observed_foreground_ratio": 3.919876713312742
+        }
+      ]
+    },
+    {
+      "tag": "Little-Little-Little-Little-Little-p0-shared",
+      "status": "excluded by single-thread width bound",
+      "optimistic_batch_cycle_bound": 299283,
+      "partial_or_complete_policies": [
+        {
+          "name": "aware",
+          "cases": 1,
+          "max_observed_foreground_ratio": 3.874963268664416
+        }
+      ]
+    },
+    {
+      "tag": "Little-Little-Little-Little-p0-shared",
+      "status": "excluded by single-thread width bound",
+      "optimistic_batch_cycle_bound": 374103,
+      "partial_or_complete_policies": [
+        {
+          "name": "aware",
+          "cases": 1,
+          "max_observed_foreground_ratio": 3.837905432319657
+        }
+      ]
+    },
+    {
+      "tag": "Little-Little-Little-p0-shared",
+      "status": "excluded by single-thread width bound",
+      "optimistic_batch_cycle_bound": 498805,
+      "partial_or_complete_policies": [
+        {
+          "name": "aware",
+          "cases": 1,
+          "max_observed_foreground_ratio": 3.5401497985490304
+        }
+      ]
+    },
+    {
+      "tag": "Little-Little-p0-shared",
+      "status": "excluded by single-thread width bound",
+      "optimistic_batch_cycle_bound": 748207,
+      "partial_or_complete_policies": [
+        {
+          "name": "aware",
+          "cases": 1,
+          "max_observed_foreground_ratio": 3.250804824375241
+        }
+      ]
+    },
+    {
+      "tag": "Little-p0-shared",
+      "status": "excluded by single-thread width bound",
+      "optimistic_batch_cycle_bound": 1496415,
+      "partial_or_complete_policies": [
+        {
+          "name": "aware",
+          "cases": 1,
+          "max_observed_foreground_ratio": 2.971783804256264
+        }
+      ]
+    },
+    {
+      "tag": "LittleD256-LittleD256-LittleD256-LittleD256-p0-shared",
+      "status": "excluded by single-thread width bound",
+      "optimistic_batch_cycle_bound": 374103,
+      "partial_or_complete_policies": [
+        {
+          "name": "aware",
+          "cases": 1,
+          "max_observed_foreground_ratio": 3.2292884242420286
+        }
+      ]
+    }
+  ],
+  "reviewed_topologies": 67,
+  "coverage_table_sha256": "5b5b8c3c1fb0205be4b9f74f538b1942dbd2c7bf83f58c28a860ebf91edf3862",
+  "search_limits": "Finite local search over core count, front-end width and queue, and private cache/filter configurations in search-plan.json; modeled allocations are not measured performance. Incomplete rows with a partial foreground failure exclude that mapping only."
+}

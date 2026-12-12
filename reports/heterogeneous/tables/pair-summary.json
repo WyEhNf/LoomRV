@@ -1,0 +1,16 @@
+{
+  "topology": "Big-Little-p0-shared",
+  "ordered_measurements": 36,
+  "distinct_unequal_pairs": 15,
+  "solo_cost_model_selects_best": 15,
+  "largest_assignment_ratio": 2.9716548697991487,
+  "median_assignment_ratio": 1.6130350778073057,
+  "equal_pair_cycles": {
+    "median": 12337,
+    "multiply": 24016,
+    "qsort": 231506,
+    "rsort": 455556,
+    "towers": 7579,
+    "vvadd": 9128
+  }
+}

@@ -1,0 +1,210 @@
+{
+  "topology": [
+    "Big",
+    "Big"
+  ],
+  "python": "3.13.12",
+  "host_cpu": "AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD",
+  "sample_repetitions": 200,
+  "priority": 0,
+  "one_time_cost_table_assumption": "isolated RTL costs already loaded; numbers include construction/shuffling of the batch and planning, exclude file IO and performance-model calibration",
+  "descriptor_load_clocks": 24,
+  "formal_hardware_timing": "start edge to last visible checked result; descriptor preload occurs before simultaneous release",
+  "walltime_note": "host timings are contextual measurements, not RTL clock cycles. Store a fixed manifest once if replaying identical work.",
+  "planner": [
+    {
+      "front": "median",
+      "policy": "aware",
+      "median_us": 164.7,
+      "min_us": 93.1,
+      "p90_us": 196.2
+    },
+    {
+      "front": "median",
+      "policy": "cyclic",
+      "median_us": 56.0,
+      "min_us": 29.6,
+      "p90_us": 63.1
+    },
+    {
+      "front": "median",
+      "policy": "fifo-predicted",
+      "median_us": 63.95,
+      "min_us": 35.8,
+      "p90_us": 76.1
+    },
+    {
+      "front": "median",
+      "policy": "runtime-fifo",
+      "median_us": 18.4,
+      "min_us": 14.3,
+      "p90_us": 21.8
+    },
+    {
+      "front": "multiply",
+      "policy": "aware",
+      "median_us": 198.35,
+      "min_us": 92.4,
+      "p90_us": 247.2
+    },
+    {
+      "front": "multiply",
+      "policy": "cyclic",
+      "median_us": 50.65,
+      "min_us": 40.9,
+      "p90_us": 69.8
+    },
+    {
+      "front": "multiply",
+      "policy": "fifo-predicted",
+      "median_us": 64.65,
+      "min_us": 37.2,
+      "p90_us": 85.9
+    },
+    {
+      "front": "multiply",
+      "policy": "runtime-fifo",
+      "median_us": 21.4,
+      "min_us": 17.9,
+      "p90_us": 22.7
+    },
+    {
+      "front": "qsort",
+      "policy": "aware",
+      "median_us": 172.9,
+      "min_us": 116.7,
+      "p90_us": 230.0
+    },
+    {
+      "front": "qsort",
+      "policy": "cyclic",
+      "median_us": 51.35,
+      "min_us": 44.9,
+      "p90_us": 62.3
+    },
+    {
+      "front": "qsort",
+      "policy": "fifo-predicted",
+      "median_us": 63.85,
+      "min_us": 36.6,
+      "p90_us": 85.9
+    },
+    {
+      "front": "qsort",
+      "policy": "runtime-fifo",
+      "median_us": 19.85,
+      "min_us": 17.9,
+      "p90_us": 21.3
+    },
+    {
+      "front": "rsort",
+      "policy": "aware",
+      "median_us": 178.5,
+      "min_us": 127.7,
+      "p90_us": 258.7
+    },
+    {
+      "front": "rsort",
+      "policy": "cyclic",
+      "median_us": 57.25,
+      "min_us": 41.0,
+      "p90_us": 68.4
+    },
+    {
+      "front": "rsort",
+      "policy": "fifo-predicted",
+      "median_us": 74.1,
+      "min_us": 51.7,
+      "p90_us": 80.2
+    },
+    {
+      "front": "rsort",
+      "policy": "runtime-fifo",
+      "median_us": 22.0,
+      "min_us": 17.9,
+      "p90_us": 28.6
+    },
+    {
+      "front": "towers",
+      "policy": "aware",
+      "median_us": 200.7,
+      "min_us": 129.4,
+      "p90_us": 255.9
+    },
+    {
+      "front": "towers",
+      "policy": "cyclic",
+      "median_us": 57.6,
+      "min_us": 49.7,
+      "p90_us": 67.5
+    },
+    {
+      "front": "towers",
+      "policy": "fifo-predicted",
+      "median_us": 61.35,
+      "min_us": 36.8,
+      "p90_us": 89.5
+    },
+    {
+      "front": "towers",
+      "policy": "runtime-fifo",
+      "median_us": 20.3,
+      "min_us": 14.7,
+      "p90_us": 22.5
+    },
+    {
+      "front": "vvadd",
+      "policy": "aware",
+      "median_us": 182.75,
+      "min_us": 132.9,
+      "p90_us": 235.5
+    },
+    {
+      "front": "vvadd",
+      "policy": "cyclic",
+      "median_us": 54.9,
+      "min_us": 30.3,
+      "p90_us": 59.2
+    },
+    {
+      "front": "vvadd",
+      "policy": "fifo-predicted",
+      "median_us": 60.35,
+      "min_us": 35.4,
+      "p90_us": 84.9
+    },
+    {
+      "front": "vvadd",
+      "policy": "runtime-fifo",
+      "median_us": 20.05,
+      "min_us": 14.0,
+      "p90_us": 22.9
+    }
+  ],
+  "offline_integer_solver": [
+    {
+      "solve_seconds": 0.021469500032253563,
+      "mip_gap": 4.5464120473857375e-06,
+      "predicted_max_lane_cost": 659861,
+      "front": "qsort"
+    },
+    {
+      "solve_seconds": 0.047540800005663186,
+      "mip_gap": 4.5464120473857375e-06,
+      "predicted_max_lane_cost": 659861,
+      "front": "median"
+    },
+    {
+      "solve_seconds": 0.06946070003323257,
+      "mip_gap": 4.5464120473857375e-06,
+      "predicted_max_lane_cost": 659861,
+      "front": "multiply"
+    },
+    {
+      "solve_seconds": 0.020709100004751235,
+      "mip_gap": 0.0001030418562081203,
+      "predicted_max_lane_cost": 659926,
+      "front": "rsort"
+    }
+  ]
+}
