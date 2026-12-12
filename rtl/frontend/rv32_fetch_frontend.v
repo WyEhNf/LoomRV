@@ -153,7 +153,6 @@ module rv32_fetch_frontend #(
 
     // Payload may be written on an invalidating edge: occupancy discards
     // those rows. Architectural response acceptance remains redirect-qualified.
-    wire payload_response_write = if_resp_valid_i && response_live && queue_space;
     wire parallel_queue_space;
     wire queue_space = (PARALLEL_BUNDLE_CONTROL!=0) ? parallel_queue_space :
         (count_reg + bundle_count <= FQ_DEPTH);
@@ -162,6 +161,7 @@ module rv32_fetch_frontend #(
     wire response_live = (if_resp_epoch_i == epoch_reg) &&
                          (if_resp_line_addr_i == {if_resp_pc_i[31:4], 4'b0000}) &&
                          response_identity_live;
+    wire payload_response_write = if_resp_valid_i && response_live && queue_space;
     // Legal FQ_DEPTH>=FE_WIDTH and bundle_count<=FE_WIDTH guarantee space
     // when empty. Do not put the full bundle count/space adder on the bypass
     // valid path; this predicate still implies original response acceptance.

@@ -174,14 +174,8 @@ module rv32_rob #(
     reg ready_mem_write_data [0:ROB_ENTRIES-1];
     reg ready_mem_write_enable [0:ROB_ENTRIES-1];
     wire store_mem [0:ROB_ENTRIES-1];
-    reg store_mem_write_data [0:ROB_ENTRIES-1];
-    reg store_mem_write_enable [0:ROB_ENTRIES-1];
     wire branch_mem [0:ROB_ENTRIES-1];
-    reg branch_mem_write_data [0:ROB_ENTRIES-1];
-    reg branch_mem_write_enable [0:ROB_ENTRIES-1];
     wire halt_mem [0:ROB_ENTRIES-1];
-    reg halt_mem_write_data [0:ROB_ENTRIES-1];
-    reg halt_mem_write_enable [0:ROB_ENTRIES-1];
     wire error_mem [0:ROB_ENTRIES-1];
     reg error_mem_write_data [0:ROB_ENTRIES-1];
     reg error_mem_write_enable [0:ROB_ENTRIES-1];
@@ -199,82 +193,38 @@ module rv32_rob #(
     initial if(SINGLE_GENERATION_OWNER!=0 && SINGLE_GENERATION_OWNER!=1)
         $fatal(1,"SINGLE_GENERATION_OWNER must be 0 or 1");
     wire [GENERATION_WIDTH-1:0] generation_mem [0:ROB_ENTRIES-1];
-    reg [GENERATION_WIDTH-1:0] generation_mem_write_data [0:ROB_ENTRIES-1];
-    reg generation_mem_write_enable [0:ROB_ENTRIES-1];
     wire [GENERATION_WIDTH-1:0] generation_next_mem [0:ROB_ENTRIES-1];
-    reg [GENERATION_WIDTH-1:0] generation_next_mem_write_data [0:ROB_ENTRIES-1];
-    reg generation_next_mem_write_enable [0:ROB_ENTRIES-1];
     wire [31:0] pc_mem [0:ROB_ENTRIES-1];
     for (genvar unused_pc_mem_row=0; unused_pc_mem_row<=ROB_ENTRIES-1; unused_pc_mem_row=unused_pc_mem_row+1) begin : g_unused_pc_mem
         wire unused_pc_mem_bits = &{1'b0, pc_mem[unused_pc_mem_row]};
     end
 
-    reg [31:0] pc_mem_write_data [0:ROB_ENTRIES-1];
-    for (genvar unused_pc_mem_write_data_row=0; unused_pc_mem_write_data_row<=ROB_ENTRIES-1; unused_pc_mem_write_data_row=unused_pc_mem_write_data_row+1) begin : g_unused_pc_mem_write_data
-        wire unused_pc_mem_write_data_bits = &{1'b0, pc_mem_write_data[unused_pc_mem_write_data_row]};
-    end
 
-    reg pc_mem_write_enable [0:ROB_ENTRIES-1];
-    for (genvar unused_pc_mem_write_enable_row=0; unused_pc_mem_write_enable_row<=ROB_ENTRIES-1; unused_pc_mem_write_enable_row=unused_pc_mem_write_enable_row+1) begin : g_unused_pc_mem_write_enable
-        wire unused_pc_mem_write_enable_bits = &{1'b0, pc_mem_write_enable[unused_pc_mem_write_enable_row]};
-    end
 
     wire [31:0] inst_mem [0:ROB_ENTRIES-1];
     for (genvar unused_inst_mem_row=0; unused_inst_mem_row<=ROB_ENTRIES-1; unused_inst_mem_row=unused_inst_mem_row+1) begin : g_unused_inst_mem
         wire unused_inst_mem_bits = &{1'b0, inst_mem[unused_inst_mem_row]};
     end
 
-    reg [31:0] inst_mem_write_data [0:ROB_ENTRIES-1];
-    for (genvar unused_inst_mem_write_data_row=0; unused_inst_mem_write_data_row<=ROB_ENTRIES-1; unused_inst_mem_write_data_row=unused_inst_mem_write_data_row+1) begin : g_unused_inst_mem_write_data
-        wire unused_inst_mem_write_data_bits = &{1'b0, inst_mem_write_data[unused_inst_mem_write_data_row]};
-    end
 
-    reg inst_mem_write_enable [0:ROB_ENTRIES-1];
-    for (genvar unused_inst_mem_write_enable_row=0; unused_inst_mem_write_enable_row<=ROB_ENTRIES-1; unused_inst_mem_write_enable_row=unused_inst_mem_write_enable_row+1) begin : g_unused_inst_mem_write_enable
-        wire unused_inst_mem_write_enable_bits = &{1'b0, inst_mem_write_enable[unused_inst_mem_write_enable_row]};
-    end
 
     wire [4:0] rd_mem [0:ROB_ENTRIES-1];
-    reg [4:0] rd_mem_write_data [0:ROB_ENTRIES-1];
-    reg rd_mem_write_enable [0:ROB_ENTRIES-1];
     wire rd_we_mem [0:ROB_ENTRIES-1];
-    reg rd_we_mem_write_data [0:ROB_ENTRIES-1];
-    reg rd_we_mem_write_enable [0:ROB_ENTRIES-1];
     wire [PHYS_ADDR_WIDTH-1:0] old_phys_mem [0:ROB_ENTRIES-1];
-    reg [PHYS_ADDR_WIDTH-1:0] old_phys_mem_write_data [0:ROB_ENTRIES-1];
-    reg old_phys_mem_write_enable [0:ROB_ENTRIES-1];
     wire [PHYS_ADDR_WIDTH-1:0] new_phys_mem [0:ROB_ENTRIES-1];
-    reg [PHYS_ADDR_WIDTH-1:0] new_phys_mem_write_data [0:ROB_ENTRIES-1];
-    reg new_phys_mem_write_enable [0:ROB_ENTRIES-1];
     wire [31:0] value_mem [0:ROB_ENTRIES-1];
     for (genvar unused_value_mem_row=0; unused_value_mem_row<=ROB_ENTRIES-1; unused_value_mem_row=unused_value_mem_row+1) begin : g_unused_value_mem
         wire unused_value_mem_bits = &{1'b0, value_mem[unused_value_mem_row]};
     end
 
-    reg [31:0] value_mem_write_data [0:ROB_ENTRIES-1];
-    for (genvar unused_value_mem_write_data_row=0; unused_value_mem_write_data_row<=ROB_ENTRIES-1; unused_value_mem_write_data_row=unused_value_mem_write_data_row+1) begin : g_unused_value_mem_write_data
-        wire unused_value_mem_write_data_bits = &{1'b0, value_mem_write_data[unused_value_mem_write_data_row]};
-    end
 
-    reg value_mem_write_enable [0:ROB_ENTRIES-1];
-    for (genvar unused_value_mem_write_enable_row=0; unused_value_mem_write_enable_row<=ROB_ENTRIES-1; unused_value_mem_write_enable_row=unused_value_mem_write_enable_row+1) begin : g_unused_value_mem_write_enable
-        wire unused_value_mem_write_enable_bits = &{1'b0, value_mem_write_enable[unused_value_mem_write_enable_row]};
-    end
 
     wire [31:0] store_addr_mem [0:ROB_ENTRIES-1];
     for (genvar unused_store_addr_mem_row=0; unused_store_addr_mem_row<=ROB_ENTRIES-1; unused_store_addr_mem_row=unused_store_addr_mem_row+1) begin : g_unused_store_addr_mem
         wire unused_store_addr_mem_bits = &{1'b0, store_addr_mem[unused_store_addr_mem_row]};
     end
 
-    reg [31:0] store_addr_mem_write_data [0:ROB_ENTRIES-1];
-    for (genvar unused_store_addr_mem_write_data_row=0; unused_store_addr_mem_write_data_row<=ROB_ENTRIES-1; unused_store_addr_mem_write_data_row=unused_store_addr_mem_write_data_row+1) begin : g_unused_store_addr_mem_write_data
-        wire unused_store_addr_mem_write_data_bits = &{1'b0, store_addr_mem_write_data[unused_store_addr_mem_write_data_row]};
-    end
 
-    reg store_addr_mem_write_enable [0:ROB_ENTRIES-1];
-    for (genvar unused_store_addr_mem_write_enable_row=0; unused_store_addr_mem_write_enable_row<=ROB_ENTRIES-1; unused_store_addr_mem_write_enable_row=unused_store_addr_mem_write_enable_row+1) begin : g_unused_store_addr_mem_write_enable
-        wire unused_store_addr_mem_write_enable_bits = &{1'b0, store_addr_mem_write_enable[unused_store_addr_mem_write_enable_row]};
-    end
 
     // Updated with exactly the same completion enable/priority as address and
     // mask. Payload remains observable; only retirement classification moves.
@@ -288,45 +238,21 @@ module rv32_rob #(
         wire unused_store_mask_mem_bits = &{1'b0, store_mask_mem[unused_store_mask_mem_row]};
     end
 
-    reg [3:0] store_mask_mem_write_data [0:ROB_ENTRIES-1];
-    for (genvar unused_store_mask_mem_write_data_row=0; unused_store_mask_mem_write_data_row<=ROB_ENTRIES-1; unused_store_mask_mem_write_data_row=unused_store_mask_mem_write_data_row+1) begin : g_unused_store_mask_mem_write_data
-        wire unused_store_mask_mem_write_data_bits = &{1'b0, store_mask_mem_write_data[unused_store_mask_mem_write_data_row]};
-    end
 
-    reg store_mask_mem_write_enable [0:ROB_ENTRIES-1];
-    for (genvar unused_store_mask_mem_write_enable_row=0; unused_store_mask_mem_write_enable_row<=ROB_ENTRIES-1; unused_store_mask_mem_write_enable_row=unused_store_mask_mem_write_enable_row+1) begin : g_unused_store_mask_mem_write_enable
-        wire unused_store_mask_mem_write_enable_bits = &{1'b0, store_mask_mem_write_enable[unused_store_mask_mem_write_enable_row]};
-    end
 
     wire [31:0] store_data_mem [0:ROB_ENTRIES-1];
     for (genvar unused_store_data_mem_row=0; unused_store_data_mem_row<=ROB_ENTRIES-1; unused_store_data_mem_row=unused_store_data_mem_row+1) begin : g_unused_store_data_mem
         wire unused_store_data_mem_bits = &{1'b0, store_data_mem[unused_store_data_mem_row]};
     end
 
-    reg [31:0] store_data_mem_write_data [0:ROB_ENTRIES-1];
-    for (genvar unused_store_data_mem_write_data_row=0; unused_store_data_mem_write_data_row<=ROB_ENTRIES-1; unused_store_data_mem_write_data_row=unused_store_data_mem_write_data_row+1) begin : g_unused_store_data_mem_write_data
-        wire unused_store_data_mem_write_data_bits = &{1'b0, store_data_mem_write_data[unused_store_data_mem_write_data_row]};
-    end
 
-    reg store_data_mem_write_enable [0:ROB_ENTRIES-1];
-    for (genvar unused_store_data_mem_write_enable_row=0; unused_store_data_mem_write_enable_row<=ROB_ENTRIES-1; unused_store_data_mem_write_enable_row=unused_store_data_mem_write_enable_row+1) begin : g_unused_store_data_mem_write_enable
-        wire unused_store_data_mem_write_enable_bits = &{1'b0, store_data_mem_write_enable[unused_store_data_mem_write_enable_row]};
-    end
 
     wire [CHECKPOINT_WIDTH-1:0] checkpoint_mem [0:ROB_ENTRIES-1];
     for (genvar unused_checkpoint_mem_row=0; unused_checkpoint_mem_row<=ROB_ENTRIES-1; unused_checkpoint_mem_row=unused_checkpoint_mem_row+1) begin : g_unused_checkpoint_mem
         wire unused_checkpoint_mem_bits = &{1'b0, checkpoint_mem[unused_checkpoint_mem_row]};
     end
 
-    reg [CHECKPOINT_WIDTH-1:0] checkpoint_mem_write_data [0:ROB_ENTRIES-1];
-    for (genvar unused_checkpoint_mem_write_data_row=0; unused_checkpoint_mem_write_data_row<=ROB_ENTRIES-1; unused_checkpoint_mem_write_data_row=unused_checkpoint_mem_write_data_row+1) begin : g_unused_checkpoint_mem_write_data
-        wire unused_checkpoint_mem_write_data_bits = &{1'b0, checkpoint_mem_write_data[unused_checkpoint_mem_write_data_row]};
-    end
 
-    reg checkpoint_mem_write_enable [0:ROB_ENTRIES-1];
-    for (genvar unused_checkpoint_mem_write_enable_row=0; unused_checkpoint_mem_write_enable_row<=ROB_ENTRIES-1; unused_checkpoint_mem_write_enable_row=unused_checkpoint_mem_write_enable_row+1) begin : g_unused_checkpoint_mem_write_enable
-        wire unused_checkpoint_mem_write_enable_bits = &{1'b0, checkpoint_mem_write_enable[unused_checkpoint_mem_write_enable_row]};
-    end
 
     reg [SLOT_WIDTH-1:0] head_reg;
     wire [SLOT_WIDTH-1:0] head_next;
@@ -375,7 +301,6 @@ module rv32_rob #(
     reg [SLOT_WIDTH-1:0] age;
     integer chosen_age;
     integer chosen_slot;
-    wire [31:0] branch_age = 32'(apply_age);
     integer pop_count;
     integer allocation_count;
     integer free_entries;
@@ -387,11 +312,9 @@ module rv32_rob #(
     // Procedural scratch belongs to one process. Sharing these integers with
     // the combinational allocation/commit decoder creates multiple RTL drivers
     // when the complete ROB is synthesized as an observable component.
-    integer update_alloc_lane;
-    integer update_alloc_slot;
+
     integer update_commit_lane;
 
-    integer update_alloc_entry;
 
     reg recovery_found;
     reg recovery_saved_valid;
@@ -400,6 +323,7 @@ module rv32_rob #(
     wire [ROB_ENTRIES-1:0] recovery_preview_kill;
     wire [SLOT_WIDTH-1:0] apply_slot = SLOT_WIDTH'((STAGED_RECOVERY != 0) ? 32'(recovery_saved_slot) : chosen_slot);
     wire [SLOT_WIDTH-1:0] apply_age = SLOT_WIDTH'((STAGED_RECOVERY != 0) ? 32'(recovery_saved_age) : chosen_age);
+    wire [31:0] branch_age = 32'(apply_age);
     wire recovery_apply = (STAGED_RECOVERY != 0) ?
         (recovery_apply_i && recovery_saved_valid) : recovery_found;
     wire recovery_hold = (STAGED_RECOVERY != 0) && recovery_hold_i;
@@ -458,7 +382,7 @@ module rv32_rob #(
     end
     reg prefix_open;
     reg commit_break;
-    reg [GENERATION_WIDTH-1:0] next_generation;
+
     // This scratch is evaluated in physical-row order, not legacy lane order.
     // Do not conflate the two nonarchitectural temporaries in name-based proof.
 
@@ -479,11 +403,17 @@ module rv32_rob #(
     // its row is head+lane, not a mux address dependent on pop_count. Decode
     // the head once and read each full, access-relative packet in parallel.
     // The ordered prefix below still controls which packets are observable.
-    // Match the enabled field owners instead of routing constant trace words.
-    localparam integer COMMIT_READ_WIDTH = 8 + GENERATION_WIDTH + 5 +
-        2*PHYS_ADDR_WIDTH + ((LIGHT_RETIRE_PAYLOAD==0) ? 5*32+4 :
-        (((MMIO_PREDECODE==0) ? 32+4 : 0) + ((RETURN_VALUE_ENABLE!=0)?32:0) +
-         ((LEGACY_HALT_PAYLOAD!=0)?32:0)));
+    // Derive both compact packet layouts from the fields the caller can observe.
+    localparam KEEP_TRACE = LIGHT_RETIRE_PAYLOAD == 0;
+    localparam KEEP_VALUE = KEEP_TRACE || LEGACY_HALT_PAYLOAD != 0;
+    localparam KEEP_ADDRESS = KEEP_TRACE || MMIO_PREDECODE == 0;
+    localparam KEEP_STORE_DATA = KEEP_TRACE || RETURN_VALUE_ENABLE != 0;
+    localparam integer COMMIT_DATA_LSB = 2*PHYS_ADDR_WIDTH;
+    localparam integer COMMIT_ADDRESS_LSB = COMMIT_DATA_LSB + 32*KEEP_STORE_DATA;
+    localparam integer COMMIT_VALUE_LSB = COMMIT_ADDRESS_LSB + 36*KEEP_ADDRESS;
+    localparam integer COMMIT_TRACE_LSB = COMMIT_VALUE_LSB + 32*KEEP_VALUE;
+    localparam integer COMMIT_STATUS_LSB = COMMIT_TRACE_LSB + 64*KEEP_TRACE;
+    localparam integer COMMIT_READ_WIDTH = COMMIT_STATUS_LSB + 13 + GENERATION_WIDTH;
     wire [ROB_ENTRIES-1:0] head_row_select;
     localparam integer READ_GROUPS = 4;
     localparam integer READ_GROUP_WIDTH = (COMMIT_READ_WIDTH + READ_GROUPS - 1) / READ_GROUPS;
@@ -529,46 +459,22 @@ module rv32_rob #(
 
     wire [COMMIT_READ_WIDTH-1:0] commit_row_packet [0:ROB_ENTRIES-1];
     generate for(genvar packet_row=0;packet_row<ROB_ENTRIES;packet_row=packet_row+1) begin:g_commit_packet
-        if(LIGHT_RETIRE_PAYLOAD==0) begin:g_full
-            assign commit_row_packet[packet_row]={valid_mem[packet_row], ready_mem[packet_row], store_mem[packet_row], halt_mem[packet_row], error_mem[packet_row], store_wait_mem[packet_row], store_sent_mem[packet_row], generation_mem[packet_row], rd_we_mem[packet_row], rd_mem[packet_row], pc_mem[packet_row], inst_mem[packet_row], value_mem[packet_row], store_addr_mem[packet_row], store_mask_mem[packet_row], store_data_mem[packet_row], old_phys_mem[packet_row], new_phys_mem[packet_row]};
-        end else begin:g_light
-            if(MMIO_PREDECODE==0) begin:g_mmio_0
-                if(LEGACY_HALT_PAYLOAD!=0) begin:g_halt_1
-                    if(RETURN_VALUE_ENABLE!=0) begin:g_return_1
-                        assign commit_row_packet[packet_row]={valid_mem[packet_row], ready_mem[packet_row], store_mem[packet_row], halt_mem[packet_row], error_mem[packet_row], store_wait_mem[packet_row], store_sent_mem[packet_row], generation_mem[packet_row], rd_we_mem[packet_row], rd_mem[packet_row], value_mem[packet_row], store_addr_mem[packet_row], store_mask_mem[packet_row], store_data_mem[packet_row], old_phys_mem[packet_row], new_phys_mem[packet_row]};
-                    end
-                    else begin:g_return_0
-                        assign commit_row_packet[packet_row]={valid_mem[packet_row], ready_mem[packet_row], store_mem[packet_row], halt_mem[packet_row], error_mem[packet_row], store_wait_mem[packet_row], store_sent_mem[packet_row], generation_mem[packet_row], rd_we_mem[packet_row], rd_mem[packet_row], value_mem[packet_row], store_addr_mem[packet_row], store_mask_mem[packet_row], old_phys_mem[packet_row], new_phys_mem[packet_row]};
-                    end
-                end
-                else begin:g_halt_0
-                    if(RETURN_VALUE_ENABLE!=0) begin:g_return_1
-                        assign commit_row_packet[packet_row]={valid_mem[packet_row], ready_mem[packet_row], store_mem[packet_row], halt_mem[packet_row], error_mem[packet_row], store_wait_mem[packet_row], store_sent_mem[packet_row], generation_mem[packet_row], rd_we_mem[packet_row], rd_mem[packet_row], store_addr_mem[packet_row], store_mask_mem[packet_row], store_data_mem[packet_row], old_phys_mem[packet_row], new_phys_mem[packet_row]};
-                    end
-                    else begin:g_return_0
-                        assign commit_row_packet[packet_row]={valid_mem[packet_row], ready_mem[packet_row], store_mem[packet_row], halt_mem[packet_row], error_mem[packet_row], store_wait_mem[packet_row], store_sent_mem[packet_row], generation_mem[packet_row], rd_we_mem[packet_row], rd_mem[packet_row], store_addr_mem[packet_row], store_mask_mem[packet_row], old_phys_mem[packet_row], new_phys_mem[packet_row]};
-                    end
-                end
-            end
-            else begin:g_mmio_1
-                if(LEGACY_HALT_PAYLOAD!=0) begin:g_halt_1
-                    if(RETURN_VALUE_ENABLE!=0) begin:g_return_1
-                        assign commit_row_packet[packet_row]={valid_mem[packet_row], ready_mem[packet_row], store_mem[packet_row], halt_mem[packet_row], error_mem[packet_row], store_wait_mem[packet_row], store_sent_mem[packet_row], generation_mem[packet_row], rd_we_mem[packet_row], rd_mem[packet_row], value_mem[packet_row], store_data_mem[packet_row], old_phys_mem[packet_row], new_phys_mem[packet_row]};
-                    end
-                    else begin:g_return_0
-                        assign commit_row_packet[packet_row]={valid_mem[packet_row], ready_mem[packet_row], store_mem[packet_row], halt_mem[packet_row], error_mem[packet_row], store_wait_mem[packet_row], store_sent_mem[packet_row], generation_mem[packet_row], rd_we_mem[packet_row], rd_mem[packet_row], value_mem[packet_row], old_phys_mem[packet_row], new_phys_mem[packet_row]};
-                    end
-                end
-                else begin:g_halt_0
-                    if(RETURN_VALUE_ENABLE!=0) begin:g_return_1
-                        assign commit_row_packet[packet_row]={valid_mem[packet_row], ready_mem[packet_row], store_mem[packet_row], halt_mem[packet_row], error_mem[packet_row], store_wait_mem[packet_row], store_sent_mem[packet_row], generation_mem[packet_row], rd_we_mem[packet_row], rd_mem[packet_row], store_data_mem[packet_row], old_phys_mem[packet_row], new_phys_mem[packet_row]};
-                    end
-                    else begin:g_return_0
-                        assign commit_row_packet[packet_row]={valid_mem[packet_row], ready_mem[packet_row], store_mem[packet_row], halt_mem[packet_row], error_mem[packet_row], store_wait_mem[packet_row], store_sent_mem[packet_row], generation_mem[packet_row], rd_we_mem[packet_row], rd_mem[packet_row], old_phys_mem[packet_row], new_phys_mem[packet_row]};
-                    end
-                end
-            end
-        end
+        wire [COMMIT_READ_WIDTH-1:0] packet;
+        assign packet[COMMIT_STATUS_LSB +: 13+GENERATION_WIDTH] = {
+            valid_mem[packet_row], ready_mem[packet_row], store_mem[packet_row], halt_mem[packet_row],
+            error_mem[packet_row], store_wait_mem[packet_row], store_sent_mem[packet_row],
+            generation_mem[packet_row], rd_we_mem[packet_row], rd_mem[packet_row]
+        };
+        assign packet[0 +: COMMIT_DATA_LSB] = {old_phys_mem[packet_row], new_phys_mem[packet_row]};
+        if (KEEP_TRACE)
+            assign packet[COMMIT_TRACE_LSB +: 64] = {pc_mem[packet_row], inst_mem[packet_row]};
+        if (KEEP_VALUE)
+            assign packet[COMMIT_VALUE_LSB +: 32] = value_mem[packet_row];
+        if (KEEP_ADDRESS)
+            assign packet[COMMIT_ADDRESS_LSB +: 36] = {store_addr_mem[packet_row], store_mask_mem[packet_row]};
+        if (KEEP_STORE_DATA)
+            assign packet[COMMIT_DATA_LSB +: 32] = store_data_mem[packet_row];
+        assign commit_row_packet[packet_row] = packet;
     end endgenerate
 
     wire [COMMIT_READ_WIDTH-1:0] bank_packet [0:BE_WIDTH-1];
@@ -657,56 +563,27 @@ module rv32_rob #(
                 wire [31:0] row_index = (offset >= ROB_ENTRIES) ? offset-ROB_ENTRIES : offset;
                 assign head_packet[read_lane] = commit_row_packet[row_index];
             end
-            if(LIGHT_RETIRE_PAYLOAD==0) begin:g_full_packet
-                assign {head_valid[read_lane], head_ready[read_lane], head_store[read_lane], head_halt[read_lane], head_error[read_lane], head_store_wait[read_lane], head_store_sent[read_lane], head_generation[read_lane], head_rd_we[read_lane], head_rd[read_lane], head_pc[read_lane], head_inst[read_lane], head_value[read_lane], head_store_addr[read_lane], head_store_mask[read_lane], head_store_data[read_lane], head_old_phys[read_lane], head_new_phys[read_lane]}=head_packet[read_lane];
-            end else begin:g_light_packet
-                assign head_pc[read_lane]=32'b0;
-                assign head_inst[read_lane]=32'b0;
-                if(MMIO_PREDECODE==0) begin:g_mmio_0
-                    if(LEGACY_HALT_PAYLOAD!=0) begin:g_halt_1
-                        if(RETURN_VALUE_ENABLE!=0) begin:g_return_1
-                            assign {head_valid[read_lane], head_ready[read_lane], head_store[read_lane], head_halt[read_lane], head_error[read_lane], head_store_wait[read_lane], head_store_sent[read_lane], head_generation[read_lane], head_rd_we[read_lane], head_rd[read_lane], head_value[read_lane], head_store_addr[read_lane], head_store_mask[read_lane], head_store_data[read_lane], head_old_phys[read_lane], head_new_phys[read_lane]}=head_packet[read_lane];
-                        end
-                        else begin:g_return_0
-                            assign head_store_data[read_lane]=32'b0;
-                            assign {head_valid[read_lane], head_ready[read_lane], head_store[read_lane], head_halt[read_lane], head_error[read_lane], head_store_wait[read_lane], head_store_sent[read_lane], head_generation[read_lane], head_rd_we[read_lane], head_rd[read_lane], head_value[read_lane], head_store_addr[read_lane], head_store_mask[read_lane], head_old_phys[read_lane], head_new_phys[read_lane]}=head_packet[read_lane];
-                        end
-                    end
-                    else begin:g_halt_0
-                        assign head_value[read_lane]=32'b0;
-                        if(RETURN_VALUE_ENABLE!=0) begin:g_return_1
-                            assign {head_valid[read_lane], head_ready[read_lane], head_store[read_lane], head_halt[read_lane], head_error[read_lane], head_store_wait[read_lane], head_store_sent[read_lane], head_generation[read_lane], head_rd_we[read_lane], head_rd[read_lane], head_store_addr[read_lane], head_store_mask[read_lane], head_store_data[read_lane], head_old_phys[read_lane], head_new_phys[read_lane]}=head_packet[read_lane];
-                        end
-                        else begin:g_return_0
-                            assign head_store_data[read_lane]=32'b0;
-                            assign {head_valid[read_lane], head_ready[read_lane], head_store[read_lane], head_halt[read_lane], head_error[read_lane], head_store_wait[read_lane], head_store_sent[read_lane], head_generation[read_lane], head_rd_we[read_lane], head_rd[read_lane], head_store_addr[read_lane], head_store_mask[read_lane], head_old_phys[read_lane], head_new_phys[read_lane]}=head_packet[read_lane];
-                        end
-                    end
-                end
-                else begin:g_mmio_1
-                    assign head_store_addr[read_lane]=32'b0;
-                    assign head_store_mask[read_lane]=4'b0;
-                    if(LEGACY_HALT_PAYLOAD!=0) begin:g_halt_1
-                        if(RETURN_VALUE_ENABLE!=0) begin:g_return_1
-                            assign {head_valid[read_lane], head_ready[read_lane], head_store[read_lane], head_halt[read_lane], head_error[read_lane], head_store_wait[read_lane], head_store_sent[read_lane], head_generation[read_lane], head_rd_we[read_lane], head_rd[read_lane], head_value[read_lane], head_store_data[read_lane], head_old_phys[read_lane], head_new_phys[read_lane]}=head_packet[read_lane];
-                        end
-                        else begin:g_return_0
-                            assign head_store_data[read_lane]=32'b0;
-                            assign {head_valid[read_lane], head_ready[read_lane], head_store[read_lane], head_halt[read_lane], head_error[read_lane], head_store_wait[read_lane], head_store_sent[read_lane], head_generation[read_lane], head_rd_we[read_lane], head_rd[read_lane], head_value[read_lane], head_old_phys[read_lane], head_new_phys[read_lane]}=head_packet[read_lane];
-                        end
-                    end
-                    else begin:g_halt_0
-                        assign head_value[read_lane]=32'b0;
-                        if(RETURN_VALUE_ENABLE!=0) begin:g_return_1
-                            assign {head_valid[read_lane], head_ready[read_lane], head_store[read_lane], head_halt[read_lane], head_error[read_lane], head_store_wait[read_lane], head_store_sent[read_lane], head_generation[read_lane], head_rd_we[read_lane], head_rd[read_lane], head_store_data[read_lane], head_old_phys[read_lane], head_new_phys[read_lane]}=head_packet[read_lane];
-                        end
-                        else begin:g_return_0
-                            assign head_store_data[read_lane]=32'b0;
-                            assign {head_valid[read_lane], head_ready[read_lane], head_store[read_lane], head_halt[read_lane], head_error[read_lane], head_store_wait[read_lane], head_store_sent[read_lane], head_generation[read_lane], head_rd_we[read_lane], head_rd[read_lane], head_old_phys[read_lane], head_new_phys[read_lane]}=head_packet[read_lane];
-                        end
-                    end
-                end
-            end
+            assign {head_valid[read_lane], head_ready[read_lane], head_store[read_lane],
+                    head_halt[read_lane], head_error[read_lane], head_store_wait[read_lane],
+                    head_store_sent[read_lane], head_generation[read_lane], head_rd_we[read_lane],
+                    head_rd[read_lane]} = head_packet[read_lane][COMMIT_STATUS_LSB +: 13+GENERATION_WIDTH];
+            assign {head_old_phys[read_lane], head_new_phys[read_lane]} = head_packet[read_lane][0 +: COMMIT_DATA_LSB];
+            if (KEEP_TRACE)
+                assign {head_pc[read_lane], head_inst[read_lane]} = head_packet[read_lane][COMMIT_TRACE_LSB +: 64];
+            else
+                assign {head_pc[read_lane], head_inst[read_lane]} = 64'b0;
+            if (KEEP_VALUE)
+                assign head_value[read_lane] = head_packet[read_lane][COMMIT_VALUE_LSB +: 32];
+            else
+                assign head_value[read_lane] = 32'b0;
+            if (KEEP_ADDRESS)
+                assign {head_store_addr[read_lane], head_store_mask[read_lane]} = head_packet[read_lane][COMMIT_ADDRESS_LSB +: 36];
+            else
+                assign {head_store_addr[read_lane], head_store_mask[read_lane]} = 36'b0;
+            if (KEEP_STORE_DATA)
+                assign head_store_data[read_lane] = head_packet[read_lane][COMMIT_DATA_LSB +: 32];
+            else
+                assign head_store_data[read_lane] = 32'b0;
         end
     endgenerate
 
@@ -715,6 +592,19 @@ module rv32_rob #(
     wire [BE_WIDTH-1:0] bank_alloc_fire;
     wire [SLOT_WIDTH-1:0] bank_alloc_slot [0:BE_WIDTH-1];
     wire [ALLOC_PACKET_WIDTH-1:0] bank_alloc_packet [0:BE_WIDTH-1];
+
+    wire [BE_WIDTH*ALLOC_PACKET_WIDTH-1:0] allocation_payload;
+    for (genvar input_lane=0; input_lane<BE_WIDTH; input_lane=input_lane+1) begin:g_allocate_input
+        assign allocation_payload[input_lane*ALLOC_PACKET_WIDTH +: ALLOC_PACKET_WIDTH] = {
+            alloc_is_store_i[input_lane],alloc_is_branch_i[input_lane],
+            alloc_is_halt_i[input_lane],alloc_is_error_i[input_lane],
+            ((LIGHT_RETIRE_PAYLOAD==0)?alloc_pc_i[input_lane*32 +: 32]:32'b0),
+            ((LIGHT_RETIRE_PAYLOAD==0)?alloc_inst_i[input_lane*32 +: 32]:32'b0),
+            alloc_rd_i[input_lane*5 +: 5],alloc_rd_we_i[input_lane],
+            alloc_old_phys_i[input_lane*PHYS_ADDR_WIDTH +: PHYS_ADDR_WIDTH],
+            alloc_new_phys_i[input_lane*PHYS_ADDR_WIDTH +: PHYS_ADDR_WIDTH],
+            alloc_checkpoint_i[input_lane*CHECKPOINT_WIDTH +: CHECKPOINT_WIDTH]};
+    end
 
     genvar alloc_bank,alloc_source,alloc_word,alloc_node;
     localparam integer ALLOC_DATA_WIDTH=ALLOC_PACKET_WIDTH-CHECKPOINT_WIDTH+
@@ -730,17 +620,8 @@ module rv32_rob #(
                 for(alloc_source=0;alloc_source<ALLOC_DATA_LEAVES;alloc_source=alloc_source+1) begin:g_source
                     if(alloc_source<BE_WIDTH) begin:g_present
                         wire [SLOT_WIDTH-1:0] target_slot=tail_reg+alloc_source;
-                        wire [ALLOC_PACKET_WIDTH-1:0] full_payload={
-                            alloc_is_store_i[alloc_source],alloc_is_branch_i[alloc_source],
-                            alloc_is_halt_i[alloc_source],alloc_is_error_i[alloc_source],
-                            ((LIGHT_RETIRE_PAYLOAD==0)?alloc_pc_i[alloc_source*32 +: 32]:32'b0),
-                            ((LIGHT_RETIRE_PAYLOAD==0)?alloc_inst_i[alloc_source*32 +: 32]:32'b0),
-                            alloc_rd_i[alloc_source*5 +: 5],alloc_rd_we_i[alloc_source],
-                            alloc_old_phys_i[alloc_source*PHYS_ADDR_WIDTH +: PHYS_ADDR_WIDTH],
-                            alloc_new_phys_i[alloc_source*PHYS_ADDR_WIDTH +: PHYS_ADDR_WIDTH],
-                            alloc_checkpoint_i[alloc_source*CHECKPOINT_WIDTH +: CHECKPOINT_WIDTH]};
-    wire unused_full_payload_bits = &{1'b0, full_payload};
-
+                        wire [ALLOC_PACKET_WIDTH-1:0] full_payload =
+                            allocation_payload[alloc_source*ALLOC_PACKET_WIDTH +: ALLOC_PACKET_WIDTH];
                         wire [ALLOC_DATA_WIDTH-1:0] active_payload;
                         wire [ALLOC_DATA_WORDS-1:0] selected_words;
                         if(LIGHT_RETIRE_PAYLOAD!=0) begin:g_light_payload
@@ -1396,11 +1277,11 @@ end
     // qualifies its own updates before the final payload selection drivers.
     localparam integer WRITE_DOMAINS=4;
     // Removed field owners must also leave their broadcast/mux lanes.
-    localparam COMPLETION_KEEP_VALUE=(LIGHT_RETIRE_PAYLOAD==0) || (LEGACY_HALT_PAYLOAD!=0);
-    localparam COMPLETION_KEEP_ADDRESS=(LIGHT_RETIRE_PAYLOAD==0) || (MMIO_PREDECODE==0);
-    localparam COMPLETION_KEEP_DATA=(LIGHT_RETIRE_PAYLOAD==0) || (RETURN_VALUE_ENABLE!=0);
-    localparam integer LOCAL_COMPLETION_DATA_WIDTH=1+
-        (COMPLETION_KEEP_VALUE?32:0)+(COMPLETION_KEEP_ADDRESS?36:0)+(COMPLETION_KEEP_DATA?32:0);
+    localparam integer COMPLETION_MASK_LSB = 1;
+    localparam integer COMPLETION_DATA_LSB = COMPLETION_MASK_LSB + 4*KEEP_ADDRESS;
+    localparam integer COMPLETION_ADDRESS_LSB = COMPLETION_DATA_LSB + 32*KEEP_STORE_DATA;
+    localparam integer COMPLETION_VALUE_LSB = COMPLETION_ADDRESS_LSB + 32*KEEP_ADDRESS;
+    localparam integer LOCAL_COMPLETION_DATA_WIDTH = COMPLETION_VALUE_LSB + 32*KEEP_VALUE;
     localparam integer LOCAL_COMPLETION_WIDTH=3+TAG_WIDTH+LOCAL_COMPLETION_DATA_WIDTH;
     localparam integer LOCAL_COMPLETION_LEAVES=1<<$clog2(BE_WIDTH);
     wire [BE_WIDTH*LOCAL_COMPLETION_WIDTH-1:0] local_completion_input;
@@ -1440,51 +1321,20 @@ end
 
     genvar command_row,command_lane,command_node;
     generate
-    if(ALLOC_BANKED_WRITE!=0 && ROB_ENTRIES>=BE_WIDTH) begin:g_local_row_commands
+    begin:g_local_row_commands
         for(command_lane=0;command_lane<BE_WIDTH;command_lane=command_lane+1) begin:g_input
             wire mmio=(completion_store_addr_i[command_lane*32 +: 32]==32'h80000000) &&
                 (completion_store_mask_i[command_lane*4 +: 4]==4'hf);
             wire [LOCAL_COMPLETION_DATA_WIDTH-1:0] compact_data;
-            if(LIGHT_RETIRE_PAYLOAD==0) begin:g_full_completion
-                assign compact_data={completion_value_i[command_lane*32 +: 32],completion_store_addr_i[command_lane*32 +: 32],completion_store_data_i[command_lane*32 +: 32],completion_store_mask_i[command_lane*4 +: 4],mmio};
-            end else begin:g_light_completion
-            if(MMIO_PREDECODE==0) begin:g_mmio_0
-                if(LEGACY_HALT_PAYLOAD!=0) begin:g_halt_1
-                    if(RETURN_VALUE_ENABLE!=0) begin:g_return_1
-                        assign compact_data={completion_value_i[command_lane*32 +: 32],completion_store_addr_i[command_lane*32 +: 32],completion_store_data_i[command_lane*32 +: 32],completion_store_mask_i[command_lane*4 +: 4],mmio};
-                    end
-                    else begin:g_return_0
-                        assign compact_data={completion_value_i[command_lane*32 +: 32],completion_store_addr_i[command_lane*32 +: 32],completion_store_mask_i[command_lane*4 +: 4],mmio};
-                    end
-                end
-                else begin:g_halt_0
-                    if(RETURN_VALUE_ENABLE!=0) begin:g_return_1
-                        assign compact_data={completion_store_addr_i[command_lane*32 +: 32],completion_store_data_i[command_lane*32 +: 32],completion_store_mask_i[command_lane*4 +: 4],mmio};
-                    end
-                    else begin:g_return_0
-                        assign compact_data={completion_store_addr_i[command_lane*32 +: 32],completion_store_mask_i[command_lane*4 +: 4],mmio};
-                    end
-                end
+            assign compact_data[0] = mmio;
+            if (KEEP_ADDRESS) begin:g_address
+                assign compact_data[COMPLETION_MASK_LSB +: 4] = completion_store_mask_i[command_lane*4 +: 4];
+                assign compact_data[COMPLETION_ADDRESS_LSB +: 32] = completion_store_addr_i[command_lane*32 +: 32];
             end
-            else begin:g_mmio_1
-                if(LEGACY_HALT_PAYLOAD!=0) begin:g_halt_1
-                    if(RETURN_VALUE_ENABLE!=0) begin:g_return_1
-                        assign compact_data={completion_value_i[command_lane*32 +: 32],completion_store_data_i[command_lane*32 +: 32],mmio};
-                    end
-                    else begin:g_return_0
-                        assign compact_data={completion_value_i[command_lane*32 +: 32],mmio};
-                    end
-                end
-                else begin:g_halt_0
-                    if(RETURN_VALUE_ENABLE!=0) begin:g_return_1
-                        assign compact_data={completion_store_data_i[command_lane*32 +: 32],mmio};
-                    end
-                    else begin:g_return_0
-                        assign compact_data={mmio};
-                    end
-                end
-            end
-            end
+            if (KEEP_STORE_DATA)
+                assign compact_data[COMPLETION_DATA_LSB +: 32] = completion_store_data_i[command_lane*32 +: 32];
+            if (KEEP_VALUE)
+                assign compact_data[COMPLETION_VALUE_LSB +: 32] = completion_value_i[command_lane*32 +: 32];
             assign local_completion_input[command_lane*LOCAL_COMPLETION_WIDTH +: LOCAL_COMPLETION_WIDTH]={
                 completion_valid_i[command_lane],completion_done_i[command_lane],
                 completion_error_i[command_lane],completion_tag_i[command_lane*TAG_WIDTH +: TAG_WIDTH],compact_data};
@@ -1513,8 +1363,21 @@ end
             wire killed=!row_reset && row_recovery &&
                 ((STAGED_RECOVERY != 0) ? recovery_saved_kill[command_row] :
                  (valid_mem[command_row] && row_age>row_branch_age && COUNT_WIDTH'(row_age)<occupancy_views[(command_row/4)*COUNT_WIDTH +: COUNT_WIDTH]));
-            wire allocate=normal && bank_alloc_fire[command_row%BE_WIDTH] &&
-                bank_alloc_slot[command_row%BE_WIDTH]==command_row;
+            wire row_allocate;
+            wire [ALLOC_PACKET_WIDTH-1:0] allocation;
+            if (ALLOC_BANKED_WRITE!=0 && ROB_ENTRIES>=BE_WIDTH) begin:g_bank_allocate
+                assign row_allocate = bank_alloc_fire[command_row%BE_WIDTH] &&
+                    bank_alloc_slot[command_row%BE_WIDTH]==command_row;
+                assign allocation = bank_alloc_packet[command_row%BE_WIDTH];
+            end else begin:g_flat_allocate
+                wire [BE_WIDTH-1:0] allocation_matches;
+                for (genvar lane=0; lane<BE_WIDTH; lane=lane+1) begin:g_lane
+                    assign allocation_matches[lane] = alloc_fire_o[lane] && advance_slot(tail_reg,lane)==command_row;
+                end
+                rv32_frequency_event_select #(.WIDTH(ALLOC_PACKET_WIDTH),.EVENTS(BE_WIDTH)) select_packet (
+                    .events_i(allocation_matches),.values_i(allocation_payload),.write_o(row_allocate),.value_o(allocation));
+            end
+            wire allocate = normal && row_allocate;
             wire [BE_WIDTH-1:0] completion_match,completion_grant,completion_errors,retire_match;
             wire [LOCAL_COMPLETION_DATA_WIDTH-1:0] completion_mux [1:2*LOCAL_COMPLETION_LEAVES-1];
             for(command_lane=0;command_lane<LOCAL_COMPLETION_LEAVES;command_lane=command_lane+1) begin:g_complete
@@ -1585,86 +1448,69 @@ end
             wire [GENERATION_WIDTH-1:0] generation_after_allocate=
                 (next_generation_local=={GENERATION_WIDTH{1'b1}}) ?
                 {{(GENERATION_WIDTH-1){1'b0}},1'b1} : next_generation_local+1'b1;
-            wire allocation_error;
-            wire [ALLOC_PACKET_WIDTH-CHECKPOINT_WIDTH-1:0] raw_allocation=
-                bank_alloc_packet[command_row%BE_WIDTH][CHECKPOINT_WIDTH +: ALLOC_PACKET_WIDTH-CHECKPOINT_WIDTH];
-            wire [31:0] completed_value,completed_addr,completed_data;
-            wire [3:0] completed_mask;
-            wire completed_mmio;
-            if(LIGHT_RETIRE_PAYLOAD==0) begin:g_full_completed_fields
-                assign {completed_value,completed_addr,completed_data,completed_mask,completed_mmio}=completion_mux[1];
-            end else begin:g_light_completed_fields
-            if(MMIO_PREDECODE==0) begin:g_mmio_0
-                if(LEGACY_HALT_PAYLOAD!=0) begin:g_halt_1
-                    if(RETURN_VALUE_ENABLE!=0) begin:g_return_1
-                        assign {completed_value,completed_addr,completed_data,completed_mask,completed_mmio}=completion_mux[1];
-                    end
-                    else begin:g_return_0
-                        assign {completed_value,completed_addr,completed_mask,completed_mmio}=completion_mux[1];
-                        assign completed_data=32'b0;
-                    end
-                end
-                else begin:g_halt_0
-                    if(RETURN_VALUE_ENABLE!=0) begin:g_return_1
-                        assign {completed_addr,completed_data,completed_mask,completed_mmio}=completion_mux[1];
-                        assign completed_value=32'b0;
-                    end
-                    else begin:g_return_0
-                        assign {completed_addr,completed_mask,completed_mmio}=completion_mux[1];
-                        assign completed_value=32'b0;
-                        assign completed_data=32'b0;
-                    end
-                end
+            wire allocation_error = allocation[ALLOC_PACKET_WIDTH-4];
+            localparam integer DEST_WIDTH = 6+2*PHYS_ADDR_WIDTH;
+            localparam integer ENTRY_WIDTH = 3+64*KEEP_TRACE+DEST_WIDTH;
+            wire [ENTRY_WIDTH-1:0] allocate_data, saved_entry;
+            assign allocate_data[0 +: DEST_WIDTH] = allocation[CHECKPOINT_WIDTH +: DEST_WIDTH];
+            assign allocate_data[ENTRY_WIDTH-1 -: 3] = allocation[ALLOC_PACKET_WIDTH-1 -: 3];
+            if (KEEP_TRACE)
+                assign allocate_data[DEST_WIDTH +: 64] = allocation[CHECKPOINT_WIDTH+DEST_WIDTH +: 64];
+            rv32_frequency_word_bank #(.WIDTH(ENTRY_WIDTH)) allocation_owner (
+                .clk_i(clk_i),.write_i(allocate),.data_i(allocate_data),.data_o(saved_entry));
+            assign {rd_mem[command_row],rd_we_mem[command_row],old_phys_mem[command_row],
+                    new_phys_mem[command_row]} = saved_entry[0 +: DEST_WIDTH];
+            assign {store_mem[command_row],branch_mem[command_row],halt_mem[command_row]} =
+                saved_entry[ENTRY_WIDTH-1 -: 3];
+            if (KEEP_TRACE)
+                assign {pc_mem[command_row],inst_mem[command_row]} = saved_entry[DEST_WIDTH +: 64];
+            else
+                assign {pc_mem[command_row],inst_mem[command_row]} = 64'b0;
+            if (CHECKPOINT_IMPL==0) begin:g_array_checkpoint
+                rv32_frequency_word_bank #(.WIDTH(CHECKPOINT_WIDTH)) checkpoint_owner (
+                    .clk_i(clk_i),.write_i(allocate),.data_i(allocation[0 +: CHECKPOINT_WIDTH]),
+                    .data_o(checkpoint_mem[command_row]));
+            end else begin:g_checkpoint_table
+                assign checkpoint_mem[command_row] = 0;
             end
-            else begin:g_mmio_1
-                if(LEGACY_HALT_PAYLOAD!=0) begin:g_halt_1
-                    if(RETURN_VALUE_ENABLE!=0) begin:g_return_1
-                        assign {completed_value,completed_data,completed_mmio}=completion_mux[1];
-                        assign completed_addr=32'b0;
-                        assign completed_mask=4'b0;
-                    end
-                    else begin:g_return_0
-                        assign {completed_value,completed_mmio}=completion_mux[1];
-                        assign completed_addr=32'b0;
-                        assign completed_data=32'b0;
-                        assign completed_mask=4'b0;
-                    end
-                end
-                else begin:g_halt_0
-                    if(RETURN_VALUE_ENABLE!=0) begin:g_return_1
-                        assign {completed_data,completed_mmio}=completion_mux[1];
-                        assign completed_value=32'b0;
-                        assign completed_addr=32'b0;
-                        assign completed_mask=4'b0;
-                    end
-                    else begin:g_return_0
-                        assign {completed_mmio}=completion_mux[1];
-                        assign completed_value=32'b0;
-                        assign completed_addr=32'b0;
-                        assign completed_data=32'b0;
-                        assign completed_mask=4'b0;
-                    end
-                end
+            wire generation_write = row_reset || allocate;
+            wire [GENERATION_WIDTH-1:0] generation_data = row_reset ? GENERATION_RESET : next_generation_local;
+            if (SINGLE_GENERATION_OWNER!=0) begin:g_single_generation
+                rv32_frequency_word_bank #(.WIDTH(GENERATION_WIDTH)) generation_owner (
+                    .clk_i(clk_i),.write_i(generation_write),.data_i(generation_data),
+                    .data_o(generation_mem[command_row]));
+                assign generation_next_mem[command_row] = generation_mem[command_row]=={GENERATION_WIDTH{1'b1}} ?
+                    GENERATION_WIDTH'(1) : generation_mem[command_row]+1'b1;
+            end else begin:g_dual_generation
+                rv32_frequency_word_bank #(.WIDTH(2*GENERATION_WIDTH)) generation_owner (
+                    .clk_i(clk_i),.write_i(generation_write),
+                    .data_i({generation_data,(row_reset ? GENERATION_WIDTH'(1) : generation_after_allocate)}),
+                    .data_o({generation_mem[command_row],generation_next_mem[command_row]}));
             end
+            if (LOCAL_COMPLETION_DATA_WIDTH>1) begin:g_completion_payload
+                wire [LOCAL_COMPLETION_DATA_WIDTH-1:1] payload;
+                rv32_frequency_word_bank #(.WIDTH(LOCAL_COMPLETION_DATA_WIDTH-1)) completion_owner (
+                    .clk_i(clk_i),.write_i(completed),.data_i(completion_mux[1][LOCAL_COMPLETION_DATA_WIDTH-1:1]),
+                    .data_o(payload));
+                if (KEEP_ADDRESS) begin:g_address
+                    assign store_addr_mem[command_row] = payload[COMPLETION_ADDRESS_LSB +: 32];
+                    assign store_mask_mem[command_row] = payload[COMPLETION_MASK_LSB +: 4];
+                end else begin:g_no_address
+                    assign {store_addr_mem[command_row],store_mask_mem[command_row]} = 36'b0;
+                end
+                if (KEEP_STORE_DATA)
+                    assign store_data_mem[command_row] = payload[COMPLETION_DATA_LSB +: 32];
+                else
+                    assign store_data_mem[command_row] = 32'b0;
+                if (KEEP_VALUE)
+                    assign value_mem[command_row] = payload[COMPLETION_VALUE_LSB +: 32];
+                else
+                    assign value_mem[command_row] = 32'b0;
+            end else begin:g_no_completion_payload
+                assign {store_addr_mem[command_row],store_mask_mem[command_row],
+                        store_data_mem[command_row],value_mem[command_row]} = 100'b0;
             end
-            assign allocation_error=raw_allocation[ALLOC_PACKET_WIDTH-CHECKPOINT_WIDTH-4];
             always @* begin:g_commands
-                // Wide D inputs have no global mode mux. Only local WE and
-                // bounded select leaves consume the qualified update controls.
-                {store_mem_write_data[command_row],branch_mem_write_data[command_row],
-                 halt_mem_write_data[command_row],error_mem_write_data[command_row],
-                 pc_mem_write_data[command_row],inst_mem_write_data[command_row],
-                 rd_mem_write_data[command_row],rd_we_mem_write_data[command_row],
-                 old_phys_mem_write_data[command_row],new_phys_mem_write_data[command_row]}=raw_allocation;
-                store_mem_write_enable[command_row]=allocate;
-                branch_mem_write_enable[command_row]=allocate;
-                halt_mem_write_enable[command_row]=allocate;
-                pc_mem_write_enable[command_row]=allocate;
-                inst_mem_write_enable[command_row]=allocate;
-                rd_mem_write_enable[command_row]=allocate;
-                rd_we_mem_write_enable[command_row]=allocate;
-                old_phys_mem_write_enable[command_row]=allocate;
-                new_phys_mem_write_enable[command_row]=allocate;
                 valid_mem_write_enable[command_row]=row_reset || killed || retire || allocate;
                 valid_mem_write_data[command_row]=allocate;
                 ready_mem_write_enable[command_row]=row_reset || killed || completed || fast_store_completed || retire || allocate;
@@ -1676,243 +1522,12 @@ end
                 error_mem_write_enable[command_row]=row_reset || allocate ||
                     (|completion_errors) || (acknowledged && ack_error);
                 error_mem_write_data[command_row]=row_reset ? 1'b0 : (allocate ? allocation_error : 1'b1);
-                generation_mem_write_enable[command_row]=row_reset || allocate;
-                generation_mem_write_data[command_row]=row_reset ? GENERATION_RESET : next_generation_local;
-                generation_next_mem_write_enable[command_row]=row_reset || allocate;
-                generation_next_mem_write_data[command_row]=row_reset ? {{(GENERATION_WIDTH-1){1'b0}},1'b1} : generation_after_allocate;
-                value_mem_write_enable[command_row]=completed;
-                value_mem_write_data[command_row]=completed_value;
-                store_addr_mem_write_enable[command_row]=completed;
-                store_addr_mem_write_data[command_row]=completed_addr;
-                store_data_mem_write_enable[command_row]=completed;
-                store_data_mem_write_data[command_row]=completed_data;
-                store_mask_mem_write_enable[command_row]=completed;
-                store_mask_mem_write_data[command_row]=completed_mask;
                 mmio_word_mem_write_enable[command_row]=(MMIO_PREDECODE!=0) && (completed || fast_store_completed);
                 // The extra event is exclusively ordinary RAM. Original CDB
                 // data wins if a caller offers both events for the same tag.
-                mmio_word_mem_write_data[command_row]=completed ? completed_mmio : 1'b0;
-                checkpoint_mem_write_enable[command_row]=(CHECKPOINT_IMPL==0) && allocate;
-                checkpoint_mem_write_data[command_row]=bank_alloc_packet[command_row%BE_WIDTH][0 +: CHECKPOINT_WIDTH];
+                mmio_word_mem_write_data[command_row]=completed ? completion_mux[1][0] : 1'b0;
             end
         end
-    end else begin:g_legacy_field_commands
-    always @* begin : g_state_commands
-        reg [GENERATION_WIDTH-1:0] bank_bank_next_generation;
-        integer bank_branch_age;
-        integer bank_complete_lane;
-        reg [GENERATION_WIDTH-1:0] local_bank_next_generation;
-        integer bank_reset_slot;
-        integer bank_slot_index;
-        integer bank_update_alloc_entry;
-        integer bank_update_alloc_lane;
-        integer bank_update_alloc_slot;
-        integer bank_update_commit_lane;
-        integer bank_update_commit_slot;
-        reg [SLOT_WIDTH-1:0] bank_update_completion_age;
-        reg [SLOT_WIDTH-1:0] bank_younger_age;
-        integer bank_default_row;
-        for(bank_default_row=0;bank_default_row<ROB_ENTRIES;bank_default_row=bank_default_row+1) begin
-            valid_mem_write_data[bank_default_row]=0; valid_mem_write_enable[bank_default_row]=0;
-            ready_mem_write_data[bank_default_row]=0; ready_mem_write_enable[bank_default_row]=0;
-            store_mem_write_data[bank_default_row]=0; store_mem_write_enable[bank_default_row]=0;
-            branch_mem_write_data[bank_default_row]=0; branch_mem_write_enable[bank_default_row]=0;
-            halt_mem_write_data[bank_default_row]=0; halt_mem_write_enable[bank_default_row]=0;
-            error_mem_write_data[bank_default_row]=0; error_mem_write_enable[bank_default_row]=0;
-            store_wait_mem_write_data[bank_default_row]=0; store_wait_mem_write_enable[bank_default_row]=0;
-            store_sent_mem_write_data[bank_default_row]=0; store_sent_mem_write_enable[bank_default_row]=0;
-            generation_mem_write_data[bank_default_row]=0; generation_mem_write_enable[bank_default_row]=0;
-            generation_next_mem_write_data[bank_default_row]=0; generation_next_mem_write_enable[bank_default_row]=0;
-            pc_mem_write_data[bank_default_row]=0; pc_mem_write_enable[bank_default_row]=0;
-            inst_mem_write_data[bank_default_row]=0; inst_mem_write_enable[bank_default_row]=0;
-            rd_mem_write_data[bank_default_row]=0; rd_mem_write_enable[bank_default_row]=0;
-            rd_we_mem_write_data[bank_default_row]=0; rd_we_mem_write_enable[bank_default_row]=0;
-            old_phys_mem_write_data[bank_default_row]=0; old_phys_mem_write_enable[bank_default_row]=0;
-            new_phys_mem_write_data[bank_default_row]=0; new_phys_mem_write_enable[bank_default_row]=0;
-            value_mem_write_data[bank_default_row]=0; value_mem_write_enable[bank_default_row]=0;
-            store_addr_mem_write_data[bank_default_row]=0; store_addr_mem_write_enable[bank_default_row]=0;
-            mmio_word_mem_write_data[bank_default_row]=0; mmio_word_mem_write_enable[bank_default_row]=0;
-            store_mask_mem_write_data[bank_default_row]=0; store_mask_mem_write_enable[bank_default_row]=0;
-            store_data_mem_write_data[bank_default_row]=0; store_data_mem_write_enable[bank_default_row]=0;
-            checkpoint_mem_write_data[bank_default_row]=0; checkpoint_mem_write_enable[bank_default_row]=0;
-        end
-        bank_bank_next_generation=0;
-        bank_branch_age=0;
-        bank_complete_lane=0;
-        local_bank_next_generation=0;
-        bank_reset_slot=0;
-        bank_slot_index=0;
-        bank_update_alloc_entry=0;
-        bank_update_alloc_lane=0;
-        bank_update_alloc_slot=0;
-        bank_update_commit_lane=0;
-        bank_update_commit_slot=0;
-        bank_update_completion_age=0;
-        bank_younger_age=0;
-
-        if (reset_i) begin
-            ;
-            ;
-            ;
-            ;
-            ;
-            ;
-            ;
-            for (bank_reset_slot = 0; bank_reset_slot < ROB_ENTRIES; bank_reset_slot = bank_reset_slot + 1) begin
-                begin valid_mem_write_data[bank_reset_slot] = 1'b0; valid_mem_write_enable[bank_reset_slot] = 1'b1; end
-                begin ready_mem_write_data[bank_reset_slot] = 1'b0; ready_mem_write_enable[bank_reset_slot] = 1'b1; end
-                begin store_wait_mem_write_data[bank_reset_slot] = 1'b0; store_wait_mem_write_enable[bank_reset_slot] = 1'b1; end
-                begin store_sent_mem_write_data[bank_reset_slot] = 1'b0; store_sent_mem_write_enable[bank_reset_slot] = 1'b1; end
-                begin error_mem_write_data[bank_reset_slot] = 1'b0; error_mem_write_enable[bank_reset_slot] = 1'b1; end
-                begin generation_mem_write_data[bank_reset_slot] = GENERATION_RESET; generation_mem_write_enable[bank_reset_slot] = 1'b1; end
-                begin generation_next_mem_write_data[bank_reset_slot] = {{(GENERATION_WIDTH-1){1'b0}}, 1'b1}; generation_next_mem_write_enable[bank_reset_slot] = 1'b1; end
-            end
-        end else if (recovery_domains[5]) begin
-
-            bank_branch_age = apply_age;
-            for (bank_reset_slot = 0; bank_reset_slot < ROB_ENTRIES; bank_reset_slot = bank_reset_slot + 1) begin
-                bank_younger_age = bank_reset_slot - head_update_index;
-                if (STAGED_RECOVERY ? recovery_saved_kill[bank_reset_slot] :
-                    (valid_mem[bank_reset_slot] && (bank_younger_age > bank_branch_age) && (bank_younger_age < occupancy_views[(bank_reset_slot/4)*COUNT_WIDTH +: COUNT_WIDTH]))) begin
-                    begin valid_mem_write_data[bank_reset_slot] = 1'b0; valid_mem_write_enable[bank_reset_slot] = 1'b1; end
-                    begin ready_mem_write_data[bank_reset_slot] = 1'b0; ready_mem_write_enable[bank_reset_slot] = 1'b1; end
-                    begin store_wait_mem_write_data[bank_reset_slot] = 1'b0; store_wait_mem_write_enable[bank_reset_slot] = 1'b1; end
-                    begin store_sent_mem_write_data[bank_reset_slot] = 1'b0; store_sent_mem_write_enable[bank_reset_slot] = 1'b1; end
-                end
-            end
-
-            for (bank_complete_lane = 0; bank_complete_lane < BE_WIDTH; bank_complete_lane = bank_complete_lane + 1) begin
-                if (completion_valid_i[bank_complete_lane] && completion_done_i[bank_complete_lane]) begin
-                    for (bank_slot_index = 0; bank_slot_index < ROB_ENTRIES; bank_slot_index = bank_slot_index + 1) begin
-                        bank_update_completion_age = bank_slot_index - head_update_index;
-                        if ((bank_update_completion_age <= bank_branch_age) &&
-                            tag_matches(completion_tag_i[(bank_complete_lane*TAG_WIDTH) +: TAG_WIDTH], bank_slot_index)) begin
-                            begin ready_mem_write_data[bank_slot_index] = 1'b1; ready_mem_write_enable[bank_slot_index] = 1'b1; end
-                            begin value_mem_write_data[bank_slot_index] = completion_value_i[(bank_complete_lane*32) +: 32]; value_mem_write_enable[bank_slot_index] = 1'b1; end
-                            if (completion_error_i[bank_complete_lane]) begin error_mem_write_data[bank_slot_index] = 1'b1; error_mem_write_enable[bank_slot_index] = 1'b1; end
-                            begin store_addr_mem_write_data[bank_slot_index] = completion_store_addr_i[(bank_complete_lane*32) +: 32]; store_addr_mem_write_enable[bank_slot_index] = 1'b1; end
-                            if (MMIO_PREDECODE != 0)
-                                begin mmio_word_mem_write_data[bank_slot_index] = (completion_store_addr_i[(bank_complete_lane*32) +: 32] == 32'h80000000) &&
-                                    (completion_store_mask_i[(bank_complete_lane*4) +: 4] == 4'hf); mmio_word_mem_write_enable[bank_slot_index] = 1'b1; end
-                            begin store_mask_mem_write_data[bank_slot_index] = completion_store_mask_i[(bank_complete_lane*4) +: 4]; store_mask_mem_write_enable[bank_slot_index] = 1'b1; end
-                            begin store_data_mem_write_data[bank_slot_index] = completion_store_data_i[(bank_complete_lane*32) +: 32]; store_data_mem_write_enable[bank_slot_index] = 1'b1; end
-                        end
-                    end
-                end
-            end
-            ;
-            ;
-            ;
-        end else begin
-
-            for (bank_complete_lane = 0; bank_complete_lane < BE_WIDTH; bank_complete_lane = bank_complete_lane + 1) begin
-                if (completion_valid_i[bank_complete_lane] && completion_done_i[bank_complete_lane]) begin
-                    for (bank_slot_index = 0; bank_slot_index < ROB_ENTRIES; bank_slot_index = bank_slot_index + 1) begin
-                        if (tag_matches(completion_tag_i[(bank_complete_lane*TAG_WIDTH) +: TAG_WIDTH], bank_slot_index)) begin
-                            begin ready_mem_write_data[bank_slot_index] = 1'b1; ready_mem_write_enable[bank_slot_index] = 1'b1; end
-                            begin value_mem_write_data[bank_slot_index] = completion_value_i[(bank_complete_lane*32) +: 32]; value_mem_write_enable[bank_slot_index] = 1'b1; end
-                            if (completion_error_i[bank_complete_lane]) begin error_mem_write_data[bank_slot_index] = 1'b1; error_mem_write_enable[bank_slot_index] = 1'b1; end
-                            begin store_addr_mem_write_data[bank_slot_index] = completion_store_addr_i[(bank_complete_lane*32) +: 32]; store_addr_mem_write_enable[bank_slot_index] = 1'b1; end
-                            if (MMIO_PREDECODE != 0)
-                                begin mmio_word_mem_write_data[bank_slot_index] = (completion_store_addr_i[(bank_complete_lane*32) +: 32] == 32'h80000000) &&
-                                    (completion_store_mask_i[(bank_complete_lane*4) +: 4] == 4'hf); mmio_word_mem_write_enable[bank_slot_index] = 1'b1; end
-                            begin store_mask_mem_write_data[bank_slot_index] = completion_store_mask_i[(bank_complete_lane*4) +: 4]; store_mask_mem_write_enable[bank_slot_index] = 1'b1; end
-                            begin store_data_mem_write_data[bank_slot_index] = completion_store_data_i[(bank_complete_lane*32) +: 32]; store_data_mem_write_enable[bank_slot_index] = 1'b1; end
-                        end
-                    end
-                end
-            end
-            for (bank_slot_index = 0; bank_slot_index < ROB_ENTRIES; bank_slot_index = bank_slot_index + 1) begin
-                if (store_ack_valid_i && tag_matches(store_ack_tag_i, bank_slot_index)) begin
-                    begin store_wait_mem_write_data[bank_slot_index] = 1'b1; store_wait_mem_write_enable[bank_slot_index] = 1'b1; end
-                    if (store_ack_error_i) begin error_mem_write_data[bank_slot_index] = 1'b1; error_mem_write_enable[bank_slot_index] = 1'b1; end
-                end
-            end
-            if (store_commit_valid_o && store_commit_ready_i) begin
-                begin store_sent_mem_write_data[head_commit_index] = 1'b1; store_sent_mem_write_enable[head_commit_index] = 1'b1; end
-            end
-
-            for (bank_update_commit_lane = 0; bank_update_commit_lane < BE_WIDTH; bank_update_commit_lane = bank_update_commit_lane + 1) begin
-                if (commit_valid_o[bank_update_commit_lane] && commit_ready_i) begin
-                    bank_update_commit_slot = head_commit_index + bank_update_commit_lane;
-                    if (bank_update_commit_slot >= ROB_ENTRIES)
-                        bank_update_commit_slot = bank_update_commit_slot - ROB_ENTRIES;
-                    if (head_store[bank_update_commit_lane] &&
-                        head_mmio_word[bank_update_commit_lane]) begin
-                        ;
-                        ;
-                    end else if (head_halt[bank_update_commit_lane]) begin
-                        ;
-                        ;
-                    end
-                    if (head_error[bank_update_commit_lane]) ;
-                    begin valid_mem_write_data[bank_update_commit_slot] = 1'b0; valid_mem_write_enable[bank_update_commit_slot] = 1'b1; end
-                    begin ready_mem_write_data[bank_update_commit_slot] = 1'b0; ready_mem_write_enable[bank_update_commit_slot] = 1'b1; end
-                    begin store_wait_mem_write_data[bank_update_commit_slot] = 1'b0; store_wait_mem_write_enable[bank_update_commit_slot] = 1'b1; end
-                    begin store_sent_mem_write_data[bank_update_commit_slot] = 1'b0; store_sent_mem_write_enable[bank_update_commit_slot] = 1'b1; end
-                end
-            end
-
-            if ((ALLOC_BANKED_WRITE != 0) && (ROB_ENTRIES >= BE_WIDTH)) begin
-                for (bank_update_alloc_entry = 0; bank_update_alloc_entry < ROB_ENTRIES;
-                     bank_update_alloc_entry = bank_update_alloc_entry + 1) begin
-                    if (bank_alloc_fire[bank_update_alloc_entry % BE_WIDTH] &&
-                        bank_alloc_slot[bank_update_alloc_entry % BE_WIDTH] == bank_update_alloc_entry) begin
-                        bank_bank_next_generation = generation_next_mem[bank_update_alloc_entry];
-                        if (bank_bank_next_generation == {GENERATION_WIDTH{1'b0}})
-                            bank_bank_next_generation = {{(GENERATION_WIDTH-1){1'b0}}, 1'b1};
-                        begin generation_mem_write_data[bank_update_alloc_entry] = bank_bank_next_generation; generation_mem_write_enable[bank_update_alloc_entry] = 1'b1; end
-                        begin generation_next_mem_write_data[bank_update_alloc_entry] = (bank_bank_next_generation == {GENERATION_WIDTH{1'b1}}) ?
-                            {{(GENERATION_WIDTH-1){1'b0}}, 1'b1} : bank_bank_next_generation + 1'b1; generation_next_mem_write_enable[bank_update_alloc_entry] = 1'b1; end
-                        begin valid_mem_write_data[bank_update_alloc_entry] = 1'b1; valid_mem_write_enable[bank_update_alloc_entry] = 1'b1; end
-                        begin ready_mem_write_data[bank_update_alloc_entry] = 1'b0; ready_mem_write_enable[bank_update_alloc_entry] = 1'b1; end
-                        begin store_wait_mem_write_data[bank_update_alloc_entry] = 1'b0; store_wait_mem_write_enable[bank_update_alloc_entry] = 1'b1; end
-                        begin store_sent_mem_write_data[bank_update_alloc_entry] = 1'b0; store_sent_mem_write_enable[bank_update_alloc_entry] = 1'b1; end
-                        begin {store_mem_write_data[bank_update_alloc_entry], branch_mem_write_data[bank_update_alloc_entry],
-                         halt_mem_write_data[bank_update_alloc_entry], error_mem_write_data[bank_update_alloc_entry],
-                         pc_mem_write_data[bank_update_alloc_entry], inst_mem_write_data[bank_update_alloc_entry],
-                         rd_mem_write_data[bank_update_alloc_entry], rd_we_mem_write_data[bank_update_alloc_entry],
-                         old_phys_mem_write_data[bank_update_alloc_entry], new_phys_mem_write_data[bank_update_alloc_entry]} = bank_alloc_packet[bank_update_alloc_entry % BE_WIDTH]
-                                [CHECKPOINT_WIDTH +: ALLOC_PACKET_WIDTH-CHECKPOINT_WIDTH]; store_mem_write_enable[bank_update_alloc_entry] = 1'b1; branch_mem_write_enable[bank_update_alloc_entry] = 1'b1; halt_mem_write_enable[bank_update_alloc_entry] = 1'b1; error_mem_write_enable[bank_update_alloc_entry] = 1'b1; pc_mem_write_enable[bank_update_alloc_entry] = 1'b1; inst_mem_write_enable[bank_update_alloc_entry] = 1'b1; rd_mem_write_enable[bank_update_alloc_entry] = 1'b1; rd_we_mem_write_enable[bank_update_alloc_entry] = 1'b1; old_phys_mem_write_enable[bank_update_alloc_entry] = 1'b1; new_phys_mem_write_enable[bank_update_alloc_entry] = 1'b1; end
-                        if (CHECKPOINT_IMPL == 0)
-                            begin checkpoint_mem_write_data[bank_update_alloc_entry] = bank_alloc_packet[bank_update_alloc_entry % BE_WIDTH][0 +: CHECKPOINT_WIDTH]; checkpoint_mem_write_enable[bank_update_alloc_entry] = 1'b1; end
-                    end
-                end
-            end else begin
-            for (bank_update_alloc_lane = 0; bank_update_alloc_lane < BE_WIDTH; bank_update_alloc_lane = bank_update_alloc_lane + 1) begin
-                if (alloc_fire_o[bank_update_alloc_lane]) begin
-                    bank_update_alloc_slot = tail_reg + bank_update_alloc_lane;
-                    if (bank_update_alloc_slot >= ROB_ENTRIES)
-                        bank_update_alloc_slot = bank_update_alloc_slot - ROB_ENTRIES;
-                    local_bank_next_generation = generation_next_mem[bank_update_alloc_slot];
-                    if (local_bank_next_generation == {GENERATION_WIDTH{1'b0}})
-                        local_bank_next_generation = {{(GENERATION_WIDTH-1){1'b0}}, 1'b1};
-                    begin generation_mem_write_data[bank_update_alloc_slot] = local_bank_next_generation; generation_mem_write_enable[bank_update_alloc_slot] = 1'b1; end
-                    begin generation_next_mem_write_data[bank_update_alloc_slot] = (local_bank_next_generation == {GENERATION_WIDTH{1'b1}}) ? {{(GENERATION_WIDTH-1){1'b0}}, 1'b1} : local_bank_next_generation + 1'b1; generation_next_mem_write_enable[bank_update_alloc_slot] = 1'b1; end
-                    begin valid_mem_write_data[bank_update_alloc_slot] = 1'b1; valid_mem_write_enable[bank_update_alloc_slot] = 1'b1; end
-                    begin ready_mem_write_data[bank_update_alloc_slot] = 1'b0; ready_mem_write_enable[bank_update_alloc_slot] = 1'b1; end
-                    begin store_wait_mem_write_data[bank_update_alloc_slot] = 1'b0; store_wait_mem_write_enable[bank_update_alloc_slot] = 1'b1; end
-                    begin store_sent_mem_write_data[bank_update_alloc_slot] = 1'b0; store_sent_mem_write_enable[bank_update_alloc_slot] = 1'b1; end
-                    begin store_mem_write_data[bank_update_alloc_slot] = alloc_is_store_i[bank_update_alloc_lane]; store_mem_write_enable[bank_update_alloc_slot] = 1'b1; end
-                    begin branch_mem_write_data[bank_update_alloc_slot] = alloc_is_branch_i[bank_update_alloc_lane]; branch_mem_write_enable[bank_update_alloc_slot] = 1'b1; end
-                    begin halt_mem_write_data[bank_update_alloc_slot] = alloc_is_halt_i[bank_update_alloc_lane]; halt_mem_write_enable[bank_update_alloc_slot] = 1'b1; end
-                    begin error_mem_write_data[bank_update_alloc_slot] = alloc_is_error_i[bank_update_alloc_lane]; error_mem_write_enable[bank_update_alloc_slot] = 1'b1; end
-                    begin pc_mem_write_data[bank_update_alloc_slot] = alloc_pc_i[(bank_update_alloc_lane*32) +: 32]; pc_mem_write_enable[bank_update_alloc_slot] = 1'b1; end
-                    begin inst_mem_write_data[bank_update_alloc_slot] = alloc_inst_i[(bank_update_alloc_lane*32) +: 32]; inst_mem_write_enable[bank_update_alloc_slot] = 1'b1; end
-                    begin rd_mem_write_data[bank_update_alloc_slot] = alloc_rd_i[(bank_update_alloc_lane*5) +: 5]; rd_mem_write_enable[bank_update_alloc_slot] = 1'b1; end
-                    begin rd_we_mem_write_data[bank_update_alloc_slot] = alloc_rd_we_i[bank_update_alloc_lane]; rd_we_mem_write_enable[bank_update_alloc_slot] = 1'b1; end
-                    begin old_phys_mem_write_data[bank_update_alloc_slot] = alloc_old_phys_i[(bank_update_alloc_lane*PHYS_ADDR_WIDTH) +: PHYS_ADDR_WIDTH]; old_phys_mem_write_enable[bank_update_alloc_slot] = 1'b1; end
-                    begin new_phys_mem_write_data[bank_update_alloc_slot] = alloc_new_phys_i[(bank_update_alloc_lane*PHYS_ADDR_WIDTH) +: PHYS_ADDR_WIDTH]; new_phys_mem_write_enable[bank_update_alloc_slot] = 1'b1; end
-                    if (CHECKPOINT_IMPL == 0)
-                        begin checkpoint_mem_write_data[bank_update_alloc_slot] = alloc_checkpoint_i[(bank_update_alloc_lane*CHECKPOINT_WIDTH) +: CHECKPOINT_WIDTH]; checkpoint_mem_write_enable[bank_update_alloc_slot] = 1'b1; end
-                end
-            end
-            end
-            ;
-            ;
-            ;
-        end
-    end
     end
     endgenerate
 
@@ -1956,33 +1571,6 @@ end
                             error_o <= 1'b1;
                     end
                 end
-                if ((ALLOC_BANKED_WRITE != 0) && (ROB_ENTRIES >= BE_WIDTH))
-                begin
-                    for (update_alloc_entry = 0; update_alloc_entry < ROB_ENTRIES;
-                    update_alloc_entry = update_alloc_entry + 1)
-                    begin
-                        if (bank_alloc_fire[update_alloc_entry % BE_WIDTH] &&
-                        32'(bank_alloc_slot[update_alloc_entry % BE_WIDTH]) == update_alloc_entry)
-                        begin
-
-                        end
-                    end
-                end
-                else
-                begin
-                    for (update_alloc_lane = 0; update_alloc_lane < BE_WIDTH; update_alloc_lane = update_alloc_lane + 1)
-                    begin
-                        if (alloc_fire_o[update_alloc_lane])
-                        begin
-                            update_alloc_slot = 32'(tail_reg) + update_alloc_lane;
-                            if (update_alloc_slot >= ROB_ENTRIES)
-                                update_alloc_slot = update_alloc_slot - ROB_ENTRIES;
-                            next_generation = generation_next_mem[update_alloc_slot];
-                            if (next_generation == {GENERATION_WIDTH{1'b0}})
-                                next_generation = {{(GENERATION_WIDTH-1){1'b0}}, 1'b1};
-                        end
-                    end
-                end
                 head_reg <= head_next;
                 tail_reg <= advance_slot(tail_reg, allocation_count);
                 occupancy_reg <= COUNT_WIDTH'(32'(occupancy_reg) - (commit_ready_i ? pop_count : 0) + allocation_count);
@@ -1990,106 +1578,24 @@ end
     end
     genvar storage_row;
     generate for(storage_row=0;storage_row<ROB_ENTRIES;storage_row=storage_row+1) begin:g_state_row
-        rv32_rob_owned_field #(.WIDTH(1)) valid_mem_owner (
+        rv32_frequency_word_bank #(.WIDTH(1)) valid_mem_owner (
             .clk_i(clk_i),.write_i(valid_mem_write_enable[storage_row]),
             .data_i(valid_mem_write_data[storage_row]),.data_o(valid_mem[storage_row]));
-        rv32_rob_owned_field #(.WIDTH(1)) ready_mem_owner (
+        rv32_frequency_word_bank #(.WIDTH(1)) ready_mem_owner (
             .clk_i(clk_i),.write_i(ready_mem_write_enable[storage_row]),
             .data_i(ready_mem_write_data[storage_row]),.data_o(ready_mem[storage_row]));
-        rv32_rob_owned_field #(.WIDTH(1)) store_mem_owner (
-            .clk_i(clk_i),.write_i(store_mem_write_enable[storage_row]),
-            .data_i(store_mem_write_data[storage_row]),.data_o(store_mem[storage_row]));
-        rv32_rob_owned_field #(.WIDTH(1)) branch_mem_owner (
-            .clk_i(clk_i),.write_i(branch_mem_write_enable[storage_row]),
-            .data_i(branch_mem_write_data[storage_row]),.data_o(branch_mem[storage_row]));
-        rv32_rob_owned_field #(.WIDTH(1)) halt_mem_owner (
-            .clk_i(clk_i),.write_i(halt_mem_write_enable[storage_row]),
-            .data_i(halt_mem_write_data[storage_row]),.data_o(halt_mem[storage_row]));
-        rv32_rob_owned_field #(.WIDTH(1)) error_mem_owner (
+        rv32_frequency_word_bank #(.WIDTH(1)) error_mem_owner (
             .clk_i(clk_i),.write_i(error_mem_write_enable[storage_row]),
             .data_i(error_mem_write_data[storage_row]),.data_o(error_mem[storage_row]));
-        rv32_rob_owned_field #(.WIDTH(1)) store_wait_mem_owner (
+        rv32_frequency_word_bank #(.WIDTH(1)) store_wait_mem_owner (
             .clk_i(clk_i),.write_i(store_wait_mem_write_enable[storage_row]),
             .data_i(store_wait_mem_write_data[storage_row]),.data_o(store_wait_mem[storage_row]));
-        rv32_rob_owned_field #(.WIDTH(1)) store_sent_mem_owner (
+        rv32_frequency_word_bank #(.WIDTH(1)) store_sent_mem_owner (
             .clk_i(clk_i),.write_i(store_sent_mem_write_enable[storage_row]),
             .data_i(store_sent_mem_write_data[storage_row]),.data_o(store_sent_mem[storage_row]));
-        rv32_rob_owned_field #(.WIDTH(GENERATION_WIDTH-1+1)) generation_mem_owner (
-            .clk_i(clk_i),.write_i(generation_mem_write_enable[storage_row]),
-            .data_i(generation_mem_write_data[storage_row]),.data_o(generation_mem[storage_row]));
-        if(SINGLE_GENERATION_OWNER!=0) begin:g_single_generation
-            assign generation_next_mem[storage_row] =
-                (generation_mem[storage_row]=={GENERATION_WIDTH{1'b1}}) ?
-                {{(GENERATION_WIDTH-1){1'b0}},1'b1} : generation_mem[storage_row]+1'b1;
-        end else begin:g_dual_generation
-        rv32_rob_owned_field #(.WIDTH(GENERATION_WIDTH-1+1)) generation_next_mem_owner (
-            .clk_i(clk_i),.write_i(generation_next_mem_write_enable[storage_row]),
-            .data_i(generation_next_mem_write_data[storage_row]),.data_o(generation_next_mem[storage_row]));
-        end
-        if(LIGHT_RETIRE_PAYLOAD==0) begin:g_full_pc
-        rv32_rob_owned_field #(.WIDTH(31+1)) pc_mem_owner (
-            .clk_i(clk_i),.write_i(pc_mem_write_enable[storage_row]),
-            .data_i(pc_mem_write_data[storage_row]),.data_o(pc_mem[storage_row]));
-        end else begin:g_unobserved_pc
-            assign pc_mem[storage_row]=32'b0;
-        end
-        if(LIGHT_RETIRE_PAYLOAD==0) begin:g_full_inst
-        rv32_rob_owned_field #(.WIDTH(31+1)) inst_mem_owner (
-            .clk_i(clk_i),.write_i(inst_mem_write_enable[storage_row]),
-            .data_i(inst_mem_write_data[storage_row]),.data_o(inst_mem[storage_row]));
-        end else begin:g_unobserved_inst
-            assign inst_mem[storage_row]=32'b0;
-        end
-        rv32_rob_owned_field #(.WIDTH(4+1)) rd_mem_owner (
-            .clk_i(clk_i),.write_i(rd_mem_write_enable[storage_row]),
-            .data_i(rd_mem_write_data[storage_row]),.data_o(rd_mem[storage_row]));
-        rv32_rob_owned_field #(.WIDTH(1)) rd_we_mem_owner (
-            .clk_i(clk_i),.write_i(rd_we_mem_write_enable[storage_row]),
-            .data_i(rd_we_mem_write_data[storage_row]),.data_o(rd_we_mem[storage_row]));
-        rv32_rob_owned_field #(.WIDTH(PHYS_ADDR_WIDTH-1+1)) old_phys_mem_owner (
-            .clk_i(clk_i),.write_i(old_phys_mem_write_enable[storage_row]),
-            .data_i(old_phys_mem_write_data[storage_row]),.data_o(old_phys_mem[storage_row]));
-        rv32_rob_owned_field #(.WIDTH(PHYS_ADDR_WIDTH-1+1)) new_phys_mem_owner (
-            .clk_i(clk_i),.write_i(new_phys_mem_write_enable[storage_row]),
-            .data_i(new_phys_mem_write_data[storage_row]),.data_o(new_phys_mem[storage_row]));
-        if(LIGHT_RETIRE_PAYLOAD==0 || LEGACY_HALT_PAYLOAD!=0) begin:g_full_value
-        rv32_rob_owned_field #(.WIDTH(31+1)) value_mem_owner (
-            .clk_i(clk_i),.write_i(value_mem_write_enable[storage_row]),
-            .data_i(value_mem_write_data[storage_row]),.data_o(value_mem[storage_row]));
-        end else begin:g_unobserved_value
-            assign value_mem[storage_row]=32'b0;
-        end
-        if((LIGHT_RETIRE_PAYLOAD==0) || (MMIO_PREDECODE==0)) begin:g_full_store_addr
-        rv32_rob_owned_field #(.WIDTH(31+1)) store_addr_mem_owner (
-            .clk_i(clk_i),.write_i(store_addr_mem_write_enable[storage_row]),
-            .data_i(store_addr_mem_write_data[storage_row]),.data_o(store_addr_mem[storage_row]));
-        end else begin:g_unobserved_store_addr
-            assign store_addr_mem[storage_row]=32'b0;
-        end
-        rv32_rob_owned_field #(.WIDTH(1)) mmio_word_mem_owner (
+        rv32_frequency_word_bank #(.WIDTH(1)) mmio_word_mem_owner (
             .clk_i(clk_i),.write_i(mmio_word_mem_write_enable[storage_row]),
             .data_i(mmio_word_mem_write_data[storage_row]),.data_o(mmio_word_mem[storage_row]));
-        if((LIGHT_RETIRE_PAYLOAD==0) || (MMIO_PREDECODE==0)) begin:g_full_store_mask
-        rv32_rob_owned_field #(.WIDTH(3+1)) store_mask_mem_owner (
-            .clk_i(clk_i),.write_i(store_mask_mem_write_enable[storage_row]),
-            .data_i(store_mask_mem_write_data[storage_row]),.data_o(store_mask_mem[storage_row]));
-        end else begin:g_unobserved_store_mask
-            assign store_mask_mem[storage_row]=4'b0;
-        end
-        if(LIGHT_RETIRE_PAYLOAD==0 || RETURN_VALUE_ENABLE!=0) begin:g_full_store_data
-        rv32_rob_owned_field #(.WIDTH(31+1)) store_data_mem_owner (
-            .clk_i(clk_i),.write_i(store_data_mem_write_enable[storage_row]),
-            .data_i(store_data_mem_write_data[storage_row]),.data_o(store_data_mem[storage_row]));
-        end else begin:g_unobserved_store_data
-            assign store_data_mem[storage_row]=32'b0;
-        end
-        if(CHECKPOINT_IMPL==0) begin:g_array_checkpoint
-        rv32_rob_owned_field #(.WIDTH(CHECKPOINT_WIDTH-1+1)) checkpoint_mem_owner (
-            .clk_i(clk_i),.write_i(checkpoint_mem_write_enable[storage_row]),
-            .data_i(checkpoint_mem_write_data[storage_row]),.data_o(checkpoint_mem[storage_row]));
-        end else begin:g_unused_array_checkpoint
-            assign checkpoint_mem[storage_row]={CHECKPOINT_WIDTH{1'b0}};
-        end
     end endgenerate
 
 endmodule

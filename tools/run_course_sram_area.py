@@ -68,6 +68,8 @@ def main():
                if line.split('#', 1)[0].strip()]
     fakeram, report_module = load_course('fakeram'), load_course('synth_report')
     top_params = set(re.findall(r'parameter integer (\w+)\s*=', (ROOT / 'rtl/cpu_core.v').read_text()))
+    top_params.update(re.findall(r'`RV32_BACKEND_OPTION\((\w+),',
+                                 (ROOT / 'rtl/rv32_backend_options.vh').read_text()))
     parameters = {}
     for name, value in build['parameters'].items():
         rtl_name = re.sub(r'(?<=[a-z0-9])(?=[A-Z])', '_', name).upper()

@@ -2,12 +2,10 @@
 `include "rv32im_defs.vh"
 
 // One-entry MDU reservation station.  It holds a tagged multiply/divide
-// issue packet until the selected unit accepts it, while the units retain
-// their own in-flight and completion state.
+// issue packet until the shared iterative unit accepts it.
 module rv32m_mdu_reservation_station #(
     parameter integer TAG_WIDTH = `RV32IM_ROB_TAG_WIDTH_DEFAULT,
     parameter integer PHYS_ADDR_WIDTH = `RV32IM_PHYS_REG_ADDR_WIDTH_DEFAULT,
-    parameter integer MUL_IMPL = 0,
     parameter integer DIVZERO_REMAINDER_REUSE = 0,
     parameter integer PREFIX_SIGN_CORRECTION = 0,
     parameter integer OWNED_STEP = 0,
@@ -41,24 +39,16 @@ module rv32m_mdu_reservation_station #(
     input  wire                         live_tag_valid_i,
     input  wire [TAG_WIDTH-1:0]         live_tag_i
 );
-    initial if((OWNED_STEP!=0 && OWNED_STEP!=1) || (OWNED_STEP!=0 && MUL_IMPL!=2))
-        $fatal(1,"Owned step counter requires unified iterative MDU");
-    initial if((PREFIX_SIGN_CORRECTION!=0 && PREFIX_SIGN_CORRECTION!=1) ||
-               (PREFIX_SIGN_CORRECTION!=0 && MUL_IMPL!=2))
-        $fatal(1,"Prefix sign correction requires unified iterative MDU");
-
     reg pending_valid;
     wire [`RV32IM_OP_WIDTH-1:0] pending_op;
     wire [31:0] pending_src1, pending_src2;
     wire [TAG_WIDTH-1:0] pending_tag;
     wire [PHYS_ADDR_WIDTH-1:0] pending_phys;
     wire pending_live;
-    wire [2:0] inflight_count;
-    wire mul_occupied,div_occupied;
-    wire [3*RECOVERY_WIDTH-1:0] recovery_views;
-    wire unused_recovery_views_bits = &{1'b0, recovery_views};
+    wire unit_occupied;
+    wire [2*RECOVERY_WIDTH-1:0] recovery_views;
 
-    rv32_frequency_control_tree #(.WIDTH(RECOVERY_WIDTH),.LEAVES(3)) recovery_tree (
+    rv32_frequency_control_tree #(.WIDTH(RECOVERY_WIDTH),.LEAVES(2)) recovery_tree (
         .signal_i(recovery_packet_i),.views_o(recovery_views));
     wire pending_cancel;
     rv32_execution_recovery_cancel #(.TAG_WIDTH(TAG_WIDTH),.ROB_ENTRIES(ROB_ENTRIES),
@@ -69,28 +59,15 @@ module rv32m_mdu_reservation_station #(
         (issue_op_i == `RV32IM_OP_MULHSU) || (issue_op_i == `RV32IM_OP_MULHU);
     wire issue_is_div = (issue_op_i == `RV32IM_OP_DIV) || (issue_op_i == `RV32IM_OP_DIVU) ||
         (issue_op_i == `RV32IM_OP_REM) || (issue_op_i == `RV32IM_OP_REMU);
-    wire mul_req_valid = pending_valid && !pending_cancel && ((pending_op == `RV32IM_OP_MUL) || (pending_op == `RV32IM_OP_MULH) ||
-        (pending_op == `RV32IM_OP_MULHSU) || (pending_op == `RV32IM_OP_MULHU));
-    wire div_req_valid = pending_valid && !pending_cancel && ((pending_op == `RV32IM_OP_DIV) || (pending_op == `RV32IM_OP_DIVU) ||
-        (pending_op == `RV32IM_OP_REM) || (pending_op == `RV32IM_OP_REMU));
-    wire mul_req_ready, div_req_ready;
-    wire mul_resp_valid, div_resp_valid;
-    wire [31:0] mul_resp_value, div_resp_value;
-    wire [TAG_WIDTH-1:0] mul_resp_tag, div_resp_tag;
-    wire [PHYS_ADDR_WIDTH-1:0] mul_resp_phys, div_resp_phys;
-    wire mul_resp_rd_we, div_resp_rd_we;
-    wire mul_resp_ready = completion_ready_i;
-    wire div_resp_ready = completion_ready_i && !mul_resp_valid;
-    wire unused_div_resp_ready_bits = &{1'b0, div_resp_ready};
+    wire unit_req_valid = pending_valid && !pending_cancel;
+    wire unit_req_ready;
+    wire unit_req_fire = unit_req_valid && unit_req_ready;
+    wire unit_resp_valid;
+    wire [31:0] unit_value;
+    wire [TAG_WIDTH-1:0] unit_tag;
+    wire [PHYS_ADDR_WIDTH-1:0] unit_phys;
+    wire unit_rd_we;
 
-    wire unit_req_fire = (mul_req_valid && mul_req_ready) ||
-                         (div_req_valid && div_req_ready);
-    wire completion_fire = completion_valid_o && completion_ready_i;
-    wire unused_completion_fire_bits = &{1'b0, completion_fire};
-
-    // Refill the one-entry launch buffer on the same edge that the current
-    // request enters its execution unit.  The pipelined Wallace multiplier
-    // can therefore sustain one request per cycle instead of one every two.
     wire issue_cancel;
     generate if(ISSUE_RECOVERY_PREDECODE!=0 && SELECTIVE_RECOVERY!=0) begin:g_predecoded_issue_cancel
         // The caller carries the same registered-packet age predicate with
@@ -105,9 +82,6 @@ module rv32m_mdu_reservation_station #(
     // The shared caller selects only actual M-class packets and supplies an
     // all-zero packet when no issue event owns it. This certifies the original
     // class predicate on every cycle, including invalid/blocked cycles.
-    initial if((QUALIFIED_ISSUE_CLASS!=0 && QUALIFIED_ISSUE_CLASS!=1) ||
-               (QUALIFIED_ISSUE_CLASS!=0 && MUL_IMPL!=2))
-        $fatal(1,"Qualified issue class requires unified private MDU packets");
     wire accepted_issue_class=(QUALIFIED_ISSUE_CLASS!=0)?issue_valid_i:(issue_is_mul || issue_is_div);
     // synthesis translate_off
     always @(posedge clk_i) if(!reset_i && QUALIFIED_ISSUE_CLASS!=0) begin
@@ -121,70 +95,39 @@ module rv32m_mdu_reservation_station #(
                            (!pending_valid || unit_req_fire ||
                             ((RECOVERY_OLDER_ISSUE!=0) && pending_cancel)) &&
                            accepted_issue_class;
-    assign completion_valid_o = mul_resp_valid || div_resp_valid;
+    assign completion_valid_o = unit_resp_valid;
+    assign busy_o = pending_valid || unit_occupied;
     localparam integer COMPLETION_PAYLOAD_WIDTH=33+TAG_WIDTH+PHYS_ADDR_WIDTH;
     localparam integer COMPLETION_WORDS=(COMPLETION_PAYLOAD_WIDTH+15)/16;
-    wire [COMPLETION_PAYLOAD_WIDTH-1:0] mul_payload,div_payload,completion_payload;
+    wire [COMPLETION_PAYLOAD_WIDTH-1:0] unit_payload={unit_value,unit_tag,unit_phys,unit_rd_we};
+    wire [COMPLETION_PAYLOAD_WIDTH-1:0] completion_payload;
     wire [COMPLETION_WORDS-1:0] completion_source_views;
-    assign mul_payload={mul_resp_value,mul_resp_tag,mul_resp_phys,mul_resp_rd_we};
-    assign div_payload={div_resp_value,div_resp_tag,div_resp_phys,div_resp_rd_we};
     assign {completion_value_o,completion_rob_tag_o,completion_phys_rd_o,completion_rd_we_o}=completion_payload;
     rv32_frequency_control_tree #(.LEAVES(COMPLETION_WORDS)) completion_source_tree (
-        .signal_i(mul_resp_valid),.views_o(completion_source_views));
-    generate for(genvar completion_word=0;completion_word<COMPLETION_WORDS;completion_word=completion_word+1) begin:g_completion_word
-        localparam integer LOW=completion_word*16;
+        .signal_i(unit_resp_valid),.views_o(completion_source_views));
+    for(genvar word=0;word<COMPLETION_WORDS;word=word+1) begin:g_completion_word
+        localparam integer LOW=word*16;
         localparam integer BITS=(COMPLETION_PAYLOAD_WIDTH-LOW>=16)?16:COMPLETION_PAYLOAD_WIDTH-LOW;
-        assign completion_payload[LOW +: BITS]=completion_source_views[completion_word]?
-            mul_payload[LOW +: BITS]:div_payload[LOW +: BITS];
-    end endgenerate
-    // Selectively canceled requests do not produce fake completions.
-    // Their physical stage occupancy is the authority for the busy counter.
-    assign busy_o = pending_valid || ((SELECTIVE_RECOVERY != 0) ?
-        (mul_occupied || div_occupied) : (inflight_count != 0));
-
-    generate
-        if (MUL_IMPL == 0) begin : gen_wallace_multiplier
-            rv32m_multiplier #(.TAG_WIDTH(TAG_WIDTH), .PHYS_ADDR_WIDTH(PHYS_ADDR_WIDTH), .ROB_ENTRIES(ROB_ENTRIES), .SELECTIVE_RECOVERY(SELECTIVE_RECOVERY)) multiplier (
-                .clk_i(clk_i), .reset_i(reset_i), .flush_i(flush_i), .recovery_packet_i(recovery_views[1*RECOVERY_WIDTH +: RECOVERY_WIDTH]), .occupied_o(mul_occupied), .req_valid_i(mul_req_valid), .req_ready_o(mul_req_ready),
-                .req_op_i(pending_op), .req_src1_i(pending_src1), .req_src2_i(pending_src2), .req_rob_tag_i(pending_tag), .req_phys_rd_i(pending_phys), .req_target_live_i(pending_live),
-                .resp_valid_o(mul_resp_valid), .resp_ready_i(mul_resp_ready), .resp_value_o(mul_resp_value), .resp_rob_tag_o(mul_resp_tag), .resp_phys_rd_o(mul_resp_phys), .resp_rd_we_o(mul_resp_rd_we), .live_tag_valid_i(live_tag_valid_i), .live_tag_i(live_tag_i)
-            );
-        end else if (MUL_IMPL == 1) begin : gen_radix4_multiplier
-            rv32m_multiplier_radix4 #(.TAG_WIDTH(TAG_WIDTH), .PHYS_ADDR_WIDTH(PHYS_ADDR_WIDTH), .ROB_ENTRIES(ROB_ENTRIES), .SELECTIVE_RECOVERY(SELECTIVE_RECOVERY)) multiplier (
-                .clk_i(clk_i), .reset_i(reset_i), .flush_i(flush_i), .recovery_packet_i(recovery_views[1*RECOVERY_WIDTH +: RECOVERY_WIDTH]), .occupied_o(mul_occupied), .req_valid_i(mul_req_valid), .req_ready_o(mul_req_ready),
-                .req_op_i(pending_op), .req_src1_i(pending_src1), .req_src2_i(pending_src2), .req_rob_tag_i(pending_tag), .req_phys_rd_i(pending_phys), .req_target_live_i(pending_live),
-                .resp_valid_o(mul_resp_valid), .resp_ready_i(mul_resp_ready), .resp_value_o(mul_resp_value), .resp_rob_tag_o(mul_resp_tag), .resp_phys_rd_o(mul_resp_phys), .resp_rd_we_o(mul_resp_rd_we), .live_tag_valid_i(live_tag_valid_i), .live_tag_i(live_tag_i)
-            );
-        end else begin : gen_unified_mdu
-            rv32m_mdu_iterative #(.PREFIX_SIGN_CORRECTION(PREFIX_SIGN_CORRECTION), .OWNED_STEP(OWNED_STEP), .DIVZERO_REMAINDER_REUSE(DIVZERO_REMAINDER_REUSE), .TAG_WIDTH(TAG_WIDTH), .PHYS_ADDR_WIDTH(PHYS_ADDR_WIDTH), .ROB_ENTRIES(ROB_ENTRIES), .SELECTIVE_RECOVERY(SELECTIVE_RECOVERY)) unified (
-                .clk_i(clk_i), .reset_i(reset_i), .flush_i(flush_i), .recovery_packet_i(recovery_views[1*RECOVERY_WIDTH +: RECOVERY_WIDTH]), .occupied_o(mul_occupied),
-                .req_valid_i(pending_valid && !pending_cancel), .req_ready_o(mul_req_ready),
-                .req_op_i(pending_op), .req_src1_i(pending_src1), .req_src2_i(pending_src2),
-                .req_rob_tag_i(pending_tag), .req_phys_rd_i(pending_phys),
-                .req_target_live_i(pending_live), .resp_valid_o(mul_resp_valid),
-                .resp_ready_i(mul_resp_ready), .resp_value_o(mul_resp_value),
-                .resp_rob_tag_o(mul_resp_tag), .resp_phys_rd_o(mul_resp_phys),
-                .resp_rd_we_o(mul_resp_rd_we), .live_tag_valid_i(live_tag_valid_i),
-                .live_tag_i(live_tag_i)
-            );
-            assign div_req_ready = mul_req_ready;
-            assign div_resp_valid = 1'b0;
-            assign div_resp_value = 32'b0;
-            assign div_resp_tag = {TAG_WIDTH{1'b0}};
-            assign div_resp_phys = {PHYS_ADDR_WIDTH{1'b0}};
-            assign div_resp_rd_we = 1'b0;
-            assign div_occupied = 1'b0;
-        end
-    endgenerate
-    generate
-    if (MUL_IMPL < 2) begin : gen_divider
-    rv32m_divider #(.TAG_WIDTH(TAG_WIDTH), .PHYS_ADDR_WIDTH(PHYS_ADDR_WIDTH), .ROB_ENTRIES(ROB_ENTRIES), .SELECTIVE_RECOVERY(SELECTIVE_RECOVERY)) divider (
-        .clk_i(clk_i), .reset_i(reset_i), .flush_i(flush_i), .recovery_packet_i(recovery_views[2*RECOVERY_WIDTH +: RECOVERY_WIDTH]), .occupied_o(div_occupied), .req_valid_i(div_req_valid), .req_ready_o(div_req_ready),
-        .req_op_i(pending_op), .req_src1_i(pending_src1), .req_src2_i(pending_src2), .req_rob_tag_i(pending_tag), .req_phys_rd_i(pending_phys), .req_target_live_i(pending_live),
-        .resp_valid_o(div_resp_valid), .resp_ready_i(div_resp_ready), .resp_value_o(div_resp_value), .resp_rob_tag_o(div_resp_tag), .resp_phys_rd_o(div_resp_phys), .resp_rd_we_o(div_resp_rd_we), .live_tag_valid_i(live_tag_valid_i), .live_tag_i(live_tag_i)
-    );
+        assign completion_payload[LOW +: BITS]=completion_source_views[word]?
+            unit_payload[LOW +: BITS]:{BITS{1'b0}};
     end
-    endgenerate
+
+    generate begin : gen_unified_mdu
+        rv32m_mdu_iterative #(
+            .TAG_WIDTH(TAG_WIDTH), .PHYS_ADDR_WIDTH(PHYS_ADDR_WIDTH), .ROB_ENTRIES(ROB_ENTRIES),
+            .SELECTIVE_RECOVERY(SELECTIVE_RECOVERY), .PREFIX_SIGN_CORRECTION(PREFIX_SIGN_CORRECTION),
+            .DIVZERO_REMAINDER_REUSE(DIVZERO_REMAINDER_REUSE), .OWNED_STEP(OWNED_STEP)
+        ) unified (
+            .clk_i(clk_i), .reset_i(reset_i), .flush_i(flush_i),
+            .recovery_packet_i(recovery_views[RECOVERY_WIDTH +: RECOVERY_WIDTH]), .occupied_o(unit_occupied),
+            .req_valid_i(unit_req_valid), .req_ready_o(unit_req_ready),
+            .req_op_i(pending_op), .req_src1_i(pending_src1), .req_src2_i(pending_src2),
+            .req_rob_tag_i(pending_tag), .req_phys_rd_i(pending_phys), .req_target_live_i(pending_live),
+            .resp_valid_o(unit_resp_valid), .resp_ready_i(completion_ready_i), .resp_value_o(unit_value),
+            .resp_rob_tag_o(unit_tag), .resp_phys_rd_o(unit_phys), .resp_rd_we_o(unit_rd_we),
+            .live_tag_valid_i(live_tag_valid_i), .live_tag_i(live_tag_i)
+        );
+    end endgenerate
 
     // The existing one-entry buffer refills on the original issue edge.
     // Clear and capture are mutually exclusive, with payload reset retained.
@@ -203,31 +146,11 @@ module rv32m_mdu_reservation_station #(
         .clk_i(clk_i),.write_i(launch_write),.data_i(launch_next),.data_o(launch_payload));
 
     always @(posedge clk_i) begin
-        if (reset_i || flush_i) begin
+        if (launch_clear)
             pending_valid <= 1'b0;
-
-        end else begin
-            if (pending_cancel || (pending_valid && ((mul_req_valid && mul_req_ready) || (div_req_valid && div_req_ready))))
-                pending_valid <= 1'b0;
-            if (issue_valid_i && issue_ready_o) begin
-                pending_valid <= 1'b1;
-
-            end
-
-        end
+        else if (launch_capture)
+            pending_valid <= 1'b1;
+        else if (pending_cancel || unit_req_fire)
+            pending_valid <= 1'b0;
     end
-    generate if(SELECTIVE_RECOVERY==0) begin:g_legacy_busy_count
-        reg [2:0] count;
-        assign inflight_count=count;
-        always @(posedge clk_i) begin
-            if(reset_i || flush_i) count<=0;
-            else case({unit_req_fire,completion_fire})
-                2'b10: count<=count+1'b1;
-                2'b01: count<=count-1'b1;
-                default: count<=count;
-            endcase
-        end
-    end else begin:g_owned_busy
-        assign inflight_count=3'b0;
-    end endgenerate
 endmodule

@@ -95,13 +95,9 @@ module rv32m_mdu_iterative #(
     wire out_live;
 
     reg [64:0] next_state;
-    reg [32:0] upper_sum;
     reg [31:0] result_magnitude;
     reg result_needs_negate;
     reg result_negate_increment;
-    reg [31:0] corrected_result;
-    reg [31:0] final_value;
-    wire unused_final_value_bits = &{1'b0, final_value};
 
     wire [2*RECOVERY_WIDTH-1:0] recovery_views;
     rv32_frequency_control_tree #(.WIDTH(RECOVERY_WIDTH),.LEAVES(2)) recovery_tree (
@@ -218,11 +214,8 @@ module rv32m_mdu_iterative #(
     endfunction
 
     always @* begin
-        next_state = shift_state;
-        upper_sum = 33'b0;
         if (mode_mul) begin
-            upper_sum = multiply_upper_sum;
-            next_state = {upper_sum, shift_state[31:0]} >> 1;
+            next_state = {multiply_upper_sum, shift_state[31:0]} >> 1;
         end else begin
             next_state = division_shifted;
             if (division_no_borrow) begin
@@ -241,28 +234,9 @@ module rv32m_mdu_iterative #(
         if (mode_mul && (operation != `RV32IM_OP_MUL)) begin
             result_magnitude = next_state[63:32];
             result_negate_increment = (next_state[31:0] == 0);
-        end else if (!mode_mul &&
-                     ((operation == `RV32IM_OP_REM) ||
-                      (operation == `RV32IM_OP_REMU))) begin
+        end else if (!mode_mul && operation_is_remainder) begin
             result_magnitude = next_state[63:32];
             result_needs_negate = remainder_negative;
-        end
-        corrected_result = result_needs_negate ?
-            (~result_magnitude + {{31{1'b0}}, result_negate_increment}) :
-            result_magnitude;
-
-        final_value = 32'b0;
-        if (mode_mul) begin
-            final_value = corrected_result;
-        end else if (divide_zero) begin
-            if ((operation == `RV32IM_OP_REM) || (operation == `RV32IM_OP_REMU))
-                final_value = (DIVZERO_REMAINDER_REUSE!=0)?corrected_result:original_a;
-            else
-                final_value = 32'hffffffff;
-        end else if (signed_overflow) begin
-            final_value = (operation == `RV32IM_OP_REM) ? 32'b0 : 32'h80000000;
-        end else begin
-            final_value = corrected_result;
         end
     end
 

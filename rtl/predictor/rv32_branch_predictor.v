@@ -85,6 +85,13 @@ module rv32_branch_predictor #(
                 identity[23:16] ^ identity[31:24];
         end
     endfunction
+    localparam integer BHT_INDEX_WIDTH=BHT_INDEX_BITS-BANK_BITS;
+    localparam integer BTB_INDEX_WIDTH=BTB_TOTAL_INDEX_WIDTH-BANK_BITS;
+    wire [BHT_INDEX_WIDTH-1:0] feedback_bht_index;
+    wire [BTB_INDEX_WIDTH-1:0] feedback_btb_index;
+    wire [31:0] feedback_btb_target;
+    wire feedback_btb_write;
+    wire [BTB_INDEX_WIDTH-1:0] query_btb_index;
     wire [BTB_PAYLOAD_WIDTH-1:0] btb_update_payload=BTB_PAYLOAD_WIDTH'(BTB_COMPACT_ACTIVE?
         58'({folded_btb_tag(feedback_pc_i),feedback_btb_target[31:1]}):
         {feedback_pc_i[31:8],feedback_btb_target,feedback_kind_i});
@@ -99,8 +106,6 @@ module rv32_branch_predictor #(
     wire [1:0] btb_kind [0:BTB_ENTRIES-1];
     localparam integer BHT_DOMAINS=(BHT_ENTRIES+3)/4;
     localparam integer BTB_DOMAINS=(BTB_ENTRIES+3)/4;
-    localparam integer BHT_INDEX_WIDTH=BHT_INDEX_BITS-BANK_BITS;
-    localparam integer BTB_INDEX_WIDTH=BTB_TOTAL_INDEX_WIDTH-BANK_BITS;
     wire [BHT_ENTRIES*3-1:0] bht_rows;
     wire [BTB_ENTRIES*59-1:0] btb_rows;
     wire [2:0] query_bht_word;
@@ -174,7 +179,7 @@ module rv32_branch_predictor #(
         ((DIRECT_BRANCH_TARGET == 2) ? ((query_history_i & HISTORY_MASK) << BANK_BITS) : 8'b0);
     wire [BHT_INDEX_WIDTH-1:0] query_bht_index = query_full_index[BHT_INDEX_BITS-1:BANK_BITS];
     assign pred_training_index_o = query_full_index;
-    wire [BTB_INDEX_WIDTH-1:0] query_btb_index = query_pc_i[2+BANK_BITS +: BTB_INDEX_WIDTH];
+    assign query_btb_index = query_pc_i[2+BANK_BITS +: BTB_INDEX_WIDTH];
     wire query_btb_match = query_btb_word[58] &&
                            (query_btb_word[57:34] == query_btb_identity);
     wire [31:0] jal_imm = {{11{query_inst_i[31]}}, query_inst_i[31],
@@ -183,14 +188,14 @@ module rv32_branch_predictor #(
     wire [31:0] branch_imm = {{19{query_inst_i[31]}}, query_inst_i[31],
                               query_inst_i[7], query_inst_i[30:25],
                               query_inst_i[11:8], 1'b0};
-    wire [BHT_INDEX_WIDTH-1:0] feedback_bht_index = (DIRECT_BRANCH_TARGET == 2) ?
+    assign feedback_bht_index = (DIRECT_BRANCH_TARGET == 2) ?
         feedback_training_index_i[BHT_INDEX_BITS-1:BANK_BITS] : feedback_pc_i[BHT_INDEX_BITS+1:2+BANK_BITS];
-    wire [BTB_INDEX_WIDTH-1:0] feedback_btb_index = feedback_pc_i[2+BANK_BITS +: BTB_INDEX_WIDTH];
-    wire feedback_btb_write = feedback_valid_i && feedback_taken_i &&
+    assign feedback_btb_index = feedback_pc_i[2+BANK_BITS +: BTB_INDEX_WIDTH];
+    assign feedback_btb_write = feedback_valid_i && feedback_taken_i &&
                              (((DIRECT_BRANCH_TARGET == 0) &&
                                (feedback_kind_i == `RV32IM_PRED_BRANCH)) ||
                               (feedback_kind_i == `RV32IM_PRED_JALR));
-    wire [31:0] feedback_btb_target = (feedback_kind_i == `RV32IM_PRED_JALR) ?
+    assign feedback_btb_target = (feedback_kind_i == `RV32IM_PRED_JALR) ?
                                     {feedback_target_i[31:1], 1'b0} : feedback_target_i;
     integer i;
 

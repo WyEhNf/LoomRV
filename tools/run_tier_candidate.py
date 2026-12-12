@@ -65,7 +65,7 @@ def validate_parameters(text, profile):
              p["LSQ_ENTRIES"]<2 or p["LSQ_ENTRIES"]>32 or p["LSQ_ENTRIES"]&(p["LSQ_ENTRIES"]-1))):
         raise ValueError("Complete packet prefix requires original shared saved/held lookup and power-of-two slots")
     if p["COMPLETION_LOAD_PACKET_FOLD"] not in (0,1) or (p["COMPLETION_LOAD_PACKET_FOLD"] and
-            (p["COMPLETION_BYPASS"]!=2 or not p["LSQ_HEAD_LOAD_PACKET_PRESELECT"] or
+            (not p["LSQ_HEAD_LOAD_PACKET_PRESELECT"] or
              not p["LSQ_HEAD_LOAD_IDENTITY_QUERY"] or not p["LSQ_SAVED_REPORT_PRIORITY"] or
              p["LOAD_COMPLETION_BYPASS"]!=2 or not p["LSQ_HEAD_STORE_ACK_BYPASS"] or
              not p["LSQ_STORE_ACK_SOURCE_QUERY"])):
@@ -90,7 +90,7 @@ def validate_parameters(text, profile):
     if p["LSQ_QUALIFIED_METADATA_WRITE"] not in (0,1):
         raise ValueError("LSQ qualified metadata write must be 0 or 1")
     if p["LSQ_INVALID_PAYLOAD_PRELOAD"] not in (0,1) or (p["LSQ_INVALID_PAYLOAD_PRELOAD"] and
-            (not p["DISPATCH_PIPELINE"] or not p["DISPATCH_ELASTIC"] or not p["LSQ_ALLOC_SLOT_PRESELECT"] or
+            (not p["DISPATCH_PIPELINE"] or not p["LSQ_ALLOC_SLOT_PRESELECT"] or
              not p["LSQ_ALLOC_PAYLOAD_PRESELECT"] or not p["LSQ_PHASED_DATA_OWNER"] or
              not p["LSQ_PHASED_DIRECT_WRITE_EVENTS"] or not p["LSQ_PHASED_ALLOC_EXCLUSIVE"] or
              not p["LSQ_QUALIFIED_ADDRESS_WRITE"] or p["DIRECT_DISPATCH_RELEASE_CREDITS"] or
@@ -104,7 +104,7 @@ def validate_parameters(text, profile):
              not p["LSQ_STORE_ACK_SOURCE_QUERY"] or
              p["LOAD_COMPLETION_BYPASS"]!=2 or not p["LSQ_HEAD_STORE_ACK_BYPASS"])):
         raise ValueError("Report live prequery requires original full decoded report identities")
-    if p["COMPLETION_SOURCE_STATE_QUERY"] not in (0,1,2) or (p["COMPLETION_SOURCE_STATE_QUERY"] and p["COMPLETION_BYPASS"]!=2):
+    if p["COMPLETION_SOURCE_STATE_QUERY"] not in (0,1,2):
         raise ValueError("Completion source state query requires direct completion")
     if p["ROB_RECOVERY_WINDOW_OWNER"] not in (0,1) or (p["ROB_RECOVERY_WINDOW_OWNER"] and not p["ROB_RECOVERY_PENDING_OWNER"]):
         raise ValueError("Recovery window ownership requires private pending identity ownership")
@@ -153,7 +153,7 @@ def validate_parameters(text, profile):
         raise ValueError("Tag single generation owner is 0/1")
     if p["LSQ_DIRECT_POP_CREDIT"] not in (0,1) or (p["LSQ_DIRECT_POP_CREDIT"] and
             (not p["DIRECT_DISPATCH_CURRENT_CREDITS"] or p["DISPATCH_PIPELINE"] or
-             p["DISPATCH_ELASTIC"] or p["DIRECT_DISPATCH_RELEASE_CREDITS"])):
+             p["DIRECT_DISPATCH_RELEASE_CREDITS"])):
         raise ValueError("LSQ direct pop credit requires current direct dispatch without other release credits")
     if ((p["LSQ_DIRECT_POP_CREDIT"] or p["LSQ_ALLOC_LOAD_REQUEST_BYPASS"]) and
             (p["DCACHE_MSHRS"]<=1 or not p["DCACHE_TAG_SRAM"])):
@@ -167,14 +167,14 @@ def validate_parameters(text, profile):
     if p["RS_FRESH_DEFAULT_LANE_DATA"] not in (0,1) or (p["RS_FRESH_DEFAULT_LANE_DATA"] and not p["RS_ALLOC_EMPTY_BYPASS"]):
         raise ValueError("Fresh default-lane data requires RS allocation issue bypass")
     if p["RS_ALLOC_EMPTY_BYPASS"] not in (0,1,2) or (p["RS_ALLOC_EMPTY_BYPASS"] and
-            (p["DISPATCH_PIPELINE"] or p["DISPATCH_ELASTIC"] or p["ISSUE_PIPELINE"] or
+            (p["DISPATCH_PIPELINE"] or p["ISSUE_PIPELINE"] or
              not p["RS_ALLOC_STATIC_WRITE"] or p["DIRECT_DISPATCH_RELEASE_CREDITS"])):
         raise ValueError("Empty RS bypass requires direct static dispatch without release credits")
     if p["LSQ_ALLOC_LOAD_REQUEST_BYPASS"] not in (0,1) or (p["LSQ_ALLOC_LOAD_REQUEST_BYPASS"] and
             (not p["ALLOC_LOAD_SELECTION_BYPASS"] or not p["STORE_ALLOC_EARLY_ADDRESS"])):
         raise ValueError("Allocation load request bypass requires allocation selection and address")
     if p["RS_INVALID_PAYLOAD_PRELOAD"] not in (0,1) or (p["RS_INVALID_PAYLOAD_PRELOAD"] and
-            (not p["DISPATCH_PIPELINE"] or not p["DISPATCH_ELASTIC"] or not p["RS_ALLOC_STATIC_WRITE"] or
+            (not p["DISPATCH_PIPELINE"] or not p["RS_ALLOC_STATIC_WRITE"] or
              p["DIRECT_DISPATCH_RELEASE_CREDITS"] or p["RS_QUALIFIED_OPERAND_WRITE"] or
              p["RS_ALLOC_EMPTY_BYPASS"] or p["BE_WIDTH"]>p["RS_ENTRIES"])):
         raise ValueError("RS preload requires atomic elastic static no-release allocation")
@@ -191,7 +191,7 @@ def validate_parameters(text, profile):
         raise ValueError("LSQ stored offset predecode must be 0 or 1")
     if p["RS_OCCUPANCY_DELTA_SELECT"] not in (0,1):
         raise ValueError("RS count delta policy must be 0 or 1")
-    if p["MDU_QUALIFIED_ISSUE_CLASS"] not in (0,1) or (p["MDU_QUALIFIED_ISSUE_CLASS"] and p["MUL_IMPL"]!=2):
+    if p["MDU_QUALIFIED_ISSUE_CLASS"] not in (0,1):
         raise ValueError("Qualified MDU class requires unified private packets")
     if p["ICACHE_CONTROL_TARGET_PREFIX"] not in (0,1):
         raise ValueError("I-cache target prefix policy must be 0 or 1")
@@ -205,14 +205,14 @@ def validate_parameters(text, profile):
         raise ValueError("I-cache class send selection requires nonblocking cached memory")
     if p["DCACHE_SPLIT_MEMORY_RESPONSE_QUERY"] not in (0,1) or (p["DCACHE_SPLIT_MEMORY_RESPONSE_QUERY"] and p["DCACHE_MSHRS"]<=1):
         raise ValueError("Split response query requires nonblocking cached memory")
-    if p["MDU_OWNED_STEP"] not in (0,1) or (p["MDU_OWNED_STEP"] and p["MUL_IMPL"]!=2):
+    if p["MDU_OWNED_STEP"] not in (0,1):
         raise ValueError("Owned step counter requires unified iterative MDU")
     if p["LSQ_QUALIFIED_ADDRESS_WRITE"] not in (0,1):
         raise ValueError("Qualified LSQ address write must be 0 or 1")
-    if p["MDU_PREFIX_SIGN_CORRECTION"] not in (0,1) or (p["MDU_PREFIX_SIGN_CORRECTION"] and p["MUL_IMPL"]!=2):
-        raise ValueError("Prefix sign correction requires unified iterative MUL_IMPL=2")
-    if p["MDU_DIVZERO_REMAINDER_REUSE"] not in (0, 1) or (p["MDU_DIVZERO_REMAINDER_REUSE"] and p["MUL_IMPL"]!=2):
-        raise ValueError("MDU remainder reuse is 0/1 and requires unified iterative MUL_IMPL=2")
+    if p["MDU_PREFIX_SIGN_CORRECTION"] not in (0,1):
+        raise ValueError("MDU prefix sign correction must be 0 or 1")
+    if p["MDU_DIVZERO_REMAINDER_REUSE"] not in (0, 1):
+        raise ValueError("MDU remainder reuse must be 0 or 1")
     if p["FETCH_OWNER_PAYLOAD_SELECT"] not in (0, 1):
         raise ValueError("Fetch owner payload selection is 0/1")
     if p["LSQ_COMMITTED_STORE_BYPASS"] not in (0, 1):
@@ -224,8 +224,6 @@ def validate_parameters(text, profile):
         raise ValueError("Decode queue depth is zero (legacy default) or a power of two >= BE_WIDTH")
     if (depth or p["DECODE_EMPTY_BYPASS"] or p["DECODE_FULL_REPLACE"]) and not p["DECODE_PIPELINE"]:
         raise ValueError("Decode queue policies require the decode stage")
-    if p["SERIAL_BACKEND"] != 0:
-        raise ValueError("Tier profiles must share rv32_backend_joint and vary widths/capacities; old separate-backend experiments require their frozen historical revision")
     if p["DCACHE_STORE_MERGE_POLICY"] not in (0, 1):
         raise ValueError("DCACHE_STORE_MERGE_POLICY is 0/1")
     if p["DCACHE_STORE_MISS_WRITE_AROUND"] not in (0, 1):
@@ -234,15 +232,15 @@ def validate_parameters(text, profile):
         raise ValueError("RENAME_REGISTERED_FREE_POOL is 0/1")
     if p["PRF_VALUE_SRAM"] not in (0, 1) or p["STORE_ALLOC_EARLY_ADDRESS"] not in (0, 1, 2):
         raise ValueError("PRF_VALUE_SRAM is 0/1; STORE_ALLOC_EARLY_ADDRESS is 0/1/2")
-    if p["DISPATCH_PIPELINE"] not in (0, 1) or p["DISPATCH_ELASTIC"] not in (0, 1) or (p["DISPATCH_ELASTIC"] and not p["DISPATCH_PIPELINE"]):
+    if p["DISPATCH_PIPELINE"] not in (0, 1):
         raise ValueError("Elastic dispatch requires its pipeline; both flags must be 0 or 1")
-    if p["DIRECT_DISPATCH_CURRENT_CREDITS"] not in (0, 1) or (p["DIRECT_DISPATCH_CURRENT_CREDITS"] and (p["DISPATCH_PIPELINE"] or p["DISPATCH_ELASTIC"])):
+    if p["DIRECT_DISPATCH_CURRENT_CREDITS"] not in (0, 1) or (p["DIRECT_DISPATCH_CURRENT_CREDITS"] and (p["DISPATCH_PIPELINE"])):
         raise ValueError("Current credits require direct nonelastic dispatch")
     if p["DIRECT_DISPATCH_RELEASE_CREDITS"] not in (0, 1) or (p["DIRECT_DISPATCH_RELEASE_CREDITS"] and
-            (not p["DIRECT_DISPATCH_CURRENT_CREDITS"] or p["DISPATCH_PIPELINE"] or p["DISPATCH_ELASTIC"] or not p["RS_ALLOC_STATIC_WRITE"])):
+            (not p["DIRECT_DISPATCH_CURRENT_CREDITS"] or p["DISPATCH_PIPELINE"] or not p["RS_ALLOC_STATIC_WRITE"])):
         raise ValueError("Release credits require current direct credits and static RS allocation")
     if p["DIRECT_LOAD_RS_CREDIT"] not in (0, 1) or (p["DIRECT_LOAD_RS_CREDIT"] and
-            (not p["DIRECT_DISPATCH_CURRENT_CREDITS"] or p["DISPATCH_PIPELINE"] or p["DISPATCH_ELASTIC"] or
+            (not p["DIRECT_DISPATCH_CURRENT_CREDITS"] or p["DISPATCH_PIPELINE"] or
              p["EARLY_LOAD_ADDRESS"] < 2 or not p["EARLY_STORE_ADDRESS"] or not p["STORE_ALLOC_EARLY_ADDRESS"])):
         raise ValueError("Load RS credits require current direct credits and allocation-edge load addresses")
     if p["FE_WIDTH"] not in (1, 2, 4) or p["BE_WIDTH"] not in (1, 2, 4):
@@ -251,7 +249,7 @@ def validate_parameters(text, profile):
         raise ValueError("Issue/CDB width must fit the backend")
     if p["PHYS_REGS"] <= 32 or p["RS_ENTRIES"] < p["BE_WIDTH"]:
         raise ValueError("The OoO profile requires spare physical registers and sufficient RS rows")
-    for key in ("ROB_ENTRIES", "LSQ_ENTRIES", "FETCH_QUEUE_DEPTH", "COMPLETION_DEPTH"):
+    for key in ("ROB_ENTRIES", "LSQ_ENTRIES", "FETCH_QUEUE_DEPTH"):
         if p[key] < p["BE_WIDTH"] or p[key] & (p[key] - 1):
             raise ValueError("This profile requires a power-of-two capacity >= backend width: " + key)
     if p["PREDICTOR_COMPACT_BTB_ENTRIES"] not in (4, 8, 16, 32, 64) or p["PREDICTOR_COMPACT_BTB_ENTRIES"] < 2*p["FE_WIDTH"]:
@@ -298,6 +296,9 @@ def prepare(out, profile, host):
     chosen = [name for name in tracked if name and (
         name.startswith(("rtl/", "verilog/", "scripts/", "tools/"))
         or name in ("rv32im_defs.vh", "config.mk", "Makefile")) and (ROOT / name).is_file()]
+    chosen = sorted(set(chosen) | {
+        header.relative_to(ROOT).as_posix() for header in (ROOT / "rtl").rglob("*.vh")
+    })
     out.mkdir(parents=True)
     source = out / "source"
     for name in chosen:

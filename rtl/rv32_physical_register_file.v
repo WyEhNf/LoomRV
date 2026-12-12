@@ -154,6 +154,13 @@ module rv32_physical_register_file #(
         wire [4*BE_WIDTH-1:0] write_valids,alloc_valids;
         rv32_frequency_control_tree #(.WIDTH(BE_WIDTH*32),.LEAVES(4)) value_tree (
             .signal_i(write_data_i),.views_o(write_values));
+        localparam RAW_SINGLE_LANE_SRAM=VALUE_SRAM!=0 && SRAM_RAW_WRITE!=0 && BE_WIDTH==1;
+        wire [(PHYS_REGS-1)*BE_WIDTH*32-1:0] sram_write_values;
+        if(RAW_SINGLE_LANE_SRAM) begin:g_sram_write_pins
+            // One unmasked write-data bus drives every SRAM row in this mode.
+            rv32_sram_pin_tree #(.WIDTH(BE_WIDTH*32),.LEAVES(PHYS_REGS-1),.ROOTED(1)) pins (
+                .signal_i(write_data_i),.views_o(sram_write_values));
+        end
         rv32_frequency_control_tree #(.WIDTH(BE_WIDTH*PHYS_ADDR_WIDTH),.LEAVES(4)) write_address_tree (
             .signal_i(write_phys_i),.views_o(write_addresses));
         rv32_frequency_control_tree #(.WIDTH(BE_WIDTH*PHYS_ADDR_WIDTH),.LEAVES(4)) alloc_address_tree (
@@ -178,7 +185,9 @@ module rv32_physical_register_file #(
                 end
                 rv32_prf_value_row #(.LANES(BE_WIDTH),.VALUE_SRAM(VALUE_SRAM),.RAW_SRAM_OUTPUT(SRAM_PORT_FORWARD),.RAW_SRAM_WRITE(SRAM_RAW_WRITE)) contents (
                     .clk_i(clk_i),.reset_i(reset_views[owner_row]),.alloc_i(|allocations),.write_matches_i(writes),
-                    .write_values_i(write_values[DOMAIN*BE_WIDTH*32 +: BE_WIDTH*32]),
+                    .write_values_i(RAW_SINGLE_LANE_SRAM ?
+                        sram_write_values[(owner_row-1)*BE_WIDTH*32 +: BE_WIDTH*32] :
+                        write_values[DOMAIN*BE_WIDTH*32 +: BE_WIDTH*32]),
                     .recent_matches_i(recent_matches),.recent_values_i(recent_values[DOMAIN*BE_WIDTH*32 +: BE_WIDTH*32]),
                     .value_o(value[owner_row]),.ready_o(ready[owner_row]));
             end

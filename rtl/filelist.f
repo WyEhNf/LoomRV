@@ -5,13 +5,10 @@ rtl/predictor/rv32_predictor_btb_row.v
 rtl/predictor/rv32_predictor_indirect_btb_row.v
 rtl/predictor/rv32_predictor_choice_row.v
 rtl/predictor/rv32_banked_predictor.v
-rtl/cache/rv32_icache.v
 rtl/cache/rv32_icache_nonblocking.v
 rtl/cache/rv32_icache_mshr_state_bank.v
 rtl/cache/rv32_icache_query_queue.v
 rtl/cache/rv32_instruction_line_filter.v
-rtl/cache/rv32_dcache.v
-rtl/cache/rv32_dcache_control_banks.v
 rtl/cache/rv32_dcache_metadata_bank.v
 rtl/cache/rv32_dcache_mshr_data_bank.v
 rtl/cache/rv32_dcache_metadata_word.v
@@ -25,16 +22,12 @@ rtl/frontend/rv32_fetch_frontend.v
 rtl/frontend/rv32_frontend_queue_payload_bank.v
 rtl/frontend/rv32_frontend_parallel_bundle_control.v
 rtl/rv32i_alu.v
-rtl/rv32m_multiplier.v
-rtl/rv32m_multiplier_radix4.v
-rtl/rv32m_divider.v
 rtl/rv32m_mdu_iterative.v
 rtl/rv32_physical_register_file.v
 rtl/rv32_prf_value_row.v
 rtl/rv32_rename_unit.v
 rtl/rv32_rename_map_row.v
 rtl/backend/rv32_rob.v
-rtl/backend/rv32_rob_owned_field.v
 rtl/backend/rv32_rob_recovery_live_or.v
 rtl/backend/rv32_reservation_station.v
 rtl/backend/rv32_rs_payload_row.v
@@ -52,7 +45,6 @@ rtl/backend/rv32_rat_recovery_word.v
 rtl/backend/rv32_backend_joint.v
 rtl/backend/rv32_issue_pipeline_slot.v
 rtl/backend/rv32_producer_tag_row.v
-rtl/backend/rv32_reserved_dispatch_packet.v
 rtl/backend/rv32_elastic_dispatch_packet.v
 rtl/common/rv32im_tag_compare.v
 rtl/common/rv32im_fifo.v
@@ -63,6 +55,8 @@ rtl/common/rv32_asap7_fanout.v
 rtl/common/rv32_frequency_inversion.v
 rtl/common/rv32_frequency_negative_subtree.v
 rtl/common/rv32_frequency_control_tree.v
+rtl/common/rv32_sram_pin_tree.v
+rtl/common/rv32_frequency_polarity_tree.v
 rtl/common/rv32_frequency_word_bank.v
 rtl/common/rv32_frequency_qualified_word_bank.v
 rtl/common/rv32_frequency_addsub32.v
@@ -74,6 +68,7 @@ rtl/common/rv32_frequency_barrel32.v
 rtl/common/rv32_frequency_line_extract32.v
 rtl/common/rv32_frequency_load_format.v
 rtl/common/rv32_frequency_line_insert32.v
+rtl/common/rv32_frequency_conditional_negate32.v
 rtl/common/rv32_execution_recovery_cancel.v
 rtl/common/rv32_frequency_add64_select.v
 rtl/common/rv32_frequency_add32_select.v

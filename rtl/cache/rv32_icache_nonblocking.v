@@ -7,12 +7,10 @@
 module rv32_icache_nonblocking #(
     parameter integer EPOCH_WIDTH = `RV32IM_EPOCH_WIDTH,
     parameter integer MSHR_ENTRIES = 4,
-    parameter integer MSHR_STATE_BANKS = 0,
     parameter integer CLASS_SEND_SELECT = 0,
     parameter integer CONTROL_TARGET_PREFIX = 0,
     parameter integer CONTROL_REGION_PREQUERY = 0,
     parameter integer QUERY_DOMAINS = 4,
-    parameter integer MSHR_STATIC_WRITES = 0,
     parameter integer TAG_MATCH_PARALLEL = 0,
     parameter integer TAG_REGION_BITS = 0,
     parameter integer LOCAL_RESPONSE_READY = 0,
@@ -169,14 +167,14 @@ module rv32_icache_nonblocking #(
         end
     endfunction
 
-    reg mshr_valid [0:MSHR_ENTRIES-1];
-    reg mshr_sent [0:MSHR_ENTRIES-1];
-    reg mshr_prefetch [0:MSHR_ENTRIES-1];
-    reg mshr_control_prefetch [0:MSHR_ENTRIES-1];
-    reg [31:0] mshr_pc [0:MSHR_ENTRIES-1];
-    reg [31:0] mshr_line [0:MSHR_ENTRIES-1];
-    reg [EPOCH_WIDTH-1:0] mshr_demand_epoch [0:MSHR_ENTRIES-1];
-    reg [EPOCH_WIDTH-1:0] mshr_txn_epoch [0:MSHR_ENTRIES-1];
+    wire mshr_valid [0:MSHR_ENTRIES-1];
+    wire mshr_sent [0:MSHR_ENTRIES-1];
+    wire mshr_prefetch [0:MSHR_ENTRIES-1];
+    wire mshr_control_prefetch [0:MSHR_ENTRIES-1];
+    wire [31:0] mshr_pc [0:MSHR_ENTRIES-1];
+    wire [31:0] mshr_line [0:MSHR_ENTRIES-1];
+    wire [EPOCH_WIDTH-1:0] mshr_demand_epoch [0:MSHR_ENTRIES-1];
+    wire [EPOCH_WIDTH-1:0] mshr_txn_epoch [0:MSHR_ENTRIES-1];
 
     reg resp_valid_reg;
     wire [31:0] resp_pc_reg;
@@ -635,7 +633,7 @@ module rv32_icache_nonblocking #(
         ((original_send_index << EPOCH_WIDTH) |
          32'(mshr_txn_epoch[original_send_index])) : 32'd0);
     generate if(CLASS_SEND_SELECT!=0) begin:g_class_send
-        localparam integer INDEX_WIDTH=$clog2(MSHR_ENTRIES);
+        localparam integer INDEX_WIDTH=(MSHR_ENTRIES<=1)?1:$clog2(MSHR_ENTRIES);
         localparam integer PACKET_WIDTH=40+INDEX_WIDTH;
         wire [MSHR_ENTRIES-1:0] eligible,demand,control,sequential,preferred,grants;
         wire has_demand=|demand;
@@ -844,7 +842,6 @@ module rv32_icache_nonblocking #(
 `endif
     endgenerate
 
-    integer reset_index;
     localparam integer PREFETCH_LIMIT = (PREFETCH_DISTANCE < MSHR_ENTRIES-1) ? PREFETCH_DISTANCE : MSHR_ENTRIES-1;
 
     localparam integer RESPONSE_META_WIDTH=65+EPOCH_WIDTH;
@@ -904,8 +901,7 @@ module rv32_icache_nonblocking #(
         .clk_i(clk_i),.write_i(!reset_i && stream_request),.data_i(request_line),.data_o(last_demand_line));
 
     always @(posedge clk_i) begin
-        if (reset_i)
-        begin
+        if (reset_i) begin
             resp_valid_reg <= 1'b0;
             resp_from_sram <= 1'b0;
             prefetch_active <= 1'b0;
@@ -917,171 +913,47 @@ module rv32_icache_nonblocking #(
             event_miss_o <= 1'b0;
             event_refill_o <= 1'b0;
             event_stall_o <= 1'b0;
-            for (reset_index = 0; reset_index < MSHR_ENTRIES; reset_index = reset_index + 1)
-            begin
-                if (MSHR_STATIC_WRITES == 0)
-                begin
-                    mshr_valid[reset_index] <= 1'b0;
-                    mshr_sent[reset_index] <= 1'b0;
-                    mshr_prefetch[reset_index] <= 1'b0;
-                    mshr_control_prefetch[reset_index] <= 1'b0;
-                    mshr_pc[reset_index] <= 32'd0;
-                    mshr_line[reset_index] <= 32'd0;
-                    mshr_demand_epoch[reset_index] <= {EPOCH_WIDTH{1'b0}};
-                    mshr_txn_epoch[reset_index] <= {EPOCH_WIDTH{1'b0}};
-                end
-            end
-        end
-        else
-        begin
+        end else begin
             resp_from_sram <= 1'b0;
             event_request_o <= request_fire;
-            event_hit_o <= 1'b0;
-            event_miss_o <= 1'b0;
+            event_hit_o <= request_fire && request_hit;
+            event_miss_o <= request_fire && !request_hit;
             event_refill_o <= 1'b0;
             event_stall_o <= lookup_req_valid && !lookup_req_ready;
             if (response_slot_free)
                 resp_valid_reg <= 1'b0;
-            for (k = 0; k < MSHR_ENTRIES; k = k + 1)
-            begin
-                if (mshr_valid[k] &&
-                (mshr_txn_epoch[k] != current_epoch_i) &&
-                !mshr_control_prefetch[k])
-                begin
-                    if (MSHR_STATIC_WRITES == 0)
-                    begin
-                        mshr_valid[k] <= 1'b0;
-                        mshr_sent[k] <= 1'b0;
-                        mshr_control_prefetch[k] <= 1'b0;
-                    end
-                end
-            end
-            if (prefetch_active && (prefetch_epoch != current_epoch_i) &&
-            !prefetch_control_stream)
-            begin
+            if (prefetch_active && prefetch_epoch != current_epoch_i && !prefetch_control_stream) begin
                 prefetch_active <= 1'b0;
                 prefetch_remaining <= 0;
                 last_demand_valid <= 1'b0;
             end
-            if (request_fire)
-            begin
-                if (request_hit)
-                begin
-                    event_hit_o <= 1'b1;
-                    if (lookup_req_epoch == current_epoch_i)
-                    begin
-                        resp_valid_reg <= 1'b1;
-                        resp_from_sram <= 1'b1;
-                    end
-                end
-                else
-                begin
-                    event_miss_o <= 1'b1;
-                    if (request_match_found)
-                    begin
-                        if (MSHR_STATIC_WRITES == 0)
-                        begin
-                            mshr_prefetch[request_match_index] <= 1'b0;
-                            mshr_pc[request_match_index] <= lookup_req_pc;
-                            mshr_demand_epoch[request_match_index] <= lookup_req_epoch;
-                        end
-                    end
-                    else
-                    begin
-                        if (MSHR_STATIC_WRITES == 0)
-                        begin
-                            mshr_valid[free_index] <= 1'b1;
-                            mshr_sent[free_index] <= 1'b0;
-                            mshr_prefetch[free_index] <= 1'b0;
-                            mshr_control_prefetch[free_index] <= 1'b0;
-                            mshr_pc[free_index] <= lookup_req_pc;
-                            mshr_line[free_index] <= request_line;
-                            mshr_demand_epoch[free_index] <= lookup_req_epoch;
-                            mshr_txn_epoch[free_index] <= lookup_req_epoch;
-                        end
-                    end
-                end
+            if (request_fire && request_hit && lookup_req_epoch == current_epoch_i) begin
+                resp_valid_reg <= 1'b1;
+                resp_from_sram <= 1'b1;
             end
-            if (prefetch_step)
-            begin
-                if (!stream_sequential)
-                    prefetch_remaining <= prefetch_remaining - 1;
-            end
-            if (prefetch_step_allocates)
-            begin
-                if (MSHR_STATIC_WRITES == 0)
-                begin
-                    mshr_valid[free_index] <= 1'b1;
-                    mshr_sent[free_index] <= 1'b0;
-                    mshr_prefetch[free_index] <= 1'b1;
-                    mshr_control_prefetch[free_index] <= prefetch_control_stream;
-                    mshr_pc[free_index] <= prefetch_next_line;
-                    mshr_line[free_index] <= prefetch_next_line;
-                    mshr_demand_epoch[free_index] <= prefetch_epoch;
-                    mshr_txn_epoch[free_index] <= prefetch_epoch;
-                end
-            end
-            if (stream_request)
-            begin
+            if (prefetch_step && !stream_sequential)
+                prefetch_remaining <= prefetch_remaining - 1;
+            if (stream_request) begin
                 last_demand_valid <= 1'b1;
-                if (stream_reset)
-                begin
+                if (stream_reset) begin
                     prefetch_active <= 1'b1;
                     prefetch_control_stream <= 1'b0;
                     prefetch_remaining <= STREAM_COUNT_WIDTH'(PREFETCH_LIMIT);
+                end else if (!prefetch_step && 32'(prefetch_remaining) < PREFETCH_DISTANCE &&
+                             32'(prefetch_remaining) < MSHR_ENTRIES-1) begin
+                    prefetch_remaining <= prefetch_remaining + 1;
                 end
-                else
-                    if (!prefetch_step &&
-                    (32'(prefetch_remaining) < PREFETCH_DISTANCE) &&
-                    (32'(prefetch_remaining) < MSHR_ENTRIES-1))
-                    begin
-                        prefetch_remaining <= prefetch_remaining + 1;
-                    end
             end
-            if (mem_req_valid_o && mem_req_ready_i)
-                if (MSHR_STATIC_WRITES == 0)
-                begin
-                    mshr_sent[send_index] <= 1'b1;
-                end
-            if (mem_resp_valid_i && mem_resp_ready_o &&
-            response_target_found)
-            begin
-                if (MSHR_STATIC_WRITES == 0)
-                begin
-                    mshr_valid[response_index] <= 1'b0;
-                    mshr_sent[response_index] <= 1'b0;
-                    mshr_control_prefetch[response_index] <= 1'b0;
-                end
+            if (mem_resp_valid_i && mem_resp_ready_o && response_target_found) begin
                 event_refill_o <= !mem_resp_error_i && response_matches;
-                if (request_fire && request_match_found &&
-                (request_match_index == response_index))
-                begin
+                if (request_fire && request_match_found && request_match_index == response_index) begin
                     if (lookup_req_epoch == current_epoch_i)
-                    begin
                         resp_valid_reg <= 1'b1;
-                    end
+                end else if (!mshr_prefetch[response_index] && mshr_demand_epoch[response_index] == current_epoch_i) begin
+                    resp_valid_reg <= 1'b1;
                 end
-                else
-                    if (!mshr_prefetch[response_index] &&
-                    (mshr_demand_epoch[response_index] == current_epoch_i))
-                    begin
-                        resp_valid_reg <= 1'b1;
-                    end
             end
-            if (control_target_allocate)
-            begin
-                if (MSHR_STATIC_WRITES == 0)
-                begin
-                    mshr_valid[response_index] <= 1'b1;
-                    mshr_sent[response_index] <= 1'b0;
-                    mshr_prefetch[response_index] <= 1'b1;
-                    mshr_control_prefetch[response_index] <= 1'b1;
-                    mshr_pc[response_index] <= control_target;
-                    mshr_line[response_index] <=
-                    {control_target[31:4], 4'b0};
-                    mshr_demand_epoch[response_index] <= current_epoch_i;
-                    mshr_txn_epoch[response_index] <= current_epoch_i;
-                end
+            if (control_target_allocate) begin
                 prefetch_active <= 1'b1;
                 prefetch_control_stream <= 1'b1;
                 prefetch_remaining <= STREAM_COUNT_WIDTH'(PREFETCH_LIMIT);
@@ -1089,135 +961,43 @@ module rv32_icache_nonblocking #(
         end
     end
 
-    // Constant row indices avoid steering wide update payloads through
-    // variable memory write ports. Later clauses retain the original priority:
-    // cleanup, demand, sequential prefetch, send, response, control prefetch.
-    genvar mshr_row;
-    generate if (MSHR_STATIC_WRITES != 0) begin:g_static_mshr
-        for (mshr_row=0; mshr_row<MSHR_ENTRIES; mshr_row=mshr_row+1) begin:g_row
-            if (MSHR_STATE_BANKS != 0) begin:g_owned
-                wire bank_valid;
-                wire bank_sent;
-                wire bank_prefetch;
-                wire bank_control_prefetch;
-                wire [31:0] bank_pc;
-                wire [31:0] bank_line;
-                wire [EPOCH_WIDTH-1:0] bank_demand_epoch;
-                wire [EPOCH_WIDTH-1:0] bank_txn_epoch;
-                rv32_icache_mshr_state_bank #(.EPOCH_WIDTH(EPOCH_WIDTH), .ROW(mshr_row)) state_bank (
-                    .clk_i(clk_i),
-                    .reset_i(reset_i),
-                    .current_epoch_i(current_epoch_i),
-                    .request_fire_i(request_fire),
-                    .request_hit_i(request_hit),
-                    .request_match_found_i(request_match_found),
-                    .request_match_index_i(request_match_index),
-                    .free_index_i(free_index),
-                    .if_req_pc_i(lookup_req_pc),
-                    .request_line_i(request_line),
-                    .if_req_epoch_i(lookup_req_epoch),
-                    .prefetch_step_allocates_i(prefetch_step_allocates),
-                    .prefetch_control_stream_i(prefetch_control_stream),
-                    .prefetch_next_line_i(prefetch_next_line),
-                    .prefetch_epoch_i(prefetch_epoch),
-                    .mem_req_valid_i(mem_req_valid_o),
-                    .mem_req_ready_i(mem_req_ready_i),
-                    .send_index_i(send_index),
-                    .mem_resp_valid_i(mem_resp_valid_i),
-                    .mem_resp_ready_i(mem_resp_ready_o),
-                    .response_target_found_i(response_target_found),
-                    .response_index_i(response_index),
-                    .control_target_allocate_i(control_target_allocate),
-                    .control_target_i(control_target),
-                    .valid_o(bank_valid),
-                    .sent_o(bank_sent),
-                    .prefetch_o(bank_prefetch),
-                    .control_prefetch_o(bank_control_prefetch),
-                    .pc_o(bank_pc),
-                    .line_o(bank_line),
-                    .demand_epoch_o(bank_demand_epoch),
-                    .txn_epoch_o(bank_txn_epoch)
-                );
-                always @* begin
-                    mshr_valid[mshr_row] = bank_valid;
-                    mshr_sent[mshr_row] = bank_sent;
-                    mshr_prefetch[mshr_row] = bank_prefetch;
-                    mshr_control_prefetch[mshr_row] = bank_control_prefetch;
-                    mshr_pc[mshr_row] = bank_pc;
-                    mshr_line[mshr_row] = bank_line;
-                    mshr_demand_epoch[mshr_row] = bank_demand_epoch;
-                    mshr_txn_epoch[mshr_row] = bank_txn_epoch;
-                end
-            end else begin:g_flat
-                always @(posedge clk_i) begin
-                    if (reset_i) begin
-                        mshr_valid[mshr_row] <= 1'b0;
-                        mshr_sent[mshr_row] <= 1'b0;
-                        mshr_prefetch[mshr_row] <= 1'b0;
-                        mshr_control_prefetch[mshr_row] <= 1'b0;
-                        mshr_pc[mshr_row] <= 32'd0;
-                        mshr_line[mshr_row] <= 32'd0;
-                        mshr_demand_epoch[mshr_row] <= {EPOCH_WIDTH{1'b0}};
-                        mshr_txn_epoch[mshr_row] <= {EPOCH_WIDTH{1'b0}};
-                    end else begin
-                        if (mshr_valid[mshr_row] &&
-                            (mshr_txn_epoch[mshr_row] != current_epoch_i) &&
-                            !mshr_control_prefetch[mshr_row]) begin
-                            mshr_valid[mshr_row] <= 1'b0;
-                            mshr_sent[mshr_row] <= 1'b0;
-                            mshr_control_prefetch[mshr_row] <= 1'b0;
-                        end
-                        if (request_fire && !request_hit) begin
-                            if (request_match_found) begin
-                                if (request_match_index == mshr_row) begin
-                                    mshr_prefetch[mshr_row] <= 1'b0;
-                                    mshr_pc[mshr_row] <= lookup_req_pc;
-                                    mshr_demand_epoch[mshr_row] <= lookup_req_epoch;
-                                end
-                            end else if (free_index == mshr_row) begin
-                                mshr_valid[mshr_row] <= 1'b1;
-                                mshr_sent[mshr_row] <= 1'b0;
-                                mshr_prefetch[mshr_row] <= 1'b0;
-                                mshr_control_prefetch[mshr_row] <= 1'b0;
-                                mshr_pc[mshr_row] <= lookup_req_pc;
-                                mshr_line[mshr_row] <= request_line;
-                                mshr_demand_epoch[mshr_row] <= lookup_req_epoch;
-                                mshr_txn_epoch[mshr_row] <= lookup_req_epoch;
-                            end
-                        end
-                        if (prefetch_step_allocates && (free_index == mshr_row)) begin
-                            mshr_valid[mshr_row] <= 1'b1;
-                            mshr_sent[mshr_row] <= 1'b0;
-                            mshr_prefetch[mshr_row] <= 1'b1;
-                            mshr_control_prefetch[mshr_row] <= prefetch_control_stream;
-                            mshr_pc[mshr_row] <= prefetch_next_line;
-                            mshr_line[mshr_row] <= prefetch_next_line;
-                            mshr_demand_epoch[mshr_row] <= prefetch_epoch;
-                            mshr_txn_epoch[mshr_row] <= prefetch_epoch;
-                        end
-                        if (mem_req_valid_o && mem_req_ready_i && (send_index == mshr_row))
-                            mshr_sent[mshr_row] <= 1'b1;
-                        if (mem_resp_valid_i && mem_resp_ready_o &&
-                            response_target_found && (response_index == mshr_row)) begin
-                            mshr_valid[mshr_row] <= 1'b0;
-                            mshr_sent[mshr_row] <= 1'b0;
-                            mshr_control_prefetch[mshr_row] <= 1'b0;
-                        end
-                        if (control_target_allocate && (response_index == mshr_row)) begin
-                            mshr_valid[mshr_row] <= 1'b1;
-                            mshr_sent[mshr_row] <= 1'b0;
-                            mshr_prefetch[mshr_row] <= 1'b1;
-                            mshr_control_prefetch[mshr_row] <= 1'b1;
-                            mshr_pc[mshr_row] <= control_target;
-                            mshr_line[mshr_row] <= {control_target[31:4], 4'b0};
-                            mshr_demand_epoch[mshr_row] <= current_epoch_i;
-                            mshr_txn_epoch[mshr_row] <= current_epoch_i;
-                        end
-                    end
-                end
-            end
-        end
-    end endgenerate
+    // Each slot owns its payload and cleanup, promotion and refill priority.
+    for (genvar mshr_row=0; mshr_row<MSHR_ENTRIES; mshr_row=mshr_row+1) begin:g_mshr
+        rv32_icache_mshr_state_bank #(.EPOCH_WIDTH(EPOCH_WIDTH), .ROW(mshr_row)) state_bank (
+            .clk_i(clk_i),
+            .reset_i(reset_i),
+            .current_epoch_i(current_epoch_i),
+            .request_fire_i(request_fire),
+            .request_hit_i(request_hit),
+            .request_match_found_i(request_match_found),
+            .request_match_index_i(request_match_index),
+            .free_index_i(free_index),
+            .if_req_pc_i(lookup_req_pc),
+            .request_line_i(request_line),
+            .if_req_epoch_i(lookup_req_epoch),
+            .prefetch_step_allocates_i(prefetch_step_allocates),
+            .prefetch_control_stream_i(prefetch_control_stream),
+            .prefetch_next_line_i(prefetch_next_line),
+            .prefetch_epoch_i(prefetch_epoch),
+            .mem_req_valid_i(mem_req_valid_o),
+            .mem_req_ready_i(mem_req_ready_i),
+            .send_index_i(send_index),
+            .mem_resp_valid_i(mem_resp_valid_i),
+            .mem_resp_ready_i(mem_resp_ready_o),
+            .response_target_found_i(response_target_found),
+            .response_index_i(response_index),
+            .control_target_allocate_i(control_target_allocate),
+            .control_target_i(control_target),
+            .valid_o(mshr_valid[mshr_row]),
+            .sent_o(mshr_sent[mshr_row]),
+            .prefetch_o(mshr_prefetch[mshr_row]),
+            .control_prefetch_o(mshr_control_prefetch[mshr_row]),
+            .pc_o(mshr_pc[mshr_row]),
+            .line_o(mshr_line[mshr_row]),
+            .demand_epoch_o(mshr_demand_epoch[mshr_row]),
+            .txn_epoch_o(mshr_txn_epoch[mshr_row])
+        );
+    end
 
     initial begin
         if((CONTROL_REGION_PREQUERY!=0 && CONTROL_REGION_PREQUERY!=1) ||
@@ -1233,8 +1013,6 @@ module rv32_icache_nonblocking #(
             $fatal(1,"I-cache class send selection must be 0 or 1");
         if(TAG_REGION_BITS<0 || TAG_REGION_BITS>=CACHE_TAG_WIDTH)
             $fatal(1,"Instruction cache region bits must be0..CACHE_TAG_WIDTH-1");
-        if ((MSHR_STATE_BANKS != 0) && (MSHR_STATIC_WRITES == 0))
-            $fatal(1, "MSHR_STATE_BANKS requires fixed-slot writes");
         if (CACHE_LINES < 16 || CACHE_LINES > 4096 ||
             ((CACHE_LINES & (CACHE_LINES - 1)) != 0) ||
             ((CACHE_WAYS != 1) && (CACHE_WAYS != 2)) ||
@@ -1242,8 +1020,8 @@ module rv32_icache_nonblocking #(
             $display("ERROR: invalid rv32_icache_nonblocking cache geometry");
             $finish;
         end
-        if (MSHR_ENTRIES < 2 || MSHR_ENTRIES > 16) begin
-            $display("ERROR: rv32_icache_nonblocking MSHR_ENTRIES must be 2..16");
+        if (MSHR_ENTRIES < 1 || MSHR_ENTRIES > 16) begin
+            $display("ERROR: rv32_icache_nonblocking MSHR_ENTRIES must be 1..16");
             $finish;
         end
         if (EPOCH_WIDTH > 4) begin

@@ -4,35 +4,14 @@
 // Parameterized RV32IM out-of-order top-level. Frontend bundles are decoded
 // lane-wise and a contiguous prefix is dispatched to the backend each cycle.
 module cpu_core #(
-    parameter integer MDU_DIVZERO_REMAINDER_REUSE = 0,
-    parameter integer MDU_PREFIX_SIGN_CORRECTION = 0,
-    parameter integer MDU_OWNED_STEP = 0,
-    parameter integer MDU_QUALIFIED_ISSUE_CLASS = 0,
+`define RV32_BACKEND_OPTION(option, default_value) parameter integer option = default_value,
+`include "rtl/rv32_backend_options.vh"
+`undef RV32_BACKEND_OPTION
     parameter integer DECODE_PIPELINE = 0, ISSUE_PIPELINE = 0,
     parameter integer FETCH_OWNER_PAYLOAD_SELECT = 0,
     parameter integer DECODE_QUEUE_DEPTH = 0,
     parameter integer DECODE_EMPTY_BYPASS = 0, DECODE_FULL_REPLACE = 0,
     parameter integer DECODE_STATIC_HALT_CLASS = 0,
-    parameter integer DIRECT_DISPATCH_CURRENT_CREDITS = 0,
-    // Borrow only releases guaranteed by saved owners and real handshakes.
-    parameter integer DIRECT_DISPATCH_RELEASE_CREDITS = 0,
-    parameter integer DIRECT_LOAD_RS_CREDIT = 0,
-    parameter integer LSQ_DIRECT_POP_CREDIT = 0,
-    parameter integer TAG_SINGLE_GENERATION_OWNER = 0,
-    parameter integer ROB_COMPLETION_COMMIT_BYPASS = 0,
-    parameter integer ROB_STORE_RETIRE_ADMISSION_BYPASS = 0,
-    parameter integer RS_ALLOC_EMPTY_BYPASS = 0,
-    parameter integer RS_FRESH_DEFAULT_LANE_DATA = 0,
-    parameter integer RS_ARITHMETIC_PRECOMPUTE = 0,
-    parameter integer RS_COMPARISON_PRECOMPUTE = 0,
-    parameter integer RS_PC_PRECOMPUTE = 0,
-    parameter integer RS_OCCUPANCY_DELTA_SELECT = 0,
-    parameter integer RS_QUALIFIED_OPERAND_WRITE = 0,
-    parameter integer RS_INVALID_PAYLOAD_PRELOAD = 0,
-    parameter integer RS_MDU_CLASS_PRESELECT = 0,
-    parameter integer ALU_PRED_TARGET_CLASS_COMPARE = 0,
-    parameter integer ICACHE_MSHR_STATIC_WRITES = 0,
-    parameter integer ICACHE_MSHR_STATE_BANKS = 0,
     parameter integer FRONTEND_QUEUE_PAYLOAD_BANKS = 0,
     parameter integer FRONTEND_RESPONSE_BYPASS = 0,
     parameter integer FRONTEND_RESPONSE_LOCAL_PC = 0,
@@ -56,112 +35,17 @@ module cpu_core #(
     parameter integer ROB_ENTRIES = `RV32IM_ROB_ENTRIES_DEFAULT,
     parameter integer RS_ENTRIES = 8,
     parameter integer LSQ_ENTRIES = 8,
-    parameter integer LSQ_STORE_ADMISSION_BYPASS = 0,
-    parameter integer EARLY_LOAD_ADDRESS = 0,
-    parameter integer LOAD_COMPLETION_BYPASS = 0,
-    parameter integer LSQ_SAVED_REPORT_PRIORITY = 0,
-    parameter integer LSQ_HEAD_LOAD_IDENTITY_QUERY = 0,
-    parameter integer LSQ_HELD_LOAD_IDENTITY_QUERY = 0,
-    parameter integer LSQ_REPORT_RECOVERY_PREQUALIFY = 0,
-    parameter integer LSQ_REPORT_RECOVERY_CIRCULAR_COMPARE = 0,
-    parameter integer LSQ_HEAD_LOAD_PACKET_PRESELECT = 0,
-    parameter integer LSQ_SAVED_IDENTITY_WORD_MASK = 0,
-    parameter integer LSQ_SAVED_IDENTITY_BALANCED_MERGE = 0,
-    parameter integer LOAD_WAKE_BYPASS = 0,
-    parameter integer ALLOC_LOAD_SELECTION_BYPASS = 0,
-    parameter integer LSQ_ALLOC_LOAD_REQUEST_BYPASS = 0,
-    parameter integer LSQ_SAVED_REQUEST_QUERY = 0,
-    parameter integer LSQ_SAVED_CANDIDATE_STATE_QUERY = 0,
-    parameter integer LSQ_PHASED_DATA_OWNER = 0,
-    parameter integer LSQ_PHASED_DIRECT_WRITE_EVENTS = 0,
-    parameter integer LSQ_DISTRIBUTED_LOAD_FORMAT = 0,
-    parameter integer LSQ_PHASED_ALLOC_EXCLUSIVE = 0,
-    parameter integer LSQ_QUALIFIED_ADDRESS_WRITE = 0,
-    parameter integer LSQ_QUALIFIED_METADATA_WRITE = 0,
-    parameter integer LSQ_INVALID_PAYLOAD_PRELOAD = 0,
-    parameter integer LSQ_REPORT_RANGE_PREDECODE = 0,
-    parameter integer LSQ_REPORT_RANGE_CARRY_SELECT = 0,
-    parameter integer LSQ_REPORT_PREFIX_IDENTITY_QUERY = 0,
-    parameter integer LSQ_REPORT_PACKET_PREFIX_SELECT = 0,
-    parameter integer COMPLETION_LOAD_PACKET_FOLD = 0,
-    parameter integer LSQ_REPORT_LIVE_MATCH_PREQUERY = 0,
     parameter integer MMIO_WRITE_CAPACITY_READY = 0,
     parameter integer MMIO_SAVED_ROUTE_CLASS = 0,
     parameter integer MMIO_STORE_ADMISSION_ROUTE = 0,
-    parameter integer LSQ_ALLOC_SLOT_PRESELECT = 0,
-    parameter integer LSQ_ALLOC_PAYLOAD_PRESELECT = 0,
-    parameter integer LSQ_ALLOC_FIRE_DISTRIBUTE = 0,
-    parameter integer LSQ_RESPONSE_SOURCE_QUERY = 0,
-    parameter integer LSQ_RESPONSE_WORD_PRESELECT = 0,
-    parameter integer LSQ_RECLAIM_WIDTH = 1,
-    parameter integer LSQ_SECOND_REPORT_RECLAIM = 0,
-    parameter integer LSQ_EMPTY_SELECTION_BYPASS = 0,
-    parameter integer LSQ_COMMITTED_STORE_BYPASS = 0,
-    parameter integer LSQ_PICK_LOCAL_VALIDITY = 0,
-    parameter integer LSQ_FORWARD_ONEHOT = 0,
-    parameter integer LSQ_FORWARD_PARALLEL_CLASS = 0,
-    parameter integer LSQ_FORWARD_OFFSET_PREDECODE = 0,
-    parameter integer LSQ_PICK_ONEHOT = 0,
-    parameter integer EARLY_FRONT_REDIRECT = 0,
-    parameter integer BRANCH_CAPTURE_REDIRECT_READY = 0,
-    parameter integer BRANCH_CAPTURE_PHASE_VALID = 0,
-    parameter integer BRANCH_CAPTURE_RESULT_OWNER = 0,
-    parameter integer RECOVERY_DIRECT_APPLY = 0,
-    parameter integer ROB_RECOVERY_PENDING_OWNER = 0,
-    // A live private pending branch remains inside the original ROB window.
-    parameter integer ROB_RECOVERY_WINDOW_OWNER = 0,
-    parameter integer RECOVERY_ROB_CREDIT = 0,
-    parameter integer RECOVERY_PREVIEW_OLDER_ISSUE = 0,
-    parameter integer RECOVERY_APPLY_OLDER_ISSUE = 0,
-    parameter integer RS_ROW_RECOVERY_QUALIFICATION = 0,
-    parameter integer RS_ROW_LIVE_MEMBERSHIP = 0,
-    parameter integer RS_PREDECODE_ISSUE_CANCEL = 0,
-    parameter integer DISPATCH_ELASTIC = 0,
     parameter integer DISPATCH_PIPELINE = 1,
-    parameter integer DISPATCH_FULL_REPLACE = 0,
-    parameter integer EARLY_STORE_ADDRESS = 0,
-    parameter integer STORE_ALLOC_EARLY_DATA = 0,
     parameter integer STORE_ALLOC_EARLY_ADDRESS = 2,
-    parameter integer FAST_STORE_COMPLETE = 0,
-    parameter integer FAST_STORE_IDENTITY_PRESELECT = 0,
-    parameter integer ROB_STORE_PREFIX_ADMISSION = 0,
-    parameter integer ROB_RECOVERY_ROW_LIVE_QUALIFY = 0,
-    parameter integer ROB_OCCUPANCY_DISTRIBUTE = 0,
-    parameter integer LSQ_STORE_ACK_SOURCE_QUERY = 0,
-    parameter integer LSQ_HEAD_STORE_ACK_BYPASS = 0,
-    parameter integer FAST_STORE_ADDRESS_PREDECODE = 0,
-    parameter integer FAST_STORE_SAVED_OPERANDS = 0,
-    parameter integer FAST_STORE_WB_DATA = 0,
-    parameter integer FAST_STORE_CLASS_COMPARE = 0,
-    parameter integer FAST_STORE_BATCH = 0,
-    parameter integer RS_ELASTIC_SKIP_CAPACITY = 0,
-    parameter integer RS_ISSUE_METADATA = 0,
-    parameter integer RS_WAKE_MUX_IMPL = 0,
-    parameter integer RS_AGE_WIDTH = 32,
-    parameter integer RS_ALLOC_STATIC_WRITE = 0,
-    parameter integer PRF_READ_MUX_IMPL = 0,
-    parameter integer PRF_VALUE_SRAM = 0,
-    parameter integer PRF_SRAM_PORT_FORWARD = 0,
-    parameter integer PRF_SRAM_RAW_WRITE = 0,
-    parameter integer RAT_READ_BYPASS = 0,
-    // 1: registered free-ID reservoir; 0: existing current-bitmap allocator.
-    parameter integer RENAME_REGISTERED_FREE_POOL = 1,
-    parameter integer RENAME_RETAIN_FREE_POOL = 0,
-    parameter integer ASAP7_FANOUT_BUFFERS = 0,
-    parameter integer ROB_CONTROL_REGISTER_BANKS = 0,
-    parameter integer ROB_COMMIT_BANKED_READ = 0,
-    parameter integer LIGHT_RETIRE_PAYLOAD = 0,
-    parameter integer ROB_MMIO_PREDECODE = 0,
-    parameter integer ROB_ALLOC_BANKED_WRITE = 0,
-    parameter integer ROB_UNIQUE_RECLAIM_COUNT = 0,
     parameter integer INT_ISSUE_WIDTH = (BE_WIDTH < 2) ? BE_WIDTH : 2,
     parameter integer CDB_WIDTH = (BE_WIDTH < 2) ? BE_WIDTH : 2,
     parameter integer ENABLE_CACHE_STATS = 0,
     parameter integer ENABLE_CACHES = 1,
     parameter integer ICACHE_LOOP_LINES = 0,
     parameter integer ICACHE_LOOP_SRAM = 0,
-    parameter integer ICACHE_FAST_HIT = 1,
-    parameter integer ICACHE_COMBINATIONAL_HIT = 0,
     parameter integer ICACHE_PREFETCH = 1,
     parameter integer ICACHE_CLASS_SEND_SELECT = 0,
     parameter integer ICACHE_CONTROL_TARGET_PREFIX = 0,
@@ -213,20 +97,7 @@ module cpu_core #(
     parameter integer PREDICTOR_MULTI_FEEDBACK = 0,
     parameter integer FRONTEND_NARROW_OCCUPANCY = 0,
     parameter integer FETCH_QUEUE_DEPTH = 16,
-    parameter integer MUL_IMPL = 0,
-    parameter integer SHIFT_IMPL = 0,
-    parameter integer SHIFT_SHARED_BARREL = 0,
-    parameter integer PHYS_TAG_IMPL = 0,
-    parameter integer CHECKPOINT_IMPL = 0,
-    parameter integer RAT_RECOVERY_IMPL = 0,
-    parameter integer RAT_SUFFIX_BRANCH_MAPPING = 0,
-    parameter integer STORE_BUFFERED_RETIRE = 1,
-    parameter integer COMPLETION_SOURCE_STATE_QUERY = 0,
-    parameter integer COMPLETION_BYPASS = 0,
-    parameter integer SERIAL_BACKEND = 0,
-    parameter integer GENERATION_WIDTH = `RV32IM_ROB_GENERATION_WIDTH,
-    parameter integer COMPLETION_DEPTH = (BE_WIDTH <= 1) ? 4 :
-                                         ((BE_WIDTH == 2) ? 8 : 16)
+    parameter integer GENERATION_WIDTH = `RV32IM_ROB_GENERATION_WIDTH
 ) (
     input  wire       clk,
     input  wire       reset,
@@ -279,11 +150,10 @@ module cpu_core #(
     initial if((DCACHE_SPLIT_MEMORY_RESPONSE_QUERY!=0 && DCACHE_SPLIT_MEMORY_RESPONSE_QUERY!=1) ||
         (DCACHE_SPLIT_MEMORY_RESPONSE_QUERY!=0 && (ENABLE_CACHES==0 || DCACHE_MSHRS<=1)))
         $fatal(1,"Split memory response query requires nonblocking cached memory");
-    initial if((MDU_QUALIFIED_ISSUE_CLASS!=0 && MDU_QUALIFIED_ISSUE_CLASS!=1) ||
-        (MDU_QUALIFIED_ISSUE_CLASS!=0 && MUL_IMPL!=2))
+    initial if(MDU_QUALIFIED_ISSUE_CLASS!=0 && MDU_QUALIFIED_ISSUE_CLASS!=1)
         $fatal(1,"Qualified MDU issue class requires unified private packets");
     initial if((RS_INVALID_PAYLOAD_PRELOAD!=0 && RS_INVALID_PAYLOAD_PRELOAD!=1) ||
-        (RS_INVALID_PAYLOAD_PRELOAD!=0 && (DISPATCH_PIPELINE==0 || DISPATCH_ELASTIC==0 ||
+        (RS_INVALID_PAYLOAD_PRELOAD!=0 && (DISPATCH_PIPELINE==0 ||
          RS_ALLOC_STATIC_WRITE==0 || DIRECT_DISPATCH_RELEASE_CREDITS!=0 ||
          RS_QUALIFIED_OPERAND_WRITE!=0 || RS_ALLOC_EMPTY_BYPASS!=0 || BE_WIDTH>RS_ENTRIES)))
         $fatal(1,"RS preload requires atomic elastic static no-release allocation");
@@ -300,8 +170,7 @@ module cpu_core #(
         $fatal(1,"LSQ stored offset predecode must be 0 or 1");
     initial if(RS_OCCUPANCY_DELTA_SELECT!=0 && RS_OCCUPANCY_DELTA_SELECT!=1)
         $fatal(1,"RS count delta selection must be 0 or 1");
-    initial if((MDU_OWNED_STEP!=0 && MDU_OWNED_STEP!=1) ||
-        (MDU_OWNED_STEP!=0 && MUL_IMPL!=2))
+    initial if(MDU_OWNED_STEP!=0 && MDU_OWNED_STEP!=1)
         $fatal(1,"Owned step counter requires unified iterative MDU");
     initial if(LSQ_QUALIFIED_ADDRESS_WRITE!=0 && LSQ_QUALIFIED_ADDRESS_WRITE!=1)
         $fatal(1,"Qualified LSQ address write must be 0 or 1");
@@ -337,9 +206,8 @@ module cpu_core #(
         if((LSQ_PHASED_DIRECT_WRITE_EVENTS!=0 && LSQ_PHASED_DIRECT_WRITE_EVENTS!=1) ||
            (LSQ_PHASED_DIRECT_WRITE_EVENTS!=0 && LSQ_PHASED_DATA_OWNER==0))
             $fatal(1,"Direct phased events require the phased LSQ data owner");
-        if((COMPLETION_SOURCE_STATE_QUERY<0 || COMPLETION_SOURCE_STATE_QUERY>2) ||
-           (COMPLETION_SOURCE_STATE_QUERY!=0 && COMPLETION_BYPASS!=2))
-            $fatal(1,"Completion source state query requires direct completion");
+        if(COMPLETION_SOURCE_STATE_QUERY<0 || COMPLETION_SOURCE_STATE_QUERY>2)
+            $fatal(1,"Completion source state query must be 0, 1, or 2");
         if(ROB_RECOVERY_PENDING_OWNER!=0 && ROB_RECOVERY_PENDING_OWNER!=1)
             $fatal(1,"Pending recovery ownership must be 0 or 1");
         if((DCACHE_MSHR_DATA_NO_CLEAR!=0 && DCACHE_MSHR_DATA_NO_CLEAR!=1) ||
@@ -370,13 +238,13 @@ module cpu_core #(
             $fatal(1,"Direct LSQ allocation policies require the registered nonblocking cache query");
         if ((LSQ_DIRECT_POP_CREDIT!=0 && LSQ_DIRECT_POP_CREDIT!=1) ||
             (LSQ_DIRECT_POP_CREDIT!=0 && (DIRECT_DISPATCH_CURRENT_CREDITS==0 ||
-             DISPATCH_PIPELINE!=0 || DISPATCH_ELASTIC!=0 || DIRECT_DISPATCH_RELEASE_CREDITS!=0)))
+             DISPATCH_PIPELINE!=0 || DIRECT_DISPATCH_RELEASE_CREDITS!=0)))
             $fatal(1,"LSQ direct pop credit requires current direct dispatch without other release credits");
         if (RS_FRESH_DEFAULT_LANE_DATA<0 || RS_FRESH_DEFAULT_LANE_DATA>1 ||
             (RS_FRESH_DEFAULT_LANE_DATA!=0 && RS_ALLOC_EMPTY_BYPASS==0))
             $fatal(1,"Fresh default-lane data requires RS allocation issue bypass");
         if ((RS_ALLOC_EMPTY_BYPASS<0 || RS_ALLOC_EMPTY_BYPASS>2) ||
-            (RS_ALLOC_EMPTY_BYPASS!=0 && (DISPATCH_PIPELINE!=0 || DISPATCH_ELASTIC!=0 ||
+            (RS_ALLOC_EMPTY_BYPASS!=0 && (DISPATCH_PIPELINE!=0 ||
              ISSUE_PIPELINE!=0 || RS_ALLOC_STATIC_WRITE==0 || DIRECT_DISPATCH_RELEASE_CREDITS!=0)))
             $fatal(1,"Empty RS bypass requires direct static dispatch without release credits");
         if ((LSQ_ALLOC_LOAD_REQUEST_BYPASS!=0 && LSQ_ALLOC_LOAD_REQUEST_BYPASS!=1) ||
@@ -384,15 +252,11 @@ module cpu_core #(
             $fatal(1,"Allocation load request bypass requires allocation selection and address");
         if ((DIRECT_DISPATCH_RELEASE_CREDITS!=0 && DIRECT_DISPATCH_RELEASE_CREDITS!=1) ||
             (DIRECT_DISPATCH_RELEASE_CREDITS!=0 &&
-             (DIRECT_DISPATCH_CURRENT_CREDITS==0 || DISPATCH_PIPELINE!=0 || DISPATCH_ELASTIC!=0 || RS_ALLOC_STATIC_WRITE==0)))
+             (DIRECT_DISPATCH_CURRENT_CREDITS==0 || DISPATCH_PIPELINE!=0 || RS_ALLOC_STATIC_WRITE==0)))
             $fatal(1,"Release credits require current direct credits and static RS allocation");
         if ((DIRECT_DISPATCH_CURRENT_CREDITS!=0 && DIRECT_DISPATCH_CURRENT_CREDITS!=1) ||
-            (DIRECT_DISPATCH_CURRENT_CREDITS!=0 && (DISPATCH_PIPELINE!=0 || DISPATCH_ELASTIC!=0))) begin
+            (DIRECT_DISPATCH_CURRENT_CREDITS!=0 && (DISPATCH_PIPELINE!=0))) begin
             $display("ERROR: current queue credits require direct nonelastic dispatch");
-            $finish(1);
-        end
-        if (SERIAL_BACKEND != 0) begin
-            $display("ERROR: tier CPUs share rv32_backend_joint; select widths/capacities, not a separate backend");
             $finish(1);
         end
         if ((RS_ISSUE_METADATA != 0 && RS_ISSUE_METADATA != 1) ||
@@ -401,8 +265,7 @@ module cpu_core #(
             $display("ERROR: invalid early store address or RAT recovery implementation");
             $finish(1);
         end
-        if (PREDICTOR_DIRECT_BRANCH_TARGET == 2 &&
-            (SERIAL_BACKEND != 0 || ENABLE_PREDICTOR == 0)) begin
+        if (PREDICTOR_DIRECT_BRANCH_TARGET == 2 && ENABLE_PREDICTOR == 0) begin
             $display("ERROR: indexed-history predictor requires enabled OoO predictor metadata");
             $finish;
         end
@@ -451,7 +314,7 @@ module cpu_core #(
     wire unused_frontend_event_stall_bits = &{1'b0, frontend_event_stall};
 
     localparam COMPACT_TARGET_ACTIVE=(PREDICTOR_COMPACT_TARGET!=0) &&
-        (SERIAL_BACKEND==0) && (PREDICTOR_DIRECT_BRANCH_TARGET!=0);
+        (PREDICTOR_DIRECT_BRANCH_TARGET!=0);
     wire redirect_valid;
     wire [2:0] redirect_domains;
     rv32_frequency_control_tree #(.LEAVES(3)) redirect_tree (
@@ -463,7 +326,7 @@ module cpu_core #(
     // original registered epoch and original frontend request contract.
     localparam REDIRECT_REQUEST_ACTIVE=(FRONTEND_REDIRECT_REQUEST!=0) &&
         (ENABLE_CACHES!=0) && (ICACHE_MSHRS>1) &&
-        (ICACHE_COMBINATIONAL_HIT==0) && (DECODE_PIPELINE!=0) && (SERIAL_BACKEND==0);
+        (DECODE_PIPELINE!=0);
     wire [EPOCH_WIDTH-1:0] icache_effective_epoch=
         (REDIRECT_REQUEST_ACTIVE!=0 && redirect_domains[0])?redirect_epoch:frontend_epoch;
     wire branch_feedback_valid, branch_feedback_taken, branch_feedback_pred_taken;
@@ -611,11 +474,11 @@ module cpu_core #(
         if (ENABLE_PREDICTOR != 0) begin : g_banked_predictor
             rv32_banked_predictor #(.FE_WIDTH(FE_WIDTH), .DIRECT_BRANCH_TARGET(PREDICTOR_DIRECT_BRANCH_TARGET),
                 .BHT_INDEX_BITS(PREDICTOR_BHT_INDEX_BITS),
-                .FEEDBACK_LANES(BE_WIDTH), .MULTI_FEEDBACK((PREDICTOR_MULTI_FEEDBACK != 0) && !(SERIAL_BACKEND != 0)), .COMPACT_INDIRECT_BTB(PREDICTOR_COMPACT_BTB), .COMPACT_BTB_ENTRIES(PREDICTOR_COMPACT_BTB_ENTRIES), .HISTORY_BITS(PREDICTOR_HISTORY_BITS), .HYBRID_DIRECTION((PREDICTOR_HYBRID_DIRECTION != 0) && !(SERIAL_BACKEND != 0)),
+                .FEEDBACK_LANES(BE_WIDTH), .MULTI_FEEDBACK(PREDICTOR_MULTI_FEEDBACK != 0), .COMPACT_INDIRECT_BTB(PREDICTOR_COMPACT_BTB), .COMPACT_BTB_ENTRIES(PREDICTOR_COMPACT_BTB_ENTRIES), .HISTORY_BITS(PREDICTOR_HISTORY_BITS), .HYBRID_DIRECTION(PREDICTOR_HYBRID_DIRECTION != 0),
                 .DIRECTION_INDEPENDENT_TARGET((PREDICTOR_DIRECTION_INDEPENDENT_TARGET != 0) && COMPACT_TARGET_ACTIVE),
                 .NARROW_DIRECTION_READ(PREDICTOR_NARROW_DIRECTION_READ),
                 .BANK_PC_CARRY_SELECT(PREDICTOR_BANK_PC_CARRY_SELECT),
-                .PREFIX_QUERY_HISTORY((PREDICTOR_PREFIX_QUERY_HISTORY != 0) && !(SERIAL_BACKEND != 0)),
+                .PREFIX_QUERY_HISTORY(PREDICTOR_PREFIX_QUERY_HISTORY != 0),
                 .BANK_LOCAL_INSTRUCTION_READ(PREDICTOR_BANK_LOCAL_INSTRUCTION_READ),
                 .BANK_LOCAL_PREFIX_HISTORY(PREDICTOR_BANK_LOCAL_PREFIX_HISTORY),
                 .BANK_DIRECT_WORD_INDEX(PREDICTOR_BANK_DIRECT_WORD_INDEX), .LEGACY_SENTINEL_HALT(LEGACY_SENTINEL_HALT)) predictor (
@@ -799,14 +662,19 @@ module cpu_core #(
         end
     end
 
-    rv32_fetch_frontend #(.QUEUE_PAYLOAD_BANKS(FRONTEND_QUEUE_PAYLOAD_BANKS), .FE_WIDTH(FE_WIDTH), .FQ_DEPTH(FETCH_QUEUE_DEPTH), .NARROW_OCCUPANCY(FRONTEND_NARROW_OCCUPANCY),
+    rv32_fetch_frontend #(
+        .QUEUE_PAYLOAD_BANKS(FRONTEND_QUEUE_PAYLOAD_BANKS), .FE_WIDTH(FE_WIDTH),
+        .FQ_DEPTH(FETCH_QUEUE_DEPTH), .NARROW_OCCUPANCY(FRONTEND_NARROW_OCCUPANCY),
         .OWNER_PAYLOAD_SELECT(FETCH_OWNER_PAYLOAD_SELECT),
-        .RESPONSE_BYPASS((FRONTEND_RESPONSE_BYPASS != 0) && (DECODE_PIPELINE!=0) && (SERIAL_BACKEND==0)),
-        .PARALLEL_BUNDLE_CONTROL(FRONTEND_PARALLEL_BUNDLE_CONTROL), .REDIRECT_REQUEST(REDIRECT_REQUEST_ACTIVE),
+        .RESPONSE_BYPASS((FRONTEND_RESPONSE_BYPASS != 0) && (DECODE_PIPELINE!=0)),
+        .PARALLEL_BUNDLE_CONTROL(FRONTEND_PARALLEL_BUNDLE_CONTROL),
+        .REDIRECT_REQUEST(REDIRECT_REQUEST_ACTIVE),
         .RESPONSE_WORD_OFFSET_READ(FRONTEND_RESPONSE_WORD_OFFSET_READ),
         .DIRECT_WORD_BOUNDS(FRONTEND_DIRECT_WORD_BOUNDS),
-        .RESPONSE_LOCAL_PC((FRONTEND_RESPONSE_LOCAL_PC != 0) && (ENABLE_CACHES!=0) &&
-            (ICACHE_MSHRS>1) && (ICACHE_COMBINATIONAL_HIT==0) && (SERIAL_BACKEND==0)), .COMPACT_PRED_TARGET(COMPACT_TARGET_ACTIVE), .PREDICTOR_META(PREDICTOR_DIRECT_BRANCH_TARGET == 2), .LEGACY_SENTINEL_HALT(LEGACY_SENTINEL_HALT)) frontend (
+        .RESPONSE_LOCAL_PC((FRONTEND_RESPONSE_LOCAL_PC != 0) && (ENABLE_CACHES!=0) && (ICACHE_MSHRS>1)),
+        .COMPACT_PRED_TARGET(COMPACT_TARGET_ACTIVE), .PREDICTOR_META(PREDICTOR_DIRECT_BRANCH_TARGET == 2),
+        .LEGACY_SENTINEL_HALT(LEGACY_SENTINEL_HALT)
+    ) frontend (
         .clk_i(clk), .reset_i(reset), .redirect_valid_i(redirect_domains[0]),
         .redirect_pc_i(redirect_pc), .redirect_epoch_i(redirect_epoch),
         .stop_i(halted), .error_i(error), .if_req_valid_o(if_req_valid),
@@ -1013,8 +881,8 @@ module cpu_core #(
 
     generate
     if (ENABLE_CACHES != 0) begin : g_cached_memory
-    if (ICACHE_MSHRS > 1) begin : g_nonblocking_icache
-    rv32_icache_nonblocking #(.MSHR_STATIC_WRITES(ICACHE_MSHR_STATIC_WRITES), .MSHR_STATE_BANKS(ICACHE_MSHR_STATE_BANKS),
+    begin : g_nonblocking_icache
+    rv32_icache_nonblocking #(
         .CLASS_SEND_SELECT(ICACHE_CLASS_SEND_SELECT), .CONTROL_TARGET_PREFIX(ICACHE_CONTROL_TARGET_PREFIX), .CONTROL_REGION_PREQUERY(ICACHE_CONTROL_REGION_PREQUERY), .QUERY_DOMAINS(ICACHE_QUERY_DOMAINS), .MSHR_ENTRIES(ICACHE_MSHRS), .TAG_REGION_BITS(ICACHE_TAG_REGION_BITS), .TAG_MATCH_PARALLEL(ICACHE_TAG_MATCH_PARALLEL), .LOCAL_RESPONSE_READY(ICACHE_LOCAL_RESPONSE_READY), .REQUEST_PIPELINE(1),
         .OWNER_PAYLOAD_SELECT(FETCH_OWNER_PAYLOAD_SELECT),
         .LOOP_BUFFER_LINES(ICACHE_LOOP_LINES), .LOOP_BUFFER_SRAM(ICACHE_LOOP_SRAM),
@@ -1039,36 +907,21 @@ module cpu_core #(
         .event_request_o(ic_event_request), .event_hit_o(ic_event_hit),
         .event_miss_o(ic_event_miss), .event_refill_o(ic_event_refill), .event_stall_o(ic_event_stall)
     );
-    end else begin : g_blocking_icache
-    rv32_icache #(
-        .FAST_HIT(ICACHE_FAST_HIT),
-        .COMBINATIONAL_HIT(ICACHE_COMBINATIONAL_HIT),
-        .NEXT_LINE_PREFETCH(ICACHE_PREFETCH)
-    ) icache (
-        .clk_i(clk), .reset_i(reset), .current_epoch_i(frontend_epoch),
-        .if_req_valid_i(if_req_valid), .if_req_ready_o(if_req_ready), .if_req_pc_i(if_req_pc),
-        .if_req_epoch_i(if_req_epoch), .if_resp_valid_o(if_resp_valid),
-        .if_resp_ready_i(if_resp_ready), .if_resp_pc_o(if_resp_pc),
-        .if_resp_line_addr_o(if_resp_line_addr), .if_resp_line_data_o(if_resp_line_data),
-        .if_resp_epoch_o(if_resp_epoch), .if_resp_error_o(if_resp_error),
-        .mem_req_valid_o(ic_mem_req_valid), .mem_req_ready_i(ic_mem_req_ready),
-        .mem_req_line_addr_o(ic_mem_req_line_addr), .mem_req_id_o(ic_mem_req_id),
-        .mem_resp_valid_i(ic_mem_resp_valid), .mem_resp_ready_o(ic_mem_resp_ready),
-        .mem_resp_line_addr_i(ic_mem_resp_line_addr), .mem_resp_data_i(ic_mem_resp_data),
-        .mem_resp_id_i(ic_mem_resp_id), .mem_resp_error_i(ic_mem_resp_error),
-        .event_request_o(ic_event_request), .event_hit_o(ic_event_hit),
-        .event_miss_o(ic_event_miss), .event_refill_o(ic_event_refill), .event_stall_o(ic_event_stall)
-    );
     end
 
-    if (DCACHE_MSHRS > 1) begin : g_nonblocking_dcache
-    rv32_dcache_nonblocking #(.NARROW_REQUEST_WORD(DCACHE_NARROW_REQUEST_WORD), .MSHR_DATA_NO_CLEAR(DCACHE_MSHR_DATA_NO_CLEAR), .WORD_RESPONSE((DCACHE_WORD_RESPONSE!=0) && (SERIAL_BACKEND==0)), .HIT_BYPASS(1), .LOCAL_SRAM_COMMANDS(DCACHE_LOCAL_SRAM_COMMANDS), .WAY_PARALLEL_QUERY(DCACHE_WAY_PARALLEL_QUERY), .SPLIT_MEMORY_RESPONSE_QUERY(DCACHE_SPLIT_MEMORY_RESPONSE_QUERY), .HIT_RESPONSE_COISSUE(DCACHE_HIT_RESPONSE_COISSUE),
-        .TAG_WIDTH(ROB_TAG_WIDTH), .MSHR_ENTRIES(DCACHE_MSHRS), .WAITER_ENTRIES(DCACHE_WAITERS),
-        .CACHE_LINES(DCACHE_LINES), .CACHE_WAYS(DCACHE_WAYS),
-        .INDEX_HASH(DCACHE_INDEX_HASH), .STORE_MERGE_DELAY(DCACHE_STORE_MERGE_DELAY),
-        .STORE_MERGE_POLICY(DCACHE_STORE_MERGE_POLICY),
-        .STORE_MISS_WRITE_AROUND(DCACHE_STORE_MISS_WRITE_AROUND),
-        .TAG_SRAM(DCACHE_TAG_SRAM), .STATIC_UPDATES(DCACHE_STATIC_UPDATES), .REGISTERED_INDEX(DCACHE_REGISTERED_INDEX), .LOCAL_METADATA_QUERY(DCACHE_LOCAL_METADATA_QUERY), .LOCAL_ACTION_DECODE(DCACHE_LOCAL_ACTION_DECODE)
+    begin : g_nonblocking_dcache
+    rv32_dcache_nonblocking #(
+        .NARROW_REQUEST_WORD(DCACHE_NARROW_REQUEST_WORD), .MSHR_DATA_NO_CLEAR(DCACHE_MSHR_DATA_NO_CLEAR),
+        .WORD_RESPONSE((DCACHE_WORD_RESPONSE!=0)), .HIT_BYPASS(1),
+        .LOCAL_SRAM_COMMANDS(DCACHE_LOCAL_SRAM_COMMANDS), .WAY_PARALLEL_QUERY(DCACHE_WAY_PARALLEL_QUERY),
+        .SPLIT_MEMORY_RESPONSE_QUERY(DCACHE_SPLIT_MEMORY_RESPONSE_QUERY),
+        .HIT_RESPONSE_COISSUE(DCACHE_HIT_RESPONSE_COISSUE), .TAG_WIDTH(ROB_TAG_WIDTH),
+        .MSHR_ENTRIES(DCACHE_MSHRS), .WAITER_ENTRIES(DCACHE_WAITERS), .CACHE_LINES(DCACHE_LINES),
+        .CACHE_WAYS(DCACHE_WAYS), .INDEX_HASH(DCACHE_INDEX_HASH),
+        .STORE_MERGE_DELAY(DCACHE_STORE_MERGE_DELAY), .STORE_MERGE_POLICY(DCACHE_STORE_MERGE_POLICY),
+        .STORE_MISS_WRITE_AROUND(DCACHE_STORE_MISS_WRITE_AROUND), .TAG_SRAM(DCACHE_TAG_SRAM),
+        .STATIC_UPDATES(DCACHE_STATIC_UPDATES), .REGISTERED_INDEX(DCACHE_REGISTERED_INDEX),
+        .LOCAL_METADATA_QUERY(DCACHE_LOCAL_METADATA_QUERY), .LOCAL_ACTION_DECODE(DCACHE_LOCAL_ACTION_DECODE)
     ) dcache (
         // LSQ generations reject wrong-path responses while retaining older
         // loads across a redirect.  The cache itself has no ROB-age context.
@@ -1094,33 +947,6 @@ module cpu_core #(
         .mem_resp_error_i(dc_mem_resp_error),
         .mem_resp_query_select_i(dc_mem_resp_query_select),.mem_resp_query_ids_i(dc_mem_resp_query_ids),
         .mem_resp_query_addresses_i(dc_mem_resp_query_addresses),.mem_resp_query_errors_i(dc_mem_resp_query_errors), .event_request_o(dc_event_request),
-        .event_hit_o(dc_event_hit), .event_miss_o(dc_event_miss), .event_refill_o(dc_event_refill),
-        .event_writeback_o(dc_event_writeback), .event_stall_o(dc_event_stall)
-    );
-    end else begin : g_blocking_dcache
-    assign dcache_resp_query_valid={1'b0,dcache_resp_valid};
-    assign dcache_resp_query_tags={{ROB_TAG_WIDTH{1'b0}},dcache_resp_lsq_tag};
-    assign cache_store_ack_query_tag=cache_store_ack_lsq_tag;
-    rv32_dcache #(.TAG_WIDTH(ROB_TAG_WIDTH)) dcache (
-        .clk_i(clk), .reset_i(reset), .flush_i(1'b0), .dcache_req_valid_i(normal_memory_dreq_valid),
-        .dcache_req_ready_o(normal_memory_dreq_ready), .dcache_req_is_load_i(memory_dreq_load),
-        .dcache_req_is_store_i(memory_dreq_store), .dcache_req_addr_i(memory_dreq_addr),
-        .dcache_req_size_i(memory_dreq_size), .dcache_req_unsigned_i(memory_dreq_unsigned),
-        .dcache_req_mask_i(memory_dreq_mask), .dcache_req_wdata_i(memory_dreq_wdata),
-        .dcache_req_rob_tag_i(memory_dreq_rob_tag), .dcache_req_lsq_tag_i(memory_dreq_lsq_tag),
-        .dcache_resp_valid_o(dcache_resp_valid), .dcache_resp_ready_i(dcache_resp_ready),
-        .dcache_resp_lsq_tag_o(dcache_resp_lsq_tag), .dcache_resp_addr_o(dcache_resp_addr),
-        .dcache_resp_line_data_o(dcache_resp_line), .dcache_resp_word_data_o(dcache_resp_word),
-        .dcache_resp_line_valid_o(dcache_resp_line_valid), .dcache_resp_error_o(dcache_resp_error),
-        .dcache_store_ack_valid_o(cache_store_ack_valid), .dcache_store_ack_ready_i(1'b1),
-        .dcache_store_ack_lsq_tag_o(cache_store_ack_lsq_tag), .dcache_store_ack_error_o(cache_store_ack_error),
-        .mem_req_valid_o(dc_mem_req_valid), .mem_req_ready_i(dc_mem_req_ready),
-        .mem_req_write_o(dc_mem_req_write), .mem_req_line_addr_o(dc_mem_req_line_addr),
-        .mem_req_wdata_o(dc_mem_req_wdata), .mem_req_wmask_o(dc_mem_req_wmask),
-        .mem_req_id_o(dc_mem_req_id), .mem_resp_valid_i(dc_mem_resp_valid),
-        .mem_resp_ready_o(dc_mem_resp_ready), .mem_resp_line_addr_i(dc_mem_resp_line_addr),
-        .mem_resp_data_i(dc_mem_resp_data), .mem_resp_id_i(dc_mem_resp_id),
-        .mem_resp_error_i(dc_mem_resp_error), .event_request_o(dc_event_request),
         .event_hit_o(dc_event_hit), .event_miss_o(dc_event_miss), .event_refill_o(dc_event_refill),
         .event_writeback_o(dc_event_writeback), .event_stall_o(dc_event_stall)
     );
@@ -1427,7 +1253,22 @@ end
     wire perf_branch_pending, perf_mdu_busy;
     assign commit_ready = 1'b1;
     generate begin : g_ooo_backend
-    rv32_backend_joint #(.DIRECT_LOAD_RS_CREDIT(DIRECT_LOAD_RS_CREDIT), .LSQ_DIRECT_POP_CREDIT(LSQ_DIRECT_POP_CREDIT), .TAG_SINGLE_GENERATION_OWNER(TAG_SINGLE_GENERATION_OWNER), .ROB_COMPLETION_COMMIT_BYPASS(ROB_COMPLETION_COMMIT_BYPASS), .ROB_STORE_RETIRE_ADMISSION_BYPASS(ROB_STORE_RETIRE_ADMISSION_BYPASS), .RS_ALLOC_EMPTY_BYPASS(RS_ALLOC_EMPTY_BYPASS), .RS_FRESH_DEFAULT_LANE_DATA(RS_FRESH_DEFAULT_LANE_DATA), .RS_ARITHMETIC_PRECOMPUTE(RS_ARITHMETIC_PRECOMPUTE), .RS_COMPARISON_PRECOMPUTE(RS_COMPARISON_PRECOMPUTE), .RS_PC_PRECOMPUTE(RS_PC_PRECOMPUTE), .RS_OCCUPANCY_DELTA_SELECT(RS_OCCUPANCY_DELTA_SELECT), .RS_QUALIFIED_OPERAND_WRITE(RS_QUALIFIED_OPERAND_WRITE), .RS_INVALID_PAYLOAD_PRELOAD(RS_INVALID_PAYLOAD_PRELOAD), .RS_MDU_CLASS_PRESELECT(RS_MDU_CLASS_PRESELECT), .ALU_PRED_TARGET_CLASS_COMPARE(ALU_PRED_TARGET_CLASS_COMPARE), .DIRECT_DISPATCH_CURRENT_CREDITS(DIRECT_DISPATCH_CURRENT_CREDITS), .DIRECT_DISPATCH_RELEASE_CREDITS(DIRECT_DISPATCH_RELEASE_CREDITS), .LSQ_RESPONSE_QUERY_PREDECODE(1), .STORE_ALLOC_EARLY_ADDRESS(STORE_ALLOC_EARLY_ADDRESS), .LSQ_ROB_QUERY_PREDECODE(1), .STORE_ALLOC_IMM12(1), .RS_PHYSICAL_WAKEUP(1), .DISPATCH_PIPELINE(DISPATCH_PIPELINE), .DISPATCH_ELASTIC(DISPATCH_ELASTIC), .DISPATCH_FULL_REPLACE(DISPATCH_FULL_REPLACE), .ISSUE_PIPELINE(ISSUE_PIPELINE), .LOCAL_EXEC_RECOVERY(1), .BE_WIDTH(BE_WIDTH), .PHYS_REGS(PHYS_REGS), .ROB_ENTRIES(ROB_ENTRIES), .RS_ENTRIES(RS_ENTRIES), .LSQ_ENTRIES(LSQ_ENTRIES), .LSQ_STORE_ADMISSION_BYPASS(LSQ_STORE_ADMISSION_BYPASS), .EARLY_LOAD_ADDRESS(EARLY_LOAD_ADDRESS), .LOAD_COMPLETION_BYPASS(LOAD_COMPLETION_BYPASS), .LSQ_SAVED_REPORT_PRIORITY(LSQ_SAVED_REPORT_PRIORITY), .LSQ_HEAD_LOAD_IDENTITY_QUERY(LSQ_HEAD_LOAD_IDENTITY_QUERY), .LSQ_HELD_LOAD_IDENTITY_QUERY(LSQ_HELD_LOAD_IDENTITY_QUERY), .LSQ_REPORT_RECOVERY_PREQUALIFY(LSQ_REPORT_RECOVERY_PREQUALIFY), .LSQ_REPORT_RECOVERY_CIRCULAR_COMPARE(LSQ_REPORT_RECOVERY_CIRCULAR_COMPARE), .LSQ_HEAD_LOAD_PACKET_PRESELECT(LSQ_HEAD_LOAD_PACKET_PRESELECT), .LSQ_SAVED_IDENTITY_WORD_MASK(LSQ_SAVED_IDENTITY_WORD_MASK), .LSQ_SAVED_IDENTITY_BALANCED_MERGE(LSQ_SAVED_IDENTITY_BALANCED_MERGE), .LOAD_WAKE_BYPASS(LOAD_WAKE_BYPASS), .ALLOC_LOAD_SELECTION_BYPASS(ALLOC_LOAD_SELECTION_BYPASS), .LSQ_ALLOC_LOAD_REQUEST_BYPASS(LSQ_ALLOC_LOAD_REQUEST_BYPASS), .LSQ_SAVED_REQUEST_QUERY(LSQ_SAVED_REQUEST_QUERY), .LSQ_SAVED_CANDIDATE_STATE_QUERY(LSQ_SAVED_CANDIDATE_STATE_QUERY), .LSQ_PHASED_DATA_OWNER(LSQ_PHASED_DATA_OWNER), .LSQ_PHASED_DIRECT_WRITE_EVENTS(LSQ_PHASED_DIRECT_WRITE_EVENTS), .LSQ_DISTRIBUTED_LOAD_FORMAT(LSQ_DISTRIBUTED_LOAD_FORMAT), .LSQ_PHASED_ALLOC_EXCLUSIVE(LSQ_PHASED_ALLOC_EXCLUSIVE), .LSQ_QUALIFIED_ADDRESS_WRITE(LSQ_QUALIFIED_ADDRESS_WRITE), .LSQ_QUALIFIED_METADATA_WRITE(LSQ_QUALIFIED_METADATA_WRITE), .LSQ_INVALID_PAYLOAD_PRELOAD(LSQ_INVALID_PAYLOAD_PRELOAD), .LSQ_REPORT_RANGE_PREDECODE(LSQ_REPORT_RANGE_PREDECODE), .LSQ_REPORT_RANGE_CARRY_SELECT(LSQ_REPORT_RANGE_CARRY_SELECT), .LSQ_REPORT_PREFIX_IDENTITY_QUERY(LSQ_REPORT_PREFIX_IDENTITY_QUERY),.LSQ_REPORT_PACKET_PREFIX_SELECT(LSQ_REPORT_PACKET_PREFIX_SELECT),.COMPLETION_LOAD_PACKET_FOLD(COMPLETION_LOAD_PACKET_FOLD), .LSQ_REPORT_LIVE_MATCH_PREQUERY(LSQ_REPORT_LIVE_MATCH_PREQUERY), .LSQ_ALLOC_SLOT_PRESELECT(LSQ_ALLOC_SLOT_PRESELECT), .LSQ_ALLOC_PAYLOAD_PRESELECT(LSQ_ALLOC_PAYLOAD_PRESELECT), .LSQ_ALLOC_FIRE_DISTRIBUTE(LSQ_ALLOC_FIRE_DISTRIBUTE), .LSQ_RESPONSE_SOURCE_QUERY(LSQ_RESPONSE_SOURCE_QUERY), .LSQ_RESPONSE_WORD_PRESELECT(LSQ_RESPONSE_WORD_PRESELECT), .LSQ_RECLAIM_WIDTH(LSQ_RECLAIM_WIDTH), .LSQ_SECOND_REPORT_RECLAIM(LSQ_SECOND_REPORT_RECLAIM), .LSQ_EMPTY_SELECTION_BYPASS(LSQ_EMPTY_SELECTION_BYPASS), .LSQ_COMMITTED_STORE_BYPASS(LSQ_COMMITTED_STORE_BYPASS), .LSQ_PICK_LOCAL_VALIDITY(LSQ_PICK_LOCAL_VALIDITY), .LSQ_FORWARD_ONEHOT(LSQ_FORWARD_ONEHOT), .LSQ_FORWARD_PARALLEL_CLASS(LSQ_FORWARD_PARALLEL_CLASS), .LSQ_FORWARD_OFFSET_PREDECODE(LSQ_FORWARD_OFFSET_PREDECODE), .LSQ_PICK_ONEHOT(LSQ_PICK_ONEHOT), .EARLY_FRONT_REDIRECT(EARLY_FRONT_REDIRECT), .BRANCH_CAPTURE_REDIRECT_READY(BRANCH_CAPTURE_REDIRECT_READY), .BRANCH_CAPTURE_PHASE_VALID(BRANCH_CAPTURE_PHASE_VALID), .BRANCH_CAPTURE_RESULT_OWNER(BRANCH_CAPTURE_RESULT_OWNER), .RECOVERY_DIRECT_APPLY(RECOVERY_DIRECT_APPLY), .ROB_RECOVERY_PENDING_OWNER(ROB_RECOVERY_PENDING_OWNER), .ROB_RECOVERY_WINDOW_OWNER(ROB_RECOVERY_WINDOW_OWNER), .RECOVERY_ROB_CREDIT(RECOVERY_ROB_CREDIT), .RECOVERY_PREVIEW_OLDER_ISSUE(RECOVERY_PREVIEW_OLDER_ISSUE), .RECOVERY_APPLY_OLDER_ISSUE(RECOVERY_APPLY_OLDER_ISSUE), .RS_ROW_RECOVERY_QUALIFICATION(RS_ROW_RECOVERY_QUALIFICATION), .RS_ROW_LIVE_MEMBERSHIP(RS_ROW_LIVE_MEMBERSHIP), .RS_PREDECODE_ISSUE_CANCEL(RS_PREDECODE_ISSUE_CANCEL), .EARLY_STORE_ADDRESS(EARLY_STORE_ADDRESS), .STORE_ALLOC_EARLY_DATA(STORE_ALLOC_EARLY_DATA), .FAST_STORE_COMPLETE(FAST_STORE_COMPLETE), .FAST_STORE_IDENTITY_PRESELECT(FAST_STORE_IDENTITY_PRESELECT), .ROB_STORE_PREFIX_ADMISSION(ROB_STORE_PREFIX_ADMISSION), .ROB_RECOVERY_ROW_LIVE_QUALIFY(ROB_RECOVERY_ROW_LIVE_QUALIFY), .ROB_OCCUPANCY_DISTRIBUTE(ROB_OCCUPANCY_DISTRIBUTE), .LSQ_STORE_ACK_SOURCE_QUERY(LSQ_STORE_ACK_SOURCE_QUERY), .LSQ_HEAD_STORE_ACK_BYPASS(LSQ_HEAD_STORE_ACK_BYPASS), .FAST_STORE_ADDRESS_PREDECODE(FAST_STORE_ADDRESS_PREDECODE), .FAST_STORE_SAVED_OPERANDS(FAST_STORE_SAVED_OPERANDS), .FAST_STORE_WB_DATA(FAST_STORE_WB_DATA), .FAST_STORE_CLASS_COMPARE(FAST_STORE_CLASS_COMPARE), .FAST_STORE_BATCH(FAST_STORE_BATCH), .RS_ELASTIC_SKIP_CAPACITY(RS_ELASTIC_SKIP_CAPACITY), .RS_ISSUE_METADATA(RS_ISSUE_METADATA), .RS_WAKE_MUX_IMPL(RS_WAKE_MUX_IMPL), .RS_ALLOC_STATIC_WRITE(RS_ALLOC_STATIC_WRITE), .RS_AGE_WIDTH(RS_AGE_WIDTH), .PRF_READ_MUX_IMPL(PRF_READ_MUX_IMPL), .PRF_VALUE_SRAM(PRF_VALUE_SRAM), .PRF_SRAM_PORT_FORWARD(PRF_SRAM_PORT_FORWARD), .PRF_SRAM_RAW_WRITE(PRF_SRAM_RAW_WRITE), .RAT_READ_BYPASS(RAT_READ_BYPASS), .RENAME_REGISTERED_FREE_POOL(RENAME_REGISTERED_FREE_POOL), .RENAME_RETAIN_FREE_POOL(RENAME_RETAIN_FREE_POOL), .ASAP7_FANOUT_BUFFERS(ASAP7_FANOUT_BUFFERS), .ROB_CONTROL_REGISTER_BANKS(ROB_CONTROL_REGISTER_BANKS), .ROB_COMMIT_BANKED_READ(ROB_COMMIT_BANKED_READ), .ROB_ALLOC_BANKED_WRITE(ROB_ALLOC_BANKED_WRITE), .ROB_UNIQUE_RECLAIM_COUNT(ROB_UNIQUE_RECLAIM_COUNT), .ROB_MMIO_PREDECODE(ROB_MMIO_PREDECODE), .LIGHT_RETIRE_PAYLOAD(LIGHT_RETIRE_PAYLOAD), .ROB_LEGACY_HALT_PAYLOAD(LEGACY_SENTINEL_HALT), .ROB_RETURN_VALUE_ENABLE(RETURN_VALUE_ENABLE), .COMPACT_PRED_TARGET(COMPACT_TARGET_ACTIVE), .PREDICTOR_META(PREDICTOR_DIRECT_BRANCH_TARGET == 2), .INT_ISSUE_WIDTH(INT_ISSUE_WIDTH), .CDB_WIDTH(CDB_WIDTH), .MUL_IMPL(MUL_IMPL), .MDU_DIVZERO_REMAINDER_REUSE(MDU_DIVZERO_REMAINDER_REUSE), .MDU_PREFIX_SIGN_CORRECTION(MDU_PREFIX_SIGN_CORRECTION), .MDU_OWNED_STEP(MDU_OWNED_STEP), .MDU_QUALIFIED_ISSUE_CLASS(MDU_QUALIFIED_ISSUE_CLASS), .SHIFT_IMPL(SHIFT_IMPL), .SHIFT_SHARED_BARREL(SHIFT_SHARED_BARREL), .PHYS_TAG_IMPL(PHYS_TAG_IMPL), .CHECKPOINT_IMPL(CHECKPOINT_IMPL), .RAT_RECOVERY_IMPL(RAT_RECOVERY_IMPL), .RAT_SUFFIX_BRANCH_MAPPING(RAT_SUFFIX_BRANCH_MAPPING), .STORE_BUFFERED_RETIRE(STORE_BUFFERED_RETIRE), .COMPLETION_SOURCE_STATE_QUERY(COMPLETION_SOURCE_STATE_QUERY), .COMPLETION_BYPASS(COMPLETION_BYPASS), .COMPLETION_DEPTH(COMPLETION_DEPTH), .TAG_WIDTH(ROB_TAG_WIDTH)) backend (
+    rv32_backend_joint #(
+`define RV32_BACKEND_OPTION(option, default_value) .option(option),
+`include "rtl/rv32_backend_options.vh"
+`undef RV32_BACKEND_OPTION
+        .LSQ_RESPONSE_QUERY_PREDECODE(1),
+        .STORE_ALLOC_EARLY_ADDRESS(STORE_ALLOC_EARLY_ADDRESS), .LSQ_ROB_QUERY_PREDECODE(1),
+        .STORE_ALLOC_IMM12(1), .RS_PHYSICAL_WAKEUP(1), .DISPATCH_PIPELINE(DISPATCH_PIPELINE),
+        .ISSUE_PIPELINE(ISSUE_PIPELINE), .LOCAL_EXEC_RECOVERY(1), .BE_WIDTH(BE_WIDTH),
+        .PHYS_REGS(PHYS_REGS), .ROB_ENTRIES(ROB_ENTRIES), .RS_ENTRIES(RS_ENTRIES),
+        .LSQ_ENTRIES(LSQ_ENTRIES),
+        .ROB_LEGACY_HALT_PAYLOAD(LEGACY_SENTINEL_HALT),
+        .ROB_RETURN_VALUE_ENABLE(RETURN_VALUE_ENABLE), .COMPACT_PRED_TARGET(COMPACT_TARGET_ACTIVE),
+        .PREDICTOR_META(PREDICTOR_DIRECT_BRANCH_TARGET == 2), .INT_ISSUE_WIDTH(INT_ISSUE_WIDTH),
+        .CDB_WIDTH(CDB_WIDTH),
+        .TAG_WIDTH(ROB_TAG_WIDTH)
+    ) backend (
         .clk_i(clk), .reset_i(reset), .flush_i(1'b0), .trace_valid_i(trace_valid),
         .trace_ready_o(trace_ready), .trace_pc_i(trace_pc), .trace_inst_i(trace_inst),
         .trace_op_i(backend_op), .trace_imm_i(dec_imm), .trace_rd_i(dec_rd), .trace_rs1_i(backend_rs1),
@@ -1618,7 +1459,7 @@ end
 
     initial if((LSQ_INVALID_PAYLOAD_PRELOAD!=0 && LSQ_INVALID_PAYLOAD_PRELOAD!=1) ||
         (LSQ_INVALID_PAYLOAD_PRELOAD!=0 &&
-          (DISPATCH_PIPELINE==0 || DISPATCH_ELASTIC==0 || LSQ_ALLOC_SLOT_PRESELECT==0 ||
+          (DISPATCH_PIPELINE==0 || LSQ_ALLOC_SLOT_PRESELECT==0 ||
            LSQ_ALLOC_PAYLOAD_PRESELECT==0 || LSQ_PHASED_DATA_OWNER==0 ||
            LSQ_PHASED_DIRECT_WRITE_EVENTS==0 || LSQ_PHASED_ALLOC_EXCLUSIVE==0 ||
            LSQ_QUALIFIED_ADDRESS_WRITE==0 || DIRECT_DISPATCH_RELEASE_CREDITS!=0 ||
@@ -1648,11 +1489,10 @@ end
          (LSQ_ENTRIES&(LSQ_ENTRIES-1))!=0)))
         $fatal(1,"Report packet prefix requires original shared saved/held query and complete power-of-two slots");
     initial if((COMPLETION_LOAD_PACKET_FOLD!=0 && COMPLETION_LOAD_PACKET_FOLD!=1) ||
-        (COMPLETION_LOAD_PACKET_FOLD!=0 && (COMPLETION_BYPASS!=2 ||
-         LSQ_HEAD_LOAD_PACKET_PRESELECT==0 || LSQ_HEAD_LOAD_IDENTITY_QUERY==0 ||
+        (COMPLETION_LOAD_PACKET_FOLD!=0 && (LSQ_HEAD_LOAD_PACKET_PRESELECT==0 || LSQ_HEAD_LOAD_IDENTITY_QUERY==0 ||
          LSQ_SAVED_REPORT_PRIORITY==0 || LOAD_COMPLETION_BYPASS!=2 ||
          LSQ_HEAD_STORE_ACK_BYPASS==0 || LSQ_STORE_ACK_SOURCE_QUERY==0)))
-        $fatal(1,"Load candidate fold requires original complete head/saved packets and direct CDB mode2");
+        $fatal(1,"Load candidate fold requires original complete head/saved packets");
     initial if(LSQ_RESPONSE_WORD_PRESELECT!=0 && LSQ_RESPONSE_WORD_PRESELECT!=1)
         $fatal(1,"LSQ word response preselection must be0 or1");
     initial if((ICACHE_CONTROL_REGION_PREQUERY!=0 && ICACHE_CONTROL_REGION_PREQUERY!=1) ||

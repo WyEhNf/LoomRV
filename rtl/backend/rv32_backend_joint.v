@@ -6,150 +6,26 @@
 // Rename, PRF, RS, ALU/MDU, completion, ROB and LSQ remain independent blocks
 // connected by their frozen valid/ready/tag contracts.
 module rv32_backend_joint #(
-    parameter integer MDU_DIVZERO_REMAINDER_REUSE = 0,
-    parameter integer MDU_PREFIX_SIGN_CORRECTION = 0,
-    parameter integer MDU_OWNED_STEP = 0,
-    parameter integer MDU_QUALIFIED_ISSUE_CLASS = 0,
+`define RV32_BACKEND_OPTION(option, default_value) parameter integer option = default_value,
+`include "rtl/rv32_backend_options.vh"
+`undef RV32_BACKEND_OPTION
     parameter integer ISSUE_PIPELINE = 0,
     // Execution registers need selective cancellation even when RS issues
     // directly. Default retains the standalone configuration relation.
     parameter integer LOCAL_EXEC_RECOVERY = (ISSUE_PIPELINE!=0),
     parameter integer DISPATCH_PIPELINE = 0,
-    // Direct dispatch has no reserved packet. Its registered queue counts
-    // already bound admission on this edge; an extra credit register only
-    // delays reuse after a release. The pipelined policy stays unchanged.
-    parameter integer DIRECT_DISPATCH_CURRENT_CREDITS = 0,
-    // Borrow only releases guaranteed by saved owners and real handshakes.
-    parameter integer DIRECT_DISPATCH_RELEASE_CREDITS = 0,
-    // Read the pre-bundle RAT/PRF before admission so a qualified ready load
-    // needs only ROB/LSQ capacity. Earlier bundle writers still force RS use.
-    parameter integer DIRECT_LOAD_RS_CREDIT = 0,
-    parameter integer LSQ_DIRECT_POP_CREDIT = 0,
-    parameter integer TAG_SINGLE_GENERATION_OWNER = 0,
-    parameter integer ROB_COMPLETION_COMMIT_BYPASS = 0,
-    parameter integer ROB_STORE_RETIRE_ADMISSION_BYPASS = 0,
-    parameter integer RS_ALLOC_EMPTY_BYPASS = 0,
-    parameter integer RS_FRESH_DEFAULT_LANE_DATA = 0,
-    parameter integer RS_ARITHMETIC_PRECOMPUTE = 0,
-    parameter integer RS_COMPARISON_PRECOMPUTE = 0,
-    parameter integer RS_PC_PRECOMPUTE = 0,
-    parameter integer RS_OCCUPANCY_DELTA_SELECT = 0,
-    parameter integer RS_QUALIFIED_OPERAND_WRITE = 0,
-    parameter integer RS_INVALID_PAYLOAD_PRELOAD = 0,
-    parameter integer RS_MDU_CLASS_PRESELECT = 0,
-    parameter integer ALU_PRED_TARGET_CLASS_COMPARE = 0,
     parameter integer BE_WIDTH = `RV32IM_BE_WIDTH_DEFAULT,
     parameter integer PHYS_REGS = `RV32IM_PHYS_REGS_DEFAULT,
     parameter integer ROB_ENTRIES = `RV32IM_ROB_ENTRIES_DEFAULT,
     parameter integer RS_ENTRIES = 8,
     parameter integer LSQ_ENTRIES = 8,
-    parameter integer LSQ_STORE_ADMISSION_BYPASS = 0,
-    // 0: ordinary AGU; 1: allocate ready address and retain AGU;
-    // 2 or above: skip redundant RS/AGU work only for a qualified ready load.
-    parameter integer EARLY_LOAD_ADDRESS = 0,
-    parameter integer LOAD_COMPLETION_BYPASS = 0,
-    parameter integer LSQ_SAVED_REPORT_PRIORITY = 0,
-    parameter integer LSQ_HEAD_LOAD_IDENTITY_QUERY = 0,
-    parameter integer LSQ_HELD_LOAD_IDENTITY_QUERY = 0,
-    parameter integer LSQ_REPORT_RECOVERY_PREQUALIFY = 0,
-    parameter integer LSQ_REPORT_RECOVERY_CIRCULAR_COMPARE = 0,
-    parameter integer LSQ_HEAD_LOAD_PACKET_PRESELECT = 0,
-    parameter integer LSQ_SAVED_IDENTITY_WORD_MASK = 0,
-    parameter integer LSQ_SAVED_IDENTITY_BALANCED_MERGE = 0,
-    parameter integer LOAD_WAKE_BYPASS = 0,
-    parameter integer ALLOC_LOAD_SELECTION_BYPASS = 0,
-    parameter integer LSQ_ALLOC_LOAD_REQUEST_BYPASS = 0,
-    parameter integer LSQ_SAVED_REQUEST_QUERY = 0,
-    parameter integer LSQ_SAVED_CANDIDATE_STATE_QUERY = 0,
-    parameter integer LSQ_PHASED_DATA_OWNER = 0,
-    parameter integer LSQ_PHASED_DIRECT_WRITE_EVENTS = 0,
-    parameter integer LSQ_DISTRIBUTED_LOAD_FORMAT = 0,
-    parameter integer LSQ_PHASED_ALLOC_EXCLUSIVE = 0,
-    parameter integer LSQ_QUALIFIED_ADDRESS_WRITE = 0,
-    parameter integer LSQ_QUALIFIED_METADATA_WRITE = 0,
-    parameter integer LSQ_INVALID_PAYLOAD_PRELOAD = 0,
-    parameter integer LSQ_REPORT_RANGE_PREDECODE = 0,
-    parameter integer LSQ_REPORT_RANGE_CARRY_SELECT = 0,
-    parameter integer LSQ_REPORT_PREFIX_IDENTITY_QUERY = 0,
-    parameter integer LSQ_REPORT_PACKET_PREFIX_SELECT = 0,
-    parameter integer COMPLETION_LOAD_PACKET_FOLD = 0,
-    parameter integer LSQ_REPORT_LIVE_MATCH_PREQUERY = 0,
-    parameter integer LSQ_ALLOC_SLOT_PRESELECT = 0,
-    parameter integer LSQ_ALLOC_PAYLOAD_PRESELECT = 0,
-    parameter integer LSQ_ALLOC_FIRE_DISTRIBUTE = 0,
-    parameter integer LSQ_RESPONSE_SOURCE_QUERY = 0,
-    parameter integer LSQ_RESPONSE_WORD_PRESELECT = 0,
-    parameter integer LSQ_RECLAIM_WIDTH = 1,
-    parameter integer LSQ_SECOND_REPORT_RECLAIM = 0,
-    parameter integer LSQ_EMPTY_SELECTION_BYPASS = 0,
-    parameter integer LSQ_COMMITTED_STORE_BYPASS = 0,
-    parameter integer LSQ_PICK_LOCAL_VALIDITY = 0,
-    parameter integer LSQ_FORWARD_ONEHOT = 0,
-    parameter integer LSQ_FORWARD_PARALLEL_CLASS = 0,
-    parameter integer LSQ_FORWARD_OFFSET_PREDECODE = 0,
-    parameter integer LSQ_PICK_ONEHOT = 0,
-    parameter integer EARLY_FRONT_REDIRECT = 0,
-    // Capture knows valid+redirect+!pending. Use the exact corresponding
-    // redirect-ready priority, independently of ordinary completion ready.
-    parameter integer BRANCH_CAPTURE_REDIRECT_READY = 0,
-    parameter integer BRANCH_CAPTURE_PHASE_VALID = 0,
-    parameter integer BRANCH_CAPTURE_RESULT_OWNER = 0,
-    // The branch result remains captured. Apply its full qualified recovery
-    // on the next edge, using the original direct ROB recovery implementation.
-    parameter integer RECOVERY_DIRECT_APPLY = 0,
-    // Only this backend's captured branch_pending may certify ROB recovery.
-    parameter integer ROB_RECOVERY_PENDING_OWNER = 0,
-    // A live private pending branch remains inside the original ROB window.
-    parameter integer ROB_RECOVERY_WINDOW_OWNER = 0,
-    // Only the fully qualified direct apply can advertise its post-edge ROB
-    // capacity. Ordinary allocation credits keep their original conservative rule.
-    parameter integer RECOVERY_ROB_CREDIT = 0,
-    parameter integer RECOVERY_PREVIEW_OLDER_ISSUE = 0,
-    parameter integer RECOVERY_APPLY_OLDER_ISSUE = 0,
-    parameter integer RS_ROW_RECOVERY_QUALIFICATION = 0,
-    parameter integer RS_ROW_LIVE_MEMBERSHIP = 0,
-    parameter integer RS_PREDECODE_ISSUE_CANCEL = 0,
-    parameter integer DISPATCH_ELASTIC = 0,
-    parameter integer DISPATCH_FULL_REPLACE = 0,
-    parameter integer EARLY_STORE_ADDRESS = 0,
-    parameter integer RS_ISSUE_METADATA = 0,
-    parameter integer RS_WAKE_MUX_IMPL = 0,
-    parameter integer RS_AGE_WIDTH = 32,
-    parameter integer RS_ALLOC_STATIC_WRITE = 0,
-    parameter integer PRF_READ_MUX_IMPL = 0,
-    parameter integer PRF_VALUE_SRAM = 0,
-    parameter integer PRF_SRAM_PORT_FORWARD = 0,
-    parameter integer PRF_SRAM_RAW_WRITE = 0,
-    parameter integer RAT_READ_BYPASS = 0,
-    // 1: registered free-ID reservoir; 0: existing current-bitmap allocator.
-    parameter integer RENAME_REGISTERED_FREE_POOL = 1,
-    parameter integer RENAME_RETAIN_FREE_POOL = 0,
-    parameter integer ASAP7_FANOUT_BUFFERS = 0,
-    parameter integer ROB_CONTROL_REGISTER_BANKS = 0,
-    parameter integer ROB_COMMIT_BANKED_READ = 0,
-    parameter integer LIGHT_RETIRE_PAYLOAD = 0,
     parameter integer ROB_LEGACY_HALT_PAYLOAD = 1,
     parameter integer ROB_RETURN_VALUE_ENABLE = 1,
-    parameter integer ROB_MMIO_PREDECODE = 0,
-    parameter integer ROB_ALLOC_BANKED_WRITE = 0,
-    parameter integer ROB_UNIQUE_RECLAIM_COUNT = 0,
     parameter PREDICTOR_META = 0,
     parameter COMPACT_PRED_TARGET = 0,
     parameter integer INT_ISSUE_WIDTH = (BE_WIDTH < 2) ? BE_WIDTH : 2,
     parameter integer CDB_WIDTH = (BE_WIDTH < 2) ? BE_WIDTH : 2,
-    parameter integer MUL_IMPL = 0,
-    parameter integer SHIFT_IMPL = 0,
-    parameter integer SHIFT_SHARED_BARREL = 0,
     parameter integer RS_PHYSICAL_WAKEUP = 0,
-    parameter integer PHYS_TAG_IMPL = 0,
-    parameter integer CHECKPOINT_IMPL = 0,
-    parameter integer RAT_RECOVERY_IMPL = 0,
-    parameter integer RAT_SUFFIX_BRANCH_MAPPING = 0,
-    parameter integer STORE_BUFFERED_RETIRE = 1,
-    parameter integer COMPLETION_SOURCE_STATE_QUERY = 0,
-    parameter integer COMPLETION_BYPASS = 0,
-    parameter integer COMPLETION_DEPTH = (BE_WIDTH <= 1) ? 4 :
-                                         ((BE_WIDTH == 2) ? 8 : 16),
     parameter integer TAG_WIDTH = 1 + 2 +
         ((ROB_ENTRIES <= 1) ? 1 : $clog2(ROB_ENTRIES)) +
         `RV32IM_ROB_GENERATION_WIDTH,
@@ -161,22 +37,6 @@ module rv32_backend_joint #(
     // 0 removes the optional allocation-edge address, 1 uses the original
     // post-read adder, 2 selects parallel PRF address candidates when supported.
     parameter integer STORE_ALLOC_EARLY_ADDRESS = 1,
-    parameter integer STORE_ALLOC_EARLY_DATA = 0,
-    // One already-ready RAM store may complete from its actual LSQ allocation.
-    // The original RS/ALU path remains for other stores and unsupported profiles.
-    parameter integer FAST_STORE_COMPLETE = 0,
-    parameter integer FAST_STORE_IDENTITY_PRESELECT = 0,
-    parameter integer ROB_STORE_PREFIX_ADMISSION = 0,
-    parameter integer ROB_RECOVERY_ROW_LIVE_QUALIFY = 0,
-    parameter integer ROB_OCCUPANCY_DISTRIBUTE = 0,
-    parameter integer LSQ_STORE_ACK_SOURCE_QUERY = 0,
-    parameter integer LSQ_HEAD_STORE_ACK_BYPASS = 0,
-    parameter integer FAST_STORE_ADDRESS_PREDECODE = 0,
-    parameter integer FAST_STORE_SAVED_OPERANDS = 0,
-    parameter integer FAST_STORE_WB_DATA = 0,
-    parameter integer FAST_STORE_CLASS_COMPARE = 0,
-    parameter integer FAST_STORE_BATCH = 0,
-    parameter integer RS_ELASTIC_SKIP_CAPACITY = 0,
     parameter integer LSQ_ROB_QUERY_PREDECODE = 0,
     parameter integer LSQ_RESPONSE_QUERY_PREDECODE = 0
 ) (
@@ -317,7 +177,6 @@ module rv32_backend_joint #(
     wire [BE_WIDTH-1:0] d_valid;
     wire dispatch_packet_ready,d_admit;
     wire [BE_WIDTH*TAG_WIDTH-1:0] d_tag;
-    wire [15:0] d_reserved_rs,d_reserved_lsq;
     wire [BE_WIDTH*DISPATCH_PAYLOAD_WIDTH-1:0] d_payload_in,d_payload_out;
     wire [BE_WIDTH*32-1:0] d_pc;
     wire [BE_WIDTH*`RV32IM_OP_WIDTH-1:0] d_op;
@@ -477,8 +336,7 @@ module rv32_backend_joint #(
     wire [BE_WIDTH-1:0] raw_rs_issue_recovery_qualified;
     // In direct completion modes every CDB packet is a view of a
     // still-valid held producer. That producer already broadcasts to RS.
-    localparam RS_DIRECT_WAKE=(RS_PHYSICAL_WAKEUP!=0) &&
-        ((COMPLETION_BYPASS==1) || (COMPLETION_BYPASS==2));
+    localparam RS_DIRECT_WAKE=(RS_PHYSICAL_WAKEUP!=0);
     localparam integer RS_BASE_WAKE_WIDTH=RS_DIRECT_WAKE?PRODUCERS:BE_WIDTH+PRODUCERS;
     localparam RS_LOAD_RETURN_WAKE=(LOAD_WAKE_BYPASS!=0) && RS_DIRECT_WAKE && (LOCAL_EXEC_RECOVERY!=0);
     localparam integer RS_WAKE_WIDTH=RS_BASE_WAKE_WIDTH+32'(RS_LOAD_RETURN_WAKE);
@@ -576,8 +434,6 @@ module rv32_backend_joint #(
     // branch.  Hold queued CDB work for one cycle so an older completion is
     // not popped without reaching the ROB.
     wire [BE_WIDTH-1:0] cdb_ready;
-    wire [COMPLETION_DEPTH-1:0] completion_entry_valid;
-    wire [COMPLETION_DEPTH*TAG_WIDTH-1:0] completion_entry_tag;
     wire [BE_WIDTH-1:0] rob_wb_valid, wake_wb_valid;
     wire unused_wake_wb_valid_bits = &{1'b0, wake_wb_valid};
 
@@ -877,11 +733,10 @@ module rv32_backend_joint #(
         assign shared_store_addr_tag = {TAG_WIDTH{1'b0}};
         assign shared_store_addr = 32'b0;
     end endgenerate
-    initial if((MDU_QUALIFIED_ISSUE_CLASS!=0 && MDU_QUALIFIED_ISSUE_CLASS!=1) ||
-        (MDU_QUALIFIED_ISSUE_CLASS!=0 && MUL_IMPL!=2))
+    initial if(MDU_QUALIFIED_ISSUE_CLASS!=0 && MDU_QUALIFIED_ISSUE_CLASS!=1)
         $fatal(1,"Qualified MDU issue class requires unified private packets");
     initial if((RS_INVALID_PAYLOAD_PRELOAD!=0 && RS_INVALID_PAYLOAD_PRELOAD!=1) ||
-        (RS_INVALID_PAYLOAD_PRELOAD!=0 && (DISPATCH_PIPELINE==0 || DISPATCH_ELASTIC==0 ||
+        (RS_INVALID_PAYLOAD_PRELOAD!=0 && (DISPATCH_PIPELINE==0 ||
          RS_ALLOC_STATIC_WRITE==0 || DIRECT_DISPATCH_RELEASE_CREDITS!=0 ||
          RS_QUALIFIED_OPERAND_WRITE!=0 || RS_ALLOC_EMPTY_BYPASS!=0 || BE_WIDTH>RS_ENTRIES)))
         $fatal(1,"RS preload requires atomic elastic static no-release allocation");
@@ -898,8 +753,7 @@ module rv32_backend_joint #(
         $fatal(1,"LSQ stored offset predecode must be 0 or 1");
     initial if(RS_OCCUPANCY_DELTA_SELECT!=0 && RS_OCCUPANCY_DELTA_SELECT!=1)
         $fatal(1,"RS count delta selection must be 0 or 1");
-    initial if((MDU_OWNED_STEP!=0 && MDU_OWNED_STEP!=1) ||
-        (MDU_OWNED_STEP!=0 && MUL_IMPL!=2))
+    initial if(MDU_OWNED_STEP!=0 && MDU_OWNED_STEP!=1)
         $fatal(1,"Owned step counter requires unified iterative MDU");
     initial if(LSQ_QUALIFIED_ADDRESS_WRITE!=0 && LSQ_QUALIFIED_ADDRESS_WRITE!=1)
         $fatal(1,"Qualified LSQ address write must be 0 or 1");
@@ -927,17 +781,17 @@ module rv32_backend_joint #(
             $fatal(1,"RENAME_REGISTERED_FREE_POOL must be 0/1");
         if ((DIRECT_LOAD_RS_CREDIT!=0 && DIRECT_LOAD_RS_CREDIT!=1) ||
             (DIRECT_LOAD_RS_CREDIT!=0 && (DIRECT_DISPATCH_CURRENT_CREDITS==0 ||
-             DISPATCH_PIPELINE!=0 || DISPATCH_ELASTIC!=0 || EARLY_LOAD_ADDRESS<2 ||
+             DISPATCH_PIPELINE!=0 || EARLY_LOAD_ADDRESS<2 ||
              EARLY_STORE_ADDRESS==0 || STORE_ALLOC_EARLY_ADDRESS==0))) begin
             $display("ERROR: load RS credits require current direct credits and allocation-edge load addresses");
             $finish(1);
         end
         if ((LSQ_DIRECT_POP_CREDIT!=0 && LSQ_DIRECT_POP_CREDIT!=1) ||
             (LSQ_DIRECT_POP_CREDIT!=0 && (DIRECT_DISPATCH_CURRENT_CREDITS==0 ||
-             DISPATCH_PIPELINE!=0 || DISPATCH_ELASTIC!=0 || DIRECT_DISPATCH_RELEASE_CREDITS!=0)))
+             DISPATCH_PIPELINE!=0 || DIRECT_DISPATCH_RELEASE_CREDITS!=0)))
             $fatal(1,"LSQ direct pop credit requires current direct dispatch without other release credits");
         if ((RS_ALLOC_EMPTY_BYPASS<0 || RS_ALLOC_EMPTY_BYPASS>2) ||
-            (RS_ALLOC_EMPTY_BYPASS!=0 && (DISPATCH_PIPELINE!=0 || DISPATCH_ELASTIC!=0 ||
+            (RS_ALLOC_EMPTY_BYPASS!=0 && (DISPATCH_PIPELINE!=0 ||
              ISSUE_PIPELINE!=0 || RS_ALLOC_STATIC_WRITE==0 || DIRECT_DISPATCH_RELEASE_CREDITS!=0)))
             $fatal(1,"Empty RS bypass requires direct static dispatch without release credits");
         if ((LSQ_ALLOC_LOAD_REQUEST_BYPASS!=0 && LSQ_ALLOC_LOAD_REQUEST_BYPASS!=1) ||
@@ -945,17 +799,12 @@ module rv32_backend_joint #(
             $fatal(1,"Allocation load request bypass requires allocation selection and address");
         if ((DIRECT_DISPATCH_RELEASE_CREDITS!=0 && DIRECT_DISPATCH_RELEASE_CREDITS!=1) ||
             (DIRECT_DISPATCH_RELEASE_CREDITS!=0 &&
-             (DIRECT_DISPATCH_CURRENT_CREDITS==0 || DISPATCH_PIPELINE!=0 || DISPATCH_ELASTIC!=0 || RS_ALLOC_STATIC_WRITE==0)))
+             (DIRECT_DISPATCH_CURRENT_CREDITS==0 || DISPATCH_PIPELINE!=0 || RS_ALLOC_STATIC_WRITE==0)))
             $fatal(1,"Release credits require current direct credits and static RS allocation");
         if ((DIRECT_DISPATCH_CURRENT_CREDITS!=0 && DIRECT_DISPATCH_CURRENT_CREDITS!=1) ||
-            (DIRECT_DISPATCH_CURRENT_CREDITS!=0 && (DISPATCH_PIPELINE!=0 || DISPATCH_ELASTIC!=0))) begin
-            $display("ERROR: current queue credits require direct nonelastic dispatch");
+            (DIRECT_DISPATCH_CURRENT_CREDITS!=0 && (DISPATCH_PIPELINE!=0))) begin
+            $display("ERROR: current queue credits require direct dispatch");
             $finish(1);
-        end
-        if ((DISPATCH_ELASTIC!=0 && DISPATCH_ELASTIC!=1) ||
-            (DISPATCH_ELASTIC!=0 && DISPATCH_PIPELINE==0)) begin
-            $display("ERROR: DISPATCH_ELASTIC must be 0 or 1; elastic mode requires DISPATCH_PIPELINE");
-            $finish;
         end
         if (RS_ISSUE_METADATA != 0 && RS_ISSUE_METADATA != 1) begin
             $display("ERROR: RS_ISSUE_METADATA must be 0 or 1");
@@ -1001,9 +850,8 @@ module rv32_backend_joint #(
     wire [PRODUCERS*3-1:0] producer_completion_states;
     wire [BE_WIDTH*PRODUCERS-1:0] completion_source_masks;
     wire [2:0] lsq_report_completion_state;
-    initial if((COMPLETION_SOURCE_STATE_QUERY<0 || COMPLETION_SOURCE_STATE_QUERY>2) ||
-               (COMPLETION_SOURCE_STATE_QUERY!=0 && COMPLETION_BYPASS!=2))
-        $fatal(1,"Completion source state query requires direct completion");
+    initial if(COMPLETION_SOURCE_STATE_QUERY<0 || COMPLETION_SOURCE_STATE_QUERY>2)
+        $fatal(1,"Completion source state query must be 0, 1, or 2");
     // Saved, head and optional held identities perform the full live/GEN
     // lookup independently; late report choice selects only a qualified bool.
     // Late head-return choice selects one bool, not a ROB address/tag packet.
@@ -1378,10 +1226,6 @@ module rv32_backend_joint #(
     integer recovery_rs_branch_slot;
     reg [ROB_SLOT_WIDTH-1:0] recovery_rs_age;
     reg [ROB_SLOT_WIDTH-1:0] recovery_rs_branch_age;
-    integer recovery_completion_index;
-    integer recovery_completion_rob_slot;
-    reg [ROB_SLOT_WIDTH-1:0] recovery_completion_age;
-    reg [ROB_SLOT_WIDTH-1:0] recovery_completion_branch_age;
     integer producer_recovery_index;
     integer producer_recovery_rob_slot;
     reg [ROB_SLOT_WIDTH-1:0] producer_recovery_age;
@@ -1396,7 +1240,6 @@ module rv32_backend_joint #(
     reg [CHECK_RAT_WIDTH-1:0] recovery_rat_state;
     reg [PHYS_REGS-1:0] recovery_free_bitmap;
     reg [FREE_COUNT_WIDTH-1:0] recovery_free_count;
-    reg [COMPLETION_DEPTH-1:0] completion_kill_mask;
     wire [BE_WIDTH-1:0] dispatch_valid = rename_valid;
     reg [BE_WIDTH*TAG_WIDTH-1:0] rs_src1_tag, rs_src2_tag;
     wire unused_rs_src1_tag_bits = &{1'b0, rs_src1_tag};
@@ -1489,18 +1332,8 @@ module rv32_backend_joint #(
             bounded_credit=CREDIT_WIDTH'((32'(remaining)>=BE_WIDTH)?BE_WIDTH:32'(remaining));
         end
     endfunction
-    function automatic [CREDIT_WIDTH-1:0] reserved_credit;
-        input [15:0] available,reserved;
-        input [CREDIT_WIDTH-1:0] newly_reserved;
-        reg [15:0] unreserved;
-        begin
-            unreserved=(available>=reserved)?available-reserved:16'b0;
-            reserved_credit=bounded_credit(unreserved,newly_reserved);
-        end
-    endfunction
     localparam CURRENT_DISPATCH_CREDITS_ACTIVE =
-        (DIRECT_DISPATCH_CURRENT_CREDITS!=0) && (DISPATCH_PIPELINE==0) &&
-        (DISPATCH_ELASTIC==0);
+        (DIRECT_DISPATCH_CURRENT_CREDITS!=0) && (DISPATCH_PIPELINE==0);
     localparam DIRECT_LOAD_RS_CREDIT_ACTIVE=(DIRECT_LOAD_RS_CREDIT!=0) &&
         CURRENT_DISPATCH_CREDITS_ACTIVE && (EARLY_LOAD_ADDRESS>=2) &&
         (EARLY_STORE_ADDRESS!=0) && (STORE_ALLOC_EARLY_ADDRESS!=0);
@@ -1571,8 +1404,8 @@ module rv32_backend_joint #(
             if(RECOVERY_ROB_CREDIT!=0 && RECOVERY_DIRECT_ACTIVE!=0 && recovery_domains[7])
                 rob_credit<=recovery_rob_credit;
             else rob_credit<=bounded_credit(rob_free_count,used_rob_credit);
-            rs_credit<=reserved_credit(rs_free_count,d_reserved_rs,used_rs_credit);
-            lsq_credit<=reserved_credit(lsq_free_count,d_reserved_lsq,used_lsq_credit);
+            rs_credit<=bounded_credit(rs_free_count,used_rs_credit);
+            lsq_credit<=bounded_credit(lsq_free_count,used_lsq_credit);
         end
     end
     wire [BE_WIDTH-1:0] completion_valid_r, completion_done_r, completion_error_r;
@@ -1603,7 +1436,7 @@ module rv32_backend_joint #(
             // precise error alongside its value rather than reading the old
             // flag. Full-tag qualification protects recycled ROB slots.
             assign completion_live_load_error[io_lane] =
-                (COMPLETION_BYPASS == 2) && cdb_is_load[io_lane] &&
+                cdb_is_load[io_lane] &&
                 lsq_load_complete_valid && lsq_load_complete_error &&
                 (cdb_tag[io_lane*TAG_WIDTH +: TAG_WIDTH] == lsq_load_complete_tag);
             // The public trace interface retains its legacy line-sized field,
@@ -1784,8 +1617,8 @@ module rv32_backend_joint #(
                 ready_phys_used = ready_phys_used + 1;
             if (!halted_o && !flush_i && !branch_busy_domains[0] && dispatch_packet_ready &&
                 (ready_rob_used <= admission_rob_credit) &&
-                ((DISPATCH_ELASTIC!=0) || (ready_rs_used <= admission_rs_credit)) &&
-                ((DISPATCH_ELASTIC!=0) || (ready_lsq_used <= admission_lsq_credit)) &&
+                ((DISPATCH_PIPELINE!=0) || (ready_rs_used <= admission_rs_credit)) &&
+                ((DISPATCH_PIPELINE!=0) || (ready_lsq_used <= admission_lsq_credit)) &&
                 (ready_phys_used <= phys_credit))
                 trace_ready_r[ready_lane] = 1'b1;
         end
@@ -1825,7 +1658,7 @@ module rv32_backend_joint #(
                 d_src1_phys[dispatch_lane*PAW +: PAW],
                 d_src2_phys[dispatch_lane*PAW +: PAW]}=d_payload_out[dispatch_lane*DISPATCH_PAYLOAD_WIDTH +: DISPATCH_PAYLOAD_WIDTH];
         end
-        if(DISPATCH_PIPELINE!=0 && DISPATCH_ELASTIC!=0) begin:g_elastic_dispatch
+        if(DISPATCH_PIPELINE!=0) begin:g_elastic_dispatch
             rv32_elastic_dispatch_packet #(.FULL_REPLACE(DISPATCH_FULL_REPLACE),.LANES(BE_WIDTH),.PAYLOAD_WIDTH(DISPATCH_PAYLOAD_WIDTH),
                 .TAG_WIDTH(TAG_WIDTH),.ROB_ENTRIES(ROB_ENTRIES)) packet (
                 .clk_i(clk_i),.reset_i(reset_i),.flush_i(flush_i),.hold_i(branch_busy_domains[3]),
@@ -1837,27 +1670,11 @@ module rv32_backend_joint #(
                 .valid_i(dispatch_valid & rob_alloc_fire),.tag_i(rob_alloc_tag),.data_i(d_payload_in),
                 .ready_o(dispatch_packet_ready),.valid_o(d_valid),.tag_o(d_tag),.data_o(d_payload_out),
                 .replace_credit_i(d_replace_credit),.consume_i(d_admit));
-            assign d_reserved_rs=0;assign d_reserved_lsq=0;
-        end else if(DISPATCH_PIPELINE!=0) begin:g_reserved_dispatch
-            assign dispatch_packet_ready=1'b1;
-            rv32_reserved_dispatch_packet #(.LANES(BE_WIDTH),.PAYLOAD_WIDTH(DISPATCH_PAYLOAD_WIDTH),
-                .TAG_WIDTH(TAG_WIDTH),.ROB_ENTRIES(ROB_ENTRIES)) packet (
-                .clk_i(clk_i),.reset_i(reset_i),.flush_i(flush_i),.hold_i(branch_busy_domains[3]),
-                .recovery_i(recovery_domains[7]),
-                .recovery_head_i(recovery_head_views[0 +: ROB_SLOT_WIDTH]),
-                .recovery_tag_i(recovery_tag_views[0 +: TAG_WIDTH]),
-                .recovery_occupancy_i({{(16-ROB_COUNT_WIDTH){1'b0}},recovery_descriptor_occupancy}),
-                .rob_valid_i(rob_entry_valid),.rob_generation_i(rob_entry_generation),
-                .valid_i(dispatch_valid & rob_alloc_fire),.tag_i(rob_alloc_tag),.data_i(d_payload_in),
-                .saved_is_memory_i(d_is_load | d_is_store),
-                .valid_o(d_valid),.tag_o(d_tag),.data_o(d_payload_out),
-                .reserved_rs_o(d_reserved_rs),.reserved_lsq_o(d_reserved_lsq));
         end else begin:g_direct_dispatch
             assign dispatch_packet_ready=1'b1;
             assign d_valid=dispatch_valid;
             assign d_tag=rob_alloc_tag;
             assign d_payload_out=d_payload_in;
-            assign d_reserved_rs=0;assign d_reserved_lsq=0;
         end
     endgenerate
     // The same predicate that writes an authoritative LSQ address
@@ -1876,7 +1693,7 @@ module rv32_backend_joint #(
     localparam PARALLEL_STORE_ADDRESS=(STORE_ALLOC_EARLY_ADDRESS==2) &&
         (STORE_ALLOC_IMM12!=0) && (PRF_READ_MUX_IMPL!=0);
     localparam FAST_STORE_COMPLETE_ACTIVE=(FAST_STORE_COMPLETE!=0) &&
-        (DISPATCH_PIPELINE!=0) && (DISPATCH_ELASTIC!=0) &&
+        (DISPATCH_PIPELINE!=0) &&
         (STORE_ALLOC_EARLY_ADDRESS!=0) && (EARLY_STORE_ADDRESS!=0) &&
         (STORE_ALLOC_EARLY_DATA!=0) && (ROB_ALLOC_BANKED_WRITE!=0) &&
         (ROB_ENTRIES>=BE_WIDTH) && (LIGHT_RETIRE_PAYLOAD!=0) &&
@@ -1980,11 +1797,11 @@ module rv32_backend_joint #(
     wire [BE_WIDTH-1:0] d_rs_need=d_valid & ~(load_without_agu | store_without_agu);
     wire [BE_WIDTH-1:0] d_lsq_need=d_valid & (d_is_load | d_is_store);
     localparam LSQ_ALLOC_SLOT_PRESELECT_ACTIVE=(LSQ_ALLOC_SLOT_PRESELECT!=0) &&
-        (DISPATCH_PIPELINE!=0) && (DISPATCH_ELASTIC!=0);
+        (DISPATCH_PIPELINE!=0);
     localparam LSQ_ALLOC_PAYLOAD_PRESELECT_ACTIVE=(LSQ_ALLOC_PAYLOAD_PRESELECT!=0) &&
         LSQ_ALLOC_SLOT_PRESELECT_ACTIVE;
     localparam RS_ELASTIC_SKIP_CAPACITY_ACTIVE=(RS_ELASTIC_SKIP_CAPACITY!=0) &&
-        (DISPATCH_PIPELINE!=0) && (DISPATCH_ELASTIC!=0);
+        (DISPATCH_PIPELINE!=0);
     // Default mode lets one store skip RS. Its two capacity cases
     // precede late qualification; batch mode prepares every threshold below.
     wire [BE_WIDTH-1:0] d_rs_base_need=d_valid & ~load_without_agu;
@@ -2061,7 +1878,7 @@ module rv32_backend_joint #(
         (FAST_STORE_SAVED_ACTIVE!=0) ?
         (d_rs_room_ordinary || ((|store_without_agu) && d_rs_room_with_fast)) :
         (16'(d_rs_demand)<=rs_free_count);
-    assign d_admit=(DISPATCH_ELASTIC==0) ||
+    assign d_admit=(DISPATCH_PIPELINE==0) ||
         (!reset_i && !flush_i && !branch_busy_domains[3] &&
          d_rs_capacity_ok && (16'(d_lsq_demand)<=lsq_free_count));
     assign rs_alloc_valid=d_rs_need & {BE_WIDTH{d_admit}};
@@ -2343,31 +2160,6 @@ module rv32_backend_joint #(
         rs_flush_kill_mask = flush_i ? {RS_ENTRIES{1'b1}} : recovery_descriptor_rs_kill;
     end
 
-    // Completions may be queued out of program order.  Recovery invalidates
-    // only entries younger than the resolving branch so retained work still
-    // reaches the ROB while reclaimed physical registers cannot be poisoned
-    // by wrong-path writeback.
-    always @* begin
-        recovery_completion_index = 0;
-        completion_kill_mask = {COMPLETION_DEPTH{1'b0}};
-        recovery_completion_rob_slot = 0;
-        recovery_completion_age = 0;
-        recovery_completion_branch_age = recovery_tag_views[3*TAG_WIDTH+3 +: ROB_SLOT_WIDTH] - recovery_head_views[2*ROB_SLOT_WIDTH +: ROB_SLOT_WIDTH];
-        if (recovery_domains[3]) begin
-            for (recovery_completion_index = 0; recovery_completion_index < COMPLETION_DEPTH;
-                 recovery_completion_index = recovery_completion_index + 1) begin
-                recovery_completion_rob_slot =
-                    32'(completion_entry_tag[(recovery_completion_index*TAG_WIDTH) + 3 +: ROB_SLOT_WIDTH]);
-                recovery_completion_age = ROB_SLOT_WIDTH'(recovery_completion_rob_slot - 32'(recovery_head_views[2*ROB_SLOT_WIDTH +: ROB_SLOT_WIDTH]));
-                if (completion_entry_valid[recovery_completion_index] &&
-                    (!completion_entry_tag[recovery_completion_index*TAG_WIDTH] ||
-                     (recovery_completion_age > recovery_completion_branch_age) ||
-                     (ROB_COUNT_WIDTH'(recovery_completion_age) >= recovery_descriptor_occupancy)))
-                    completion_kill_mask[recovery_completion_index] = 1'b1;
-            end
-        end
-    end
-
     // Rename and PRF form the operand/producer boundary.
     always @* begin
         rs_src1_tag = {BE_WIDTH*TAG_WIDTH{1'b0}};
@@ -2440,8 +2232,8 @@ module rv32_backend_joint #(
         .decoded_valid_i(dec_valid), .decoded_rd_we_i(dec_rd_we), .decoded_rs1_used_i(dec_rs1_used), .decoded_rs2_used_i(dec_rs2_used),
         .decoded_rs_need_i(dec_rs_need), .decoded_lsq_need_i(dec_lsq_need), .decoded_rd_i(dec_rd), .decoded_rs1_i(dec_rs1), .decoded_rs2_i(dec_rs2),
         .rob_free_count_i({{(16-CREDIT_WIDTH){1'b0}},admission_rob_credit}),
-        .rs_free_count_i((DISPATCH_ELASTIC!=0)?16'hffff:{{(16-CREDIT_WIDTH){1'b0}},admission_rs_credit}),
-        .lsq_free_count_i((DISPATCH_ELASTIC!=0)?16'hffff:{{(16-CREDIT_WIDTH){1'b0}},admission_lsq_credit}),
+        .rs_free_count_i((DISPATCH_PIPELINE!=0)?16'hffff:{{(16-CREDIT_WIDTH){1'b0}},admission_rs_credit}),
+        .lsq_free_count_i((DISPATCH_PIPELINE!=0)?16'hffff:{{(16-CREDIT_WIDTH){1'b0}},admission_lsq_credit}),
         .rename_valid_o(rename_valid), .rename_rd_we_o(rename_rd_we), .rename_rd_o(rename_rd), .rename_old_phys_o(rename_old_phys), .rename_new_phys_o(rename_new_phys),
         .rename_rs1_phys_o(rename_rs1_phys), .rename_rs2_phys_o(rename_rs2_phys), .rename_count_o(rename_count), .rat_state_o(rat_state), .rrat_state_o(rrat_state),
         .free_bitmap_state_o(free_bitmap_state), .free_count_o(free_count), .allocatable_count_o(phys_credit),
@@ -2490,7 +2282,27 @@ module rv32_backend_joint #(
         end
     end
 
-    rv32_rob #(.STORE_RETIRE_ADMISSION_BYPASS(ROB_STORE_RETIRE_ADMISSION_BYPASS), .COMPLETION_COMMIT_BYPASS(ROB_COMPLETION_COMMIT_BYPASS), .SINGLE_GENERATION_OWNER(TAG_SINGLE_GENERATION_OWNER), .RELEASE_CREDITS(DIRECT_DISPATCH_RELEASE_CREDITS), .BE_WIDTH(BE_WIDTH), .ROB_ENTRIES(ROB_ENTRIES), .PHYS_REGS(PHYS_REGS), .PHYS_ADDR_WIDTH(PAW), .GENERATION_WIDTH(ROB_GENERATION_WIDTH), .TAG_WIDTH(TAG_WIDTH), .CHECKPOINT_WIDTH(CHECKPOINT_WIDTH), .CHECKPOINT_IMPL(CHECKPOINT_IMPL), .ASAP7_FANOUT_BUFFERS(ASAP7_FANOUT_BUFFERS), .ROB_CONTROL_REGISTER_BANKS(ROB_CONTROL_REGISTER_BANKS), .STAGED_RECOVERY(RECOVERY_DIRECT_ACTIVE==0), .COMMIT_BANKED_READ(ROB_COMMIT_BANKED_READ), .ALLOC_BANKED_WRITE(ROB_ALLOC_BANKED_WRITE), .RECLAIM_UNIQUE_DESTINATIONS(ROB_UNIQUE_RECLAIM_COUNT), .FAST_STORE_COMPLETE(FAST_STORE_COMPLETE_ACTIVE), .FAST_STORE_IDENTITY_PRESELECT(FAST_STORE_IDENTITY_PRESELECT), .FAST_STORE_BATCH(FAST_STORE_BATCH_ACTIVE), .STORE_PREFIX_ADMISSION(ROB_STORE_PREFIX_ADMISSION), .RECOVERY_ROW_LIVE_QUALIFY(ROB_RECOVERY_ROW_LIVE_QUALIFY), .RECOVERY_CALLER_OWNED(ROB_RECOVERY_PENDING_OWNER), .RECOVERY_WINDOW_OWNED(ROB_RECOVERY_WINDOW_OWNER), .OCCUPANCY_DISTRIBUTE(ROB_OCCUPANCY_DISTRIBUTE), .MMIO_PREDECODE(ROB_MMIO_PREDECODE), .LIGHT_RETIRE_PAYLOAD(LIGHT_RETIRE_PAYLOAD), .LEGACY_HALT_PAYLOAD(ROB_LEGACY_HALT_PAYLOAD), .RETURN_VALUE_ENABLE(ROB_RETURN_VALUE_ENABLE), .STORE_BUFFERED_RETIRE(STORE_BUFFERED_RETIRE)) rob (
+    rv32_rob #(
+        .STORE_RETIRE_ADMISSION_BYPASS(ROB_STORE_RETIRE_ADMISSION_BYPASS),
+        .COMPLETION_COMMIT_BYPASS(ROB_COMPLETION_COMMIT_BYPASS),
+        .SINGLE_GENERATION_OWNER(TAG_SINGLE_GENERATION_OWNER),
+        .RELEASE_CREDITS(DIRECT_DISPATCH_RELEASE_CREDITS), .BE_WIDTH(BE_WIDTH), .ROB_ENTRIES(ROB_ENTRIES),
+        .PHYS_REGS(PHYS_REGS), .PHYS_ADDR_WIDTH(PAW), .GENERATION_WIDTH(ROB_GENERATION_WIDTH),
+        .TAG_WIDTH(TAG_WIDTH), .CHECKPOINT_WIDTH(CHECKPOINT_WIDTH), .CHECKPOINT_IMPL(CHECKPOINT_IMPL),
+        .ASAP7_FANOUT_BUFFERS(ASAP7_FANOUT_BUFFERS),
+        .ROB_CONTROL_REGISTER_BANKS(ROB_CONTROL_REGISTER_BANKS),
+        .STAGED_RECOVERY(RECOVERY_DIRECT_ACTIVE==0), .COMMIT_BANKED_READ(ROB_COMMIT_BANKED_READ),
+        .ALLOC_BANKED_WRITE(ROB_ALLOC_BANKED_WRITE), .RECLAIM_UNIQUE_DESTINATIONS(ROB_UNIQUE_RECLAIM_COUNT),
+        .FAST_STORE_COMPLETE(FAST_STORE_COMPLETE_ACTIVE),
+        .FAST_STORE_IDENTITY_PRESELECT(FAST_STORE_IDENTITY_PRESELECT),
+        .FAST_STORE_BATCH(FAST_STORE_BATCH_ACTIVE), .STORE_PREFIX_ADMISSION(ROB_STORE_PREFIX_ADMISSION),
+        .RECOVERY_ROW_LIVE_QUALIFY(ROB_RECOVERY_ROW_LIVE_QUALIFY),
+        .RECOVERY_CALLER_OWNED(ROB_RECOVERY_PENDING_OWNER),
+        .RECOVERY_WINDOW_OWNED(ROB_RECOVERY_WINDOW_OWNER), .OCCUPANCY_DISTRIBUTE(ROB_OCCUPANCY_DISTRIBUTE),
+        .MMIO_PREDECODE(ROB_MMIO_PREDECODE), .LIGHT_RETIRE_PAYLOAD(LIGHT_RETIRE_PAYLOAD),
+        .LEGACY_HALT_PAYLOAD(ROB_LEGACY_HALT_PAYLOAD), .RETURN_VALUE_ENABLE(ROB_RETURN_VALUE_ENABLE),
+        .STORE_BUFFERED_RETIRE(STORE_BUFFERED_RETIRE)
+    ) rob (
         .clk_i(clk_i), .reset_i(reset_i), .alloc_valid_i(rob_alloc_valid), .alloc_pc_i(rob_alloc_pc), .alloc_inst_i(rob_alloc_inst), .alloc_rd_i(rob_alloc_rd),
         .alloc_rd_we_i(rename_rd_we), .alloc_old_phys_i(rob_alloc_old_phys), .alloc_new_phys_i(rob_alloc_new_phys), .alloc_is_store_i(rob_alloc_is_store),
         .alloc_is_branch_i(rob_alloc_is_branch), .alloc_is_halt_i(rob_alloc_is_halt), .alloc_is_error_i(rob_alloc_is_error), .alloc_checkpoint_i(rob_alloc_checkpoint),
@@ -2605,7 +2417,21 @@ module rv32_backend_joint #(
     wire [BE_WIDTH*32-1:0] raw_rs_issue_store;
     wire [BE_WIDTH*RS_METADATA_WIDTH-1:0] raw_rs_issue_metadata;
     wire [BE_WIDTH*((RS_ENTRIES <= 1) ? 1 : $clog2(RS_ENTRIES))-1:0] raw_rs_issue_slot;
-    rv32_reservation_station #(.ALLOC_EMPTY_BYPASS(RS_ALLOC_EMPTY_BYPASS), .FRESH_DEFAULT_LANE_DATA(RS_FRESH_DEFAULT_LANE_DATA), .ARITHMETIC_PRECOMPUTE(RS_ARITHMETIC_PRECOMPUTE), .COMPARISON_PRECOMPUTE(RS_COMPARISON_PRECOMPUTE), .PC_PRECOMPUTE(RS_PC_PRECOMPUTE), .OCCUPANCY_DELTA_SELECT(RS_OCCUPANCY_DELTA_SELECT), .QUALIFIED_OPERAND_WRITE(RS_QUALIFIED_OPERAND_WRITE), .INVALID_PAYLOAD_PRELOAD(RS_INVALID_PAYLOAD_PRELOAD), .MDU_CLASS_PRESELECT(RS_MDU_CLASS_PRESELECT), .RELEASE_CREDITS(DIRECT_DISPATCH_RELEASE_CREDITS), .BE_WIDTH(BE_WIDTH), .ENTRIES(RS_ENTRIES), .TAG_WIDTH(TAG_WIDTH), .PHYS_ADDR_WIDTH(PAW), .WAKE_WIDTH(RS_WAKE_WIDTH), .STORE_DATA_WIDTH(32), .METADATA_WIDTH(RS_METADATA_WIDTH), .SOURCE_TAG_WIDTH(RS_SOURCE_TAG_WIDTH), .WAKE_UNIQUE_OWNER(RS_DIRECT_WAKE), .WAKE_MUX_IMPL(RS_WAKE_MUX_IMPL), .REGISTERED_BASE_PROBE(STORE_RS_LINKS), .AGE_ORDER_MATRIX(2), .LOCAL_PAYLOAD_ROWS(1), .ALLOC_STATIC_WRITE(RS_ALLOC_STATIC_WRITE), .AGE_WIDTH(RS_AGE_WIDTH), .RECOVERY_ISSUE_RELEASE(RECOVERY_APPLY_ISSUE_ACTIVE), .ISSUE_RECOVERY_QUALIFICATION(RS_ROW_QUALIFICATION_ACTIVE), .ISSUE_RECOVERY_CANCEL(RS_ISSUE_CANCEL_PREDECODE_ACTIVE)) rs (
+    rv32_reservation_station #(
+        .ALLOC_EMPTY_BYPASS(RS_ALLOC_EMPTY_BYPASS), .FRESH_DEFAULT_LANE_DATA(RS_FRESH_DEFAULT_LANE_DATA),
+        .ARITHMETIC_PRECOMPUTE(RS_ARITHMETIC_PRECOMPUTE), .COMPARISON_PRECOMPUTE(RS_COMPARISON_PRECOMPUTE),
+        .PC_PRECOMPUTE(RS_PC_PRECOMPUTE), .OCCUPANCY_DELTA_SELECT(RS_OCCUPANCY_DELTA_SELECT),
+        .QUALIFIED_OPERAND_WRITE(RS_QUALIFIED_OPERAND_WRITE),
+        .INVALID_PAYLOAD_PRELOAD(RS_INVALID_PAYLOAD_PRELOAD), .MDU_CLASS_PRESELECT(RS_MDU_CLASS_PRESELECT),
+        .RELEASE_CREDITS(DIRECT_DISPATCH_RELEASE_CREDITS), .BE_WIDTH(BE_WIDTH), .ENTRIES(RS_ENTRIES),
+        .TAG_WIDTH(TAG_WIDTH), .PHYS_ADDR_WIDTH(PAW), .WAKE_WIDTH(RS_WAKE_WIDTH), .STORE_DATA_WIDTH(32),
+        .METADATA_WIDTH(RS_METADATA_WIDTH), .SOURCE_TAG_WIDTH(RS_SOURCE_TAG_WIDTH),
+        .WAKE_UNIQUE_OWNER(RS_DIRECT_WAKE), .WAKE_MUX_IMPL(RS_WAKE_MUX_IMPL),
+        .REGISTERED_BASE_PROBE(STORE_RS_LINKS), .AGE_ORDER_MATRIX(2), .ALLOC_STATIC_WRITE(RS_ALLOC_STATIC_WRITE), .AGE_WIDTH(RS_AGE_WIDTH),
+        .RECOVERY_ISSUE_RELEASE(RECOVERY_APPLY_ISSUE_ACTIVE),
+        .ISSUE_RECOVERY_QUALIFICATION(RS_ROW_QUALIFICATION_ACTIVE),
+        .ISSUE_RECOVERY_CANCEL(RS_ISSUE_CANCEL_PREDECODE_ACTIVE)
+    ) rs (
         .entry_issue_cancel_i(rs_entry_issue_cancel), .issue_cancel_o(raw_rs_issue_cancel),
         .entry_recovery_qualified_i(rs_entry_recovery_qualified),
         .issue_recovery_qualified_o(raw_rs_issue_recovery_qualified),
@@ -2735,12 +2561,54 @@ module rv32_backend_joint #(
         end
     endgenerate
 
-    rv32m_mdu_reservation_station #(.TAG_WIDTH(TAG_WIDTH), .PHYS_ADDR_WIDTH(PAW), .MUL_IMPL(MUL_IMPL), .DIVZERO_REMAINDER_REUSE(MDU_DIVZERO_REMAINDER_REUSE), .PREFIX_SIGN_CORRECTION(MDU_PREFIX_SIGN_CORRECTION), .OWNED_STEP(MDU_OWNED_STEP), .QUALIFIED_ISSUE_CLASS(MDU_QUALIFIED_ISSUE_CLASS), .ROB_ENTRIES(ROB_ENTRIES), .SELECTIVE_RECOVERY(LOCAL_EXEC_RECOVERY), .RECOVERY_OLDER_ISSUE(RECOVERY_APPLY_ISSUE_ACTIVE), .ISSUE_RECOVERY_PREDECODE(RS_ISSUE_CANCEL_PREDECODE_ACTIVE)) mdu (
+    rv32m_mdu_reservation_station #(.TAG_WIDTH(TAG_WIDTH), .PHYS_ADDR_WIDTH(PAW), .DIVZERO_REMAINDER_REUSE(MDU_DIVZERO_REMAINDER_REUSE), .PREFIX_SIGN_CORRECTION(MDU_PREFIX_SIGN_CORRECTION), .OWNED_STEP(MDU_OWNED_STEP), .QUALIFIED_ISSUE_CLASS(MDU_QUALIFIED_ISSUE_CLASS), .ROB_ENTRIES(ROB_ENTRIES), .SELECTIVE_RECOVERY(LOCAL_EXEC_RECOVERY), .RECOVERY_OLDER_ISSUE(RECOVERY_APPLY_ISSUE_ACTIVE), .ISSUE_RECOVERY_PREDECODE(RS_ISSUE_CANCEL_PREDECODE_ACTIVE)) mdu (
         .clk_i(clk_i), .reset_i(reset_i), .flush_i(flush_i), .recovery_packet_i(execution_recovery_views[BE_WIDTH*EXEC_RECOVERY_WIDTH +: EXEC_RECOVERY_WIDTH]), .issue_valid_i(mdu_issue_valid), .issue_cancel_i(mdu_issue_cancel), .issue_op_i(mdu_issue_op), .issue_src1_i(mdu_issue_src1), .issue_src2_i(mdu_issue_src2), .issue_rob_tag_i(mdu_issue_tag), .issue_phys_rd_i(mdu_issue_phys), .issue_target_live_i(1'b1), .issue_ready_o(mdu_issue_ready), .completion_valid_o(mdu_completion_valid), .completion_ready_i(mdu_completion_ready), .completion_value_o(mdu_completion_value), .completion_rob_tag_o(mdu_completion_tag), .completion_phys_rd_o(mdu_completion_phys), .completion_rd_we_o(mdu_completion_rd_we), .busy_o(mdu_busy), .live_tag_valid_i(1'b0), .live_tag_i({TAG_WIDTH{1'b0}})
     );
 
     wire [(((LSQ_ENTRIES) <= 1) ? 1 : $clog2((LSQ_ENTRIES)))-1:0] unused_lsq_tail_o;
-    rv32_lsq #(.SINGLE_GENERATION_OWNER(TAG_SINGLE_GENERATION_OWNER), .RELEASE_CREDITS((LSQ_DIRECT_POP_CREDIT!=0)?2:DIRECT_DISPATCH_RELEASE_CREDITS), .BE_WIDTH(BE_WIDTH), .LSQ_ENTRIES(LSQ_ENTRIES), .STORE_ADMISSION_BYPASS(LSQ_STORE_ADMISSION_BYPASS), .ACK_SOURCE_QUERY(LSQ_STORE_ACK_SOURCE_QUERY), .HEAD_STORE_ACK_BYPASS(LSQ_HEAD_STORE_ACK_BYPASS), .STORE_ADDRESS_PROBE(EARLY_STORE_ADDRESS == 2), .REQUEST_PIPELINE(1), .LOAD_ADDRESS_LOOKTHROUGH(EARLY_LOAD_ADDRESS>=3), .LOAD_COMPLETION_BYPASS(LOAD_COMPLETION_BYPASS), .SAVED_REPORT_PRIORITY(LSQ_SAVED_REPORT_PRIORITY), .HEAD_LOAD_IDENTITY_QUERY(LSQ_HEAD_LOAD_IDENTITY_QUERY), .HELD_LOAD_IDENTITY_QUERY(LSQ_HELD_LOAD_IDENTITY_QUERY), .HEAD_LOAD_PACKET_PRESELECT(LSQ_HEAD_LOAD_PACKET_PRESELECT), .SAVED_IDENTITY_WORD_MASK(LSQ_SAVED_IDENTITY_WORD_MASK), .SAVED_IDENTITY_BALANCED_MERGE(LSQ_SAVED_IDENTITY_BALANCED_MERGE), .LOAD_WAKE_BYPASS(RS_LOAD_RETURN_WAKE), .ALLOC_LOAD_SELECTION_BYPASS(ALLOC_LOAD_SELECTION_BYPASS), .ALLOC_LOAD_REQUEST_BYPASS(LSQ_ALLOC_LOAD_REQUEST_BYPASS), .SAVED_REQUEST_QUERY(LSQ_SAVED_REQUEST_QUERY), .SAVED_CANDIDATE_STATE_QUERY(LSQ_SAVED_CANDIDATE_STATE_QUERY), .PHASED_DATA_OWNER(LSQ_PHASED_DATA_OWNER), .PHASED_DIRECT_WRITE_EVENTS(LSQ_PHASED_DIRECT_WRITE_EVENTS), .DISTRIBUTED_LOAD_FORMAT(LSQ_DISTRIBUTED_LOAD_FORMAT), .PHASED_ALLOC_EXCLUSIVE(LSQ_PHASED_ALLOC_EXCLUSIVE), .QUALIFIED_ADDRESS_WRITE(LSQ_QUALIFIED_ADDRESS_WRITE), .QUALIFIED_METADATA_WRITE(LSQ_QUALIFIED_METADATA_WRITE), .INVALID_PAYLOAD_PRELOAD(LSQ_INVALID_PAYLOAD_PRELOAD), .REPORT_RANGE_PREDECODE(LSQ_REPORT_RANGE_PREDECODE), .REPORT_RANGE_CARRY_SELECT(LSQ_REPORT_RANGE_CARRY_SELECT), .REPORT_PREFIX_IDENTITY_QUERY(LSQ_REPORT_PREFIX_IDENTITY_QUERY),.REPORT_PACKET_PREFIX_SELECT(LSQ_REPORT_PACKET_PREFIX_SELECT),.DIRECT_PACKET_FOLD(COMPLETION_LOAD_PACKET_FOLD), .ALLOC_SLOT_PRESELECT(LSQ_ALLOC_SLOT_PRESELECT_ACTIVE), .ALLOC_PAYLOAD_PRESELECT(LSQ_ALLOC_PAYLOAD_PRESELECT_ACTIVE), .ALLOC_FIRE_DISTRIBUTE(LSQ_ALLOC_FIRE_DISTRIBUTE), .RECLAIM_WIDTH(LSQ_RECLAIM_WIDTH), .SECOND_REPORT_RECLAIM(LSQ_SECOND_REPORT_RECLAIM), .EMPTY_SELECTION_BYPASS(LSQ_EMPTY_SELECTION_BYPASS), .COMMITTED_STORE_BYPASS(LSQ_COMMITTED_STORE_BYPASS), .PICK_LOCAL_VALIDITY(LSQ_PICK_LOCAL_VALIDITY), .FORWARD_ONEHOT(LSQ_FORWARD_ONEHOT), .FORWARD_PARALLEL_CLASS(LSQ_FORWARD_PARALLEL_CLASS), .FORWARD_OFFSET_PREDECODE(LSQ_FORWARD_OFFSET_PREDECODE), .PICK_ONEHOT(LSQ_PICK_ONEHOT), .LOCAL_REPORT_CANCEL(LOCAL_EXEC_RECOVERY), .REPORT_ROB_PREDECODE(LSQ_ROB_QUERY_PREDECODE), .RESPONSE_QUERY_PREDECODE(LSQ_RESPONSE_QUERY_PREDECODE), .RESPONSE_SOURCE_QUERY(LSQ_RESPONSE_SOURCE_QUERY), .RESPONSE_WORD_PRESELECT(LSQ_RESPONSE_WORD_PRESELECT), .TAG_WIDTH(TAG_WIDTH), .ROB_TAG_WIDTH(TAG_WIDTH), .ROB_ENTRIES(ROB_ENTRIES), .PHYS_ADDR_WIDTH(PAW)) lsq (
+    rv32_lsq #(
+        .SINGLE_GENERATION_OWNER(TAG_SINGLE_GENERATION_OWNER),
+        .RELEASE_CREDITS((LSQ_DIRECT_POP_CREDIT!=0)?2:DIRECT_DISPATCH_RELEASE_CREDITS), .BE_WIDTH(BE_WIDTH),
+        .LSQ_ENTRIES(LSQ_ENTRIES), .STORE_ADMISSION_BYPASS(LSQ_STORE_ADMISSION_BYPASS),
+        .ACK_SOURCE_QUERY(LSQ_STORE_ACK_SOURCE_QUERY), .HEAD_STORE_ACK_BYPASS(LSQ_HEAD_STORE_ACK_BYPASS),
+        .STORE_ADDRESS_PROBE(EARLY_STORE_ADDRESS == 2), .REQUEST_PIPELINE(1),
+        .LOAD_ADDRESS_LOOKTHROUGH(EARLY_LOAD_ADDRESS>=3), .LOAD_COMPLETION_BYPASS(LOAD_COMPLETION_BYPASS),
+        .SAVED_REPORT_PRIORITY(LSQ_SAVED_REPORT_PRIORITY),
+        .HEAD_LOAD_IDENTITY_QUERY(LSQ_HEAD_LOAD_IDENTITY_QUERY),
+        .HELD_LOAD_IDENTITY_QUERY(LSQ_HELD_LOAD_IDENTITY_QUERY),
+        .HEAD_LOAD_PACKET_PRESELECT(LSQ_HEAD_LOAD_PACKET_PRESELECT),
+        .SAVED_IDENTITY_WORD_MASK(LSQ_SAVED_IDENTITY_WORD_MASK),
+        .SAVED_IDENTITY_BALANCED_MERGE(LSQ_SAVED_IDENTITY_BALANCED_MERGE),
+        .LOAD_WAKE_BYPASS(RS_LOAD_RETURN_WAKE), .ALLOC_LOAD_SELECTION_BYPASS(ALLOC_LOAD_SELECTION_BYPASS),
+        .ALLOC_LOAD_REQUEST_BYPASS(LSQ_ALLOC_LOAD_REQUEST_BYPASS),
+        .SAVED_REQUEST_QUERY(LSQ_SAVED_REQUEST_QUERY),
+        .SAVED_CANDIDATE_STATE_QUERY(LSQ_SAVED_CANDIDATE_STATE_QUERY),
+        .PHASED_DATA_OWNER(LSQ_PHASED_DATA_OWNER),
+        .PHASED_DIRECT_WRITE_EVENTS(LSQ_PHASED_DIRECT_WRITE_EVENTS),
+        .DISTRIBUTED_LOAD_FORMAT(LSQ_DISTRIBUTED_LOAD_FORMAT),
+        .PHASED_ALLOC_EXCLUSIVE(LSQ_PHASED_ALLOC_EXCLUSIVE),
+        .QUALIFIED_ADDRESS_WRITE(LSQ_QUALIFIED_ADDRESS_WRITE),
+        .QUALIFIED_METADATA_WRITE(LSQ_QUALIFIED_METADATA_WRITE),
+        .INVALID_PAYLOAD_PRELOAD(LSQ_INVALID_PAYLOAD_PRELOAD),
+        .REPORT_RANGE_PREDECODE(LSQ_REPORT_RANGE_PREDECODE),
+        .REPORT_RANGE_CARRY_SELECT(LSQ_REPORT_RANGE_CARRY_SELECT),
+        .REPORT_PREFIX_IDENTITY_QUERY(LSQ_REPORT_PREFIX_IDENTITY_QUERY),
+        .REPORT_PACKET_PREFIX_SELECT(LSQ_REPORT_PACKET_PREFIX_SELECT),
+        .DIRECT_PACKET_FOLD(COMPLETION_LOAD_PACKET_FOLD),
+        .ALLOC_SLOT_PRESELECT(LSQ_ALLOC_SLOT_PRESELECT_ACTIVE),
+        .ALLOC_PAYLOAD_PRESELECT(LSQ_ALLOC_PAYLOAD_PRESELECT_ACTIVE),
+        .ALLOC_FIRE_DISTRIBUTE(LSQ_ALLOC_FIRE_DISTRIBUTE), .RECLAIM_WIDTH(LSQ_RECLAIM_WIDTH),
+        .SECOND_REPORT_RECLAIM(LSQ_SECOND_REPORT_RECLAIM),
+        .EMPTY_SELECTION_BYPASS(LSQ_EMPTY_SELECTION_BYPASS),
+        .COMMITTED_STORE_BYPASS(LSQ_COMMITTED_STORE_BYPASS), .PICK_LOCAL_VALIDITY(LSQ_PICK_LOCAL_VALIDITY),
+        .FORWARD_ONEHOT(LSQ_FORWARD_ONEHOT), .FORWARD_PARALLEL_CLASS(LSQ_FORWARD_PARALLEL_CLASS),
+        .FORWARD_OFFSET_PREDECODE(LSQ_FORWARD_OFFSET_PREDECODE), .PICK_ONEHOT(LSQ_PICK_ONEHOT),
+        .LOCAL_REPORT_CANCEL(LOCAL_EXEC_RECOVERY), .REPORT_ROB_PREDECODE(LSQ_ROB_QUERY_PREDECODE),
+        .RESPONSE_QUERY_PREDECODE(LSQ_RESPONSE_QUERY_PREDECODE),
+        .RESPONSE_SOURCE_QUERY(LSQ_RESPONSE_SOURCE_QUERY),
+        .RESPONSE_WORD_PRESELECT(LSQ_RESPONSE_WORD_PRESELECT), .TAG_WIDTH(TAG_WIDTH),
+        .ROB_TAG_WIDTH(TAG_WIDTH), .ROB_ENTRIES(ROB_ENTRIES), .PHYS_ADDR_WIDTH(PAW)
+    ) lsq (
         .early_addr_valid_i(shared_store_addr_valid), .early_addr_tag_i(shared_store_addr_tag),
         .early_addr_i(shared_store_addr), .store_addr_pending_o(lsq_store_addr_pending),
         .store_addr_rob_tag_o(lsq_store_addr_rob_tag), .store_addr_lsq_tag_o(lsq_store_addr_lsq_tag),
@@ -2915,16 +2783,13 @@ module rv32_backend_joint #(
     end
     assign alu_exec_ready = alu_exec_ready_r;
 
-    wire [(((COMPLETION_DEPTH) <= 1) ? 1 : $clog2((COMPLETION_DEPTH) + 1))-1:0] unused_completion_occupancy_o;
-    rv32_completion_network #(.BE_WIDTH(BE_WIDTH), .CDB_WIDTH(CDB_WIDTH), .SOURCES(PRODUCERS), .FIFO_DEPTH(COMPLETION_DEPTH), .TAG_WIDTH(TAG_WIDTH), .PHYS_ADDR_WIDTH(PAW), .BYPASS(COMPLETION_BYPASS), .SPLIT_DIRECT_SOURCE(COMPLETION_LOAD_PACKET_FOLD),.SPLIT_SOURCE_INDEX(LSQ_SOURCE),.DIRECT_BRANCH_PAYLOAD(0),
+    rv32_completion_network #(.BE_WIDTH(BE_WIDTH), .CDB_WIDTH(CDB_WIDTH), .SOURCES(PRODUCERS), .TAG_WIDTH(TAG_WIDTH), .PHYS_ADDR_WIDTH(PAW), .SPLIT_DIRECT_SOURCE(COMPLETION_LOAD_PACKET_FOLD),.SPLIT_SOURCE_INDEX(LSQ_SOURCE),.DIRECT_BRANCH_PAYLOAD(0),
         .DIRECT_STORE_PAYLOAD((LIGHT_RETIRE_PAYLOAD==0) || (ROB_RETURN_VALUE_ENABLE!=0))) completion (
-        .clk_i(clk_i), .reset_i(reset_i), .flush_i(flush_i), .kill_valid_i(recovery_domains[6]), .kill_mask_i(completion_kill_mask), .producer_valid_i(producer_valid), .producer_split_head_i(lsq_head_direct_payload),.producer_split_saved_i(lsq_saved_direct_payload),.producer_split_choice_i(lsq_report_identity_head),.producer_ready_o(producer_ready_r), .producer_tag_i(producer_tag), .producer_phys_rd_i(producer_phys), .producer_value_i(producer_value), .producer_addr_i(producer_addr), .producer_branch_target_i(producer_branch_target), .producer_store_data_i(producer_store_data), .producer_rd_we_i(producer_rd_we), .producer_is_store_i(producer_store), .producer_is_branch_i(producer_branch), .producer_branch_taken_i(producer_taken), .producer_redirect_valid_i(producer_redirect), .producer_is_memory_i(producer_memory), .producer_is_load_i(producer_load), .producer_target_live_i(producer_target_live_r), .live_tag_valid_i(1'b0), .live_tag_i({TAG_WIDTH{1'b0}}), .cdb_valid_o(cdb_valid), .cdb_ready_i(cdb_ready), .cdb_tag_o(cdb_tag), .cdb_phys_rd_o(cdb_phys), .cdb_value_o(cdb_value), .cdb_addr_o(cdb_addr), .cdb_branch_target_o(cdb_branch_target), .cdb_store_data_o(cdb_store_data), .cdb_rd_we_o(cdb_rd_we), .cdb_is_store_o(cdb_is_store), .cdb_is_branch_o(cdb_is_branch), .cdb_branch_taken_o(cdb_branch_taken), .cdb_redirect_valid_o(cdb_redirect_valid), .cdb_is_memory_o(cdb_is_memory), .cdb_is_load_o(cdb_is_load), .prf_write_valid_o(completion_prf_write_valid), .prf_write_tag_o(prf_wb_tag), .prf_write_phys_rd_o(completion_prf_write_phys), .prf_write_value_o(completion_prf_write_data), .rob_ready_valid_o(rob_wb_valid), .rob_ready_tag_o(rob_wb_tag), .rob_ready_value_o(rob_wb_value), .direct_source_mask_o(completion_source_masks), .wakeup_valid_o(wake_wb_valid), .wakeup_tag_o(wake_wb_tag), .wakeup_value_o(wake_wb_value), .entry_valid_o(completion_entry_valid), .entry_tag_o(completion_entry_tag), .occupancy_o(unused_completion_occupancy_o)
+        .clk_i(clk_i), .reset_i(reset_i), .flush_i(flush_i), .producer_valid_i(producer_valid), .producer_split_head_i(lsq_head_direct_payload),.producer_split_saved_i(lsq_saved_direct_payload),.producer_split_choice_i(lsq_report_identity_head),.producer_ready_o(producer_ready_r), .producer_tag_i(producer_tag), .producer_phys_rd_i(producer_phys), .producer_value_i(producer_value), .producer_addr_i(producer_addr), .producer_branch_target_i(producer_branch_target), .producer_store_data_i(producer_store_data), .producer_rd_we_i(producer_rd_we), .producer_is_store_i(producer_store), .producer_is_branch_i(producer_branch), .producer_branch_taken_i(producer_taken), .producer_redirect_valid_i(producer_redirect), .producer_is_memory_i(producer_memory), .producer_is_load_i(producer_load), .producer_target_live_i(producer_target_live_r), .live_tag_valid_i(1'b0), .live_tag_i({TAG_WIDTH{1'b0}}), .cdb_valid_o(cdb_valid), .cdb_ready_i(cdb_ready), .cdb_tag_o(cdb_tag), .cdb_phys_rd_o(cdb_phys), .cdb_value_o(cdb_value), .cdb_addr_o(cdb_addr), .cdb_branch_target_o(cdb_branch_target), .cdb_store_data_o(cdb_store_data), .cdb_rd_we_o(cdb_rd_we), .cdb_is_store_o(cdb_is_store), .cdb_is_branch_o(cdb_is_branch), .cdb_branch_taken_o(cdb_branch_taken), .cdb_redirect_valid_o(cdb_redirect_valid), .cdb_is_memory_o(cdb_is_memory), .cdb_is_load_o(cdb_is_load), .prf_write_valid_o(completion_prf_write_valid), .prf_write_tag_o(prf_wb_tag), .prf_write_phys_rd_o(completion_prf_write_phys), .prf_write_value_o(completion_prf_write_data), .rob_ready_valid_o(rob_wb_valid), .rob_ready_tag_o(rob_wb_tag), .rob_ready_value_o(rob_wb_value), .direct_source_mask_o(completion_source_masks), .wakeup_valid_o(wake_wb_valid), .wakeup_tag_o(wake_wb_tag), .wakeup_value_o(wake_wb_value)
     );
     // A valid producer holds its result until the completion network accepts
-    // it.  Its value can therefore wake a dependent RS entry even when the
-    // completion FIFO is temporarily full.  Keeping the wake path independent
-    // of producer_ready also avoids the FIFO admission/backpressure chain on
-    // the producer -> RS -> ALU same-cycle bypass path.  A producer killed by
+    // it. Wakeup can use that value before a CDB lane accepts the result.
+    // A producer killed by
     // recovery is suppressed in each ALU/MDU owner. LSQ additionally
     // carries unretired lifetime with its report and applies the same snapshot.
     // CDB/PRF/ROB generation filtering is unchanged.
@@ -3351,7 +3216,7 @@ module rv32_backend_joint #(
 
     initial if((LSQ_INVALID_PAYLOAD_PRELOAD!=0 && LSQ_INVALID_PAYLOAD_PRELOAD!=1) ||
         (LSQ_INVALID_PAYLOAD_PRELOAD!=0 &&
-          (DISPATCH_PIPELINE==0 || DISPATCH_ELASTIC==0 || LSQ_ALLOC_SLOT_PRESELECT==0 ||
+          (DISPATCH_PIPELINE==0 || LSQ_ALLOC_SLOT_PRESELECT==0 ||
            LSQ_ALLOC_PAYLOAD_PRESELECT==0 || LSQ_PHASED_DATA_OWNER==0 ||
            LSQ_PHASED_DIRECT_WRITE_EVENTS==0 || LSQ_PHASED_ALLOC_EXCLUSIVE==0 ||
            LSQ_QUALIFIED_ADDRESS_WRITE==0 || DIRECT_DISPATCH_RELEASE_CREDITS!=0 ||
@@ -3381,11 +3246,10 @@ module rv32_backend_joint #(
          (LSQ_ENTRIES&(LSQ_ENTRIES-1))!=0)))
         $fatal(1,"Report packet prefix requires original shared saved/held query and complete power-of-two slots");
     initial if((COMPLETION_LOAD_PACKET_FOLD!=0 && COMPLETION_LOAD_PACKET_FOLD!=1) ||
-        (COMPLETION_LOAD_PACKET_FOLD!=0 && (COMPLETION_BYPASS!=2 ||
-         LSQ_HEAD_LOAD_PACKET_PRESELECT==0 || LSQ_HEAD_LOAD_IDENTITY_QUERY==0 ||
+        (COMPLETION_LOAD_PACKET_FOLD!=0 && (LSQ_HEAD_LOAD_PACKET_PRESELECT==0 || LSQ_HEAD_LOAD_IDENTITY_QUERY==0 ||
          LSQ_SAVED_REPORT_PRIORITY==0 || LOAD_COMPLETION_BYPASS!=2 ||
          LSQ_HEAD_STORE_ACK_BYPASS==0 || LSQ_STORE_ACK_SOURCE_QUERY==0)))
-        $fatal(1,"Load candidate fold requires original complete head/saved packets and direct CDB mode2");
+        $fatal(1,"Load candidate fold requires original complete head/saved packets");
     initial if(LSQ_RESPONSE_WORD_PRESELECT!=0 && LSQ_RESPONSE_WORD_PRESELECT!=1)
         $fatal(1,"LSQ word response preselection must be0 or1");
     initial if(LSQ_RESPONSE_WORD_PRESELECT!=0 && LSQ_RESPONSE_QUERY_PREDECODE==0)

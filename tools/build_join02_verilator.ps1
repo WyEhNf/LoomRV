@@ -28,15 +28,11 @@ param(
     [int]$IMemoryOutstanding = 8,
     [int]$DMemoryOutstanding = 4,
     [int]$FetchQueueDepth = 16,
-    [int]$CompletionDepth = 4,
-    [int]$MulImpl = 0,
     [int]$ShiftImpl = 0,
     [int]$PhysTagImpl = 0,
     [int]$GenerationWidth = 8,
     [int]$CheckpointImpl = 0,
-    [int]$StoreBufferedRetire = 1,
-    [int]$CompletionBypass = 0,
-    [int]$SerialBackend = 0
+    [int]$StoreBufferedRetire = 1
 )
 
 $ErrorActionPreference = "Stop"
@@ -127,9 +123,8 @@ foreach ($name in @('FeWidth', 'BeWidth', 'PhysRegs', 'RobEntries', 'RsEntries',
     'IntIssueWidth', 'CdbWidth', 'EnableCacheStats', 'IcacheMshrs', 'IcacheLines', 'IcacheWays',
     'DcacheMshrs', 'DcacheLines', 'DcacheWays', 'DcacheIndexHash', 'DcacheRequestPipeline',
     'RamSizeBytes', 'LegacySentinelHalt', 'MemoryLatency', 'IMemoryOutstanding',
-    'DMemoryOutstanding', 'FetchQueueDepth', 'CompletionDepth', 'MulImpl', 'ShiftImpl',
-    'PhysTagImpl', 'GenerationWidth', 'CheckpointImpl', 'StoreBufferedRetire',
-    'CompletionBypass', 'SerialBackend')) {
+    'DMemoryOutstanding', 'FetchQueueDepth', 'ShiftImpl',
+    'PhysTagImpl', 'GenerationWidth', 'CheckpointImpl', 'StoreBufferedRetire')) {
     $configuration[$name] = Get-Variable -Name $name -ValueOnly
 }
 
@@ -175,15 +170,11 @@ try {
         "-GI_MEMORY_OUTSTANDING=$IMemoryOutstanding",
         "-GD_MEMORY_OUTSTANDING=$DMemoryOutstanding",
         "-GFETCH_QUEUE_DEPTH=$FetchQueueDepth",
-        "-GCOMPLETION_DEPTH=$CompletionDepth",
-        "-GMUL_IMPL=$MulImpl",
         "-GSHIFT_IMPL=$ShiftImpl",
         "-GPHYS_TAG_IMPL=$PhysTagImpl",
         "-GGENERATION_WIDTH=$GenerationWidth",
         "-GCHECKPOINT_IMPL=$CheckpointImpl",
-        "-GSTORE_BUFFERED_RETIRE=$StoreBufferedRetire",
-        "-GCOMPLETION_BYPASS=$CompletionBypass",
-        "-GSERIAL_BACKEND=$SerialBackend"
+        "-GSTORE_BUFFERED_RETIRE=$StoreBufferedRetire"
     ) + $sources
 
     & $verilatorPath @arguments

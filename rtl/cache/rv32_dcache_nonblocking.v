@@ -27,7 +27,7 @@ module rv32_dcache_nonblocking #(
     parameter integer TAG_SRAM = 0,
     // Relative LSQ word, reconstructed after the existing query capture.
     parameter integer NARROW_REQUEST_WORD = 0,
-    // 0: legacy dynamic writes; 1: flat static enables; 2: functional state banks.
+    // 0: one metadata bank; 1: grouped banks; 2: grouped banks with optional local queries.
     parameter integer STATIC_UPDATES = 0,
     parameter integer MSHR_DATA_NO_CLEAR = 0,
     // Compute set indices on the existing synchronous tag-query capture edge.
@@ -124,12 +124,6 @@ module rv32_dcache_nonblocking #(
     wire [CACHE_LINES-1:0] dirty_bits;
     wire unused_dirty_bits_bits = &{1'b0, dirty_bits};
 
-    reg [CACHE_LINES-1:0] legacy_valid_bits;
-    wire unused_legacy_valid_bits_bits = &{1'b0, legacy_valid_bits};
-
-    reg [CACHE_LINES-1:0] legacy_dirty_bits;
-    wire unused_legacy_dirty_bits_bits = &{1'b0, legacy_dirty_bits};
-
     reg [CACHE_TAG_WIDTH-1:0] tag_mem [0:CACHE_LINES-1];
     for (genvar unused_tag_mem_row=0; unused_tag_mem_row<=CACHE_LINES-1; unused_tag_mem_row=unused_tag_mem_row+1) begin : g_unused_tag_mem
         wire unused_tag_mem_bits = &{1'b0, tag_mem[unused_tag_mem_row]};
@@ -138,10 +132,55 @@ module rv32_dcache_nonblocking #(
     wire [CACHE_SETS-1:0] lru_way_mem;
     wire unused_lru_way_mem_bits = &{1'b0, lru_way_mem};
 
-    reg [CACHE_SETS-1:0] legacy_lru_way_mem;
-    wire unused_legacy_lru_way_mem_bits = &{1'b0, legacy_lru_way_mem};
-
     localparam integer CACHE_ENTRY_WIDTH = $clog2(CACHE_LINES);
+    wire [127:0] query_local_mshr_victim_data;
+    wire [127:0] query_local_mshr_wdata;
+    wire [127:0] query_matching_mshr_victim_data;
+    wire [127:0] query_matching_mshr_wdata;
+    wire [127:0] query_response_mshr_victim_data;
+    wire [127:0] query_response_mshr_wdata;
+    wire [127:0] query_send_mshr_victim_data;
+    wire [127:0] query_send_mshr_wdata;
+    wire [15:0] query_local_mshr_mask;
+    wire [15:0] query_matching_mshr_mask;
+    wire [15:0] query_response_mshr_mask;
+    wire [15:0] query_send_mshr_mask;
+    wire [1:0] query_local_mshr_size;
+    wire [1:0] query_matching_mshr_size;
+    wire [1:0] query_response_mshr_size;
+    wire [1:0] query_send_mshr_size;
+    wire [31:0] query_local_mshr_addr;
+    wire [31:0] query_local_mshr_victim_addr;
+    wire [31:0] query_matching_mshr_addr;
+    wire [31:0] query_matching_mshr_victim_addr;
+    wire [31:0] query_response_mshr_addr;
+    wire [31:0] query_response_mshr_victim_addr;
+    wire [31:0] query_send_mshr_addr;
+    wire [31:0] query_send_mshr_victim_addr;
+    wire [CACHE_ENTRY_WIDTH-1:0] query_local_mshr_victim_entry;
+    wire [CACHE_ENTRY_WIDTH-1:0] query_matching_mshr_victim_entry;
+    wire [CACHE_ENTRY_WIDTH-1:0] query_response_mshr_victim_entry;
+    wire [CACHE_ENTRY_WIDTH-1:0] query_send_mshr_victim_entry;
+    wire [TAG_WIDTH-1:0] query_local_mshr_lsq;
+    wire [TAG_WIDTH-1:0] query_matching_mshr_lsq;
+    wire [TAG_WIDTH-1:0] query_response_mshr_lsq;
+    wire [TAG_WIDTH-1:0] query_send_mshr_lsq;
+    wire query_local_mshr_prefetch;
+    wire query_local_mshr_store;
+    wire query_local_mshr_unsigned;
+    wire query_local_mshr_writeback;
+    wire query_matching_mshr_prefetch;
+    wire query_matching_mshr_store;
+    wire query_matching_mshr_unsigned;
+    wire query_matching_mshr_writeback;
+    wire query_response_mshr_prefetch;
+    wire query_response_mshr_store;
+    wire query_response_mshr_unsigned;
+    wire query_response_mshr_writeback;
+    wire query_send_mshr_prefetch;
+    wire query_send_mshr_store;
+    wire query_send_mshr_unsigned;
+    wire query_send_mshr_writeback;
     localparam integer WAITER_SLOT_WIDTH=(WAITER_ENTRIES<=1)?1:$clog2(WAITER_ENTRIES);
     localparam LOCAL_METADATA_ACTIVE = LOCAL_METADATA_QUERY != 0 &&
                                                STATIC_UPDATES == 2 && TAG_SRAM != 0;
@@ -183,11 +222,6 @@ module rv32_dcache_nonblocking #(
     wire mshr_unsigned [0:MSHR_ENTRIES-1];
     wire [15:0] mshr_mask [0:MSHR_ENTRIES-1];
     wire [127:0] mshr_wdata [0:MSHR_ENTRIES-1];
-    reg [127:0] legacy_mshr_wdata [0:MSHR_ENTRIES-1];
-    for (genvar unused_legacy_mshr_wdata_row=0; unused_legacy_mshr_wdata_row<=MSHR_ENTRIES-1; unused_legacy_mshr_wdata_row=unused_legacy_mshr_wdata_row+1) begin : g_unused_legacy_mshr_wdata
-        wire unused_legacy_mshr_wdata_bits = &{1'b0, legacy_mshr_wdata[unused_legacy_mshr_wdata_row]};
-    end
-
     wire [TAG_WIDTH-1:0] mshr_lsq [0:MSHR_ENTRIES-1];
     wire [31:0] mshr_victim_addr [0:MSHR_ENTRIES-1];
     wire [127:0] mshr_victim_data [0:MSHR_ENTRIES-1];
@@ -1141,118 +1175,70 @@ module rv32_dcache_nonblocking #(
     generate for(mshr_read_row=0;mshr_read_row<MSHR_ENTRIES;mshr_read_row=mshr_read_row+1) begin:g_mshr_read_rows
         assign mshr_read_rows[mshr_read_row*MSHR_READ_WIDTH +: MSHR_READ_WIDTH]={mshr_victim_data[mshr_read_row],mshr_victim_entry[mshr_read_row],mshr_victim_addr[mshr_read_row],mshr_lsq[mshr_read_row],mshr_wdata[mshr_read_row],mshr_mask[mshr_read_row],mshr_unsigned[mshr_read_row],mshr_size[mshr_read_row],mshr_addr[mshr_read_row],mshr_writeback[mshr_read_row],mshr_prefetch[mshr_read_row],mshr_store[mshr_read_row]};
     end endgenerate
-    wire [127:0] query_send_mshr_victim_data;
-    wire [CACHE_ENTRY_WIDTH-1:0] query_send_mshr_victim_entry;
     wire unused_query_send_mshr_victim_entry_bits = &{1'b0, query_send_mshr_victim_entry};
 
-    wire [31:0] query_send_mshr_victim_addr;
-    wire [TAG_WIDTH-1:0] query_send_mshr_lsq;
     wire unused_query_send_mshr_lsq_bits = &{1'b0, query_send_mshr_lsq};
 
-    wire [127:0] query_send_mshr_wdata;
     wire unused_query_send_mshr_wdata_bits = &{1'b0, query_send_mshr_wdata};
 
-    wire [15:0] query_send_mshr_mask;
     wire unused_query_send_mshr_mask_bits = &{1'b0, query_send_mshr_mask};
 
-    wire query_send_mshr_unsigned;
     wire unused_query_send_mshr_unsigned_bits = &{1'b0, query_send_mshr_unsigned};
 
-    wire [1:0] query_send_mshr_size;
     wire unused_query_send_mshr_size_bits = &{1'b0, query_send_mshr_size};
 
-    wire [31:0] query_send_mshr_addr;
     wire unused_query_send_mshr_addr_bits = &{1'b0, query_send_mshr_addr};
 
-    wire query_send_mshr_writeback;
-    wire query_send_mshr_prefetch;
     wire unused_query_send_mshr_prefetch_bits = &{1'b0, query_send_mshr_prefetch};
 
-    wire query_send_mshr_store;
     wire unused_query_send_mshr_store_bits = &{1'b0, query_send_mshr_store};
 
     rv32_frequency_array_read #(.WIDTH(MSHR_READ_WIDTH),.ENTRIES(MSHR_ENTRIES),.INDEX_WIDTH(3)) send_read (
         .rows_i(mshr_read_rows),.index_i(send_index),.value_o({query_send_mshr_victim_data,query_send_mshr_victim_entry,query_send_mshr_victim_addr,query_send_mshr_lsq,query_send_mshr_wdata,query_send_mshr_mask,query_send_mshr_unsigned,query_send_mshr_size,query_send_mshr_addr,query_send_mshr_writeback,query_send_mshr_prefetch,query_send_mshr_store}));
-    wire [127:0] query_matching_mshr_victim_data;
     wire unused_query_matching_mshr_victim_data_bits = &{1'b0, query_matching_mshr_victim_data};
 
-    wire [CACHE_ENTRY_WIDTH-1:0] query_matching_mshr_victim_entry;
     wire unused_query_matching_mshr_victim_entry_bits = &{1'b0, query_matching_mshr_victim_entry};
 
-    wire [31:0] query_matching_mshr_victim_addr;
     wire unused_query_matching_mshr_victim_addr_bits = &{1'b0, query_matching_mshr_victim_addr};
 
-    wire [TAG_WIDTH-1:0] query_matching_mshr_lsq;
     wire unused_query_matching_mshr_lsq_bits = &{1'b0, query_matching_mshr_lsq};
 
-    wire [127:0] query_matching_mshr_wdata;
-    wire [15:0] query_matching_mshr_mask;
-    wire query_matching_mshr_unsigned;
     wire unused_query_matching_mshr_unsigned_bits = &{1'b0, query_matching_mshr_unsigned};
 
-    wire [1:0] query_matching_mshr_size;
     wire unused_query_matching_mshr_size_bits = &{1'b0, query_matching_mshr_size};
 
-    wire [31:0] query_matching_mshr_addr;
     wire unused_query_matching_mshr_addr_bits = &{1'b0, query_matching_mshr_addr};
 
-    wire query_matching_mshr_writeback;
     wire unused_query_matching_mshr_writeback_bits = &{1'b0, query_matching_mshr_writeback};
 
-    wire query_matching_mshr_prefetch;
-    wire query_matching_mshr_store;
     rv32_frequency_array_read #(.WIDTH(MSHR_READ_WIDTH),.ENTRIES(MSHR_ENTRIES),.INDEX_WIDTH(3)) matching_read (
         .rows_i(mshr_read_rows),.index_i(matching_index),.value_o({query_matching_mshr_victim_data,query_matching_mshr_victim_entry,query_matching_mshr_victim_addr,query_matching_mshr_lsq,query_matching_mshr_wdata,query_matching_mshr_mask,query_matching_mshr_unsigned,query_matching_mshr_size,query_matching_mshr_addr,query_matching_mshr_writeback,query_matching_mshr_prefetch,query_matching_mshr_store}));
-    wire [127:0] query_local_mshr_victim_data;
     wire unused_query_local_mshr_victim_data_bits = &{1'b0, query_local_mshr_victim_data};
 
-    wire [CACHE_ENTRY_WIDTH-1:0] query_local_mshr_victim_entry;
-    wire [31:0] query_local_mshr_victim_addr;
     wire unused_query_local_mshr_victim_addr_bits = &{1'b0, query_local_mshr_victim_addr};
 
-    wire [TAG_WIDTH-1:0] query_local_mshr_lsq;
     wire unused_query_local_mshr_lsq_bits = &{1'b0, query_local_mshr_lsq};
 
-    wire [127:0] query_local_mshr_wdata;
-    wire [15:0] query_local_mshr_mask;
     wire unused_query_local_mshr_mask_bits = &{1'b0, query_local_mshr_mask};
 
-    wire query_local_mshr_unsigned;
     wire unused_query_local_mshr_unsigned_bits = &{1'b0, query_local_mshr_unsigned};
 
-    wire [1:0] query_local_mshr_size;
     wire unused_query_local_mshr_size_bits = &{1'b0, query_local_mshr_size};
 
-    wire [31:0] query_local_mshr_addr;
     wire unused_query_local_mshr_addr_bits = &{1'b0, query_local_mshr_addr};
 
-    wire query_local_mshr_writeback;
     wire unused_query_local_mshr_writeback_bits = &{1'b0, query_local_mshr_writeback};
 
-    wire query_local_mshr_prefetch;
     wire unused_query_local_mshr_prefetch_bits = &{1'b0, query_local_mshr_prefetch};
 
-    wire query_local_mshr_store;
     wire unused_query_local_mshr_store_bits = &{1'b0, query_local_mshr_store};
 
     rv32_frequency_array_read #(.WIDTH(MSHR_READ_WIDTH),.ENTRIES(MSHR_ENTRIES),.INDEX_WIDTH(3)) local_read (
         .rows_i(mshr_read_rows),.index_i(local_fill_index),.value_o({query_local_mshr_victim_data,query_local_mshr_victim_entry,query_local_mshr_victim_addr,query_local_mshr_lsq,query_local_mshr_wdata,query_local_mshr_mask,query_local_mshr_unsigned,query_local_mshr_size,query_local_mshr_addr,query_local_mshr_writeback,query_local_mshr_prefetch,query_local_mshr_store}));
-    wire [127:0] query_response_mshr_victim_data;
     wire unused_query_response_mshr_victim_data_bits = &{1'b0, query_response_mshr_victim_data};
 
-    wire [CACHE_ENTRY_WIDTH-1:0] query_response_mshr_victim_entry;
-    wire [31:0] query_response_mshr_victim_addr;
     wire unused_query_response_mshr_victim_addr_bits = &{1'b0, query_response_mshr_victim_addr};
 
-    wire [TAG_WIDTH-1:0] query_response_mshr_lsq;
-    wire [127:0] query_response_mshr_wdata;
-    wire [15:0] query_response_mshr_mask;
-    wire query_response_mshr_unsigned;
-    wire [1:0] query_response_mshr_size;
-    wire [31:0] query_response_mshr_addr;
-    wire query_response_mshr_writeback;
-    wire query_response_mshr_prefetch;
-    wire query_response_mshr_store;
     rv32_frequency_array_read #(.WIDTH(MSHR_READ_WIDTH),.ENTRIES(MSHR_ENTRIES),.INDEX_WIDTH(8)) response_read (
         .rows_i(mshr_read_rows),.index_i(mem_resp_id_i),.value_o({query_response_mshr_victim_data,query_response_mshr_victim_entry,query_response_mshr_victim_addr,query_response_mshr_lsq,query_response_mshr_wdata,query_response_mshr_mask,query_response_mshr_unsigned,query_response_mshr_size,query_response_mshr_addr,query_response_mshr_writeback,query_response_mshr_prefetch,query_response_mshr_store}));
     localparam integer WAITER_READ_WIDTH=TAG_WIDTH+39+WAITER_DATA_WIDTH;
@@ -1296,13 +1282,9 @@ module rv32_dcache_nonblocking #(
     rv32_frequency_array_read #(.WIDTH(WAITER_READ_WIDTH),.ENTRIES(WAITER_ENTRIES),.INDEX_WIDTH(WAITER_SLOT_WIDTH)) waiter_store_read (
         .rows_i(waiter_read_rows),.index_i(waiter_store_ready_index),.value_o({query_waiter_store_waiter_line,query_waiter_store_waiter_lsq,query_waiter_store_waiter_unsigned,query_waiter_store_waiter_size,query_waiter_store_waiter_addr,query_waiter_store_waiter_mshr,query_waiter_store_waiter_error}));
 
-    integer reset_index;
-
     wire unused_line_index_bits = &{1'b0, query_response_mshr_victim_entry};
 
-    // Encode precisely the existing request priority before any wide state
-    // write. The alternate implementation decodes a word/byte enable once,
-    // rather than nesting a global request enable around dynamic vector writes.
+    // Decode the request once for the response, metadata and MSHR owners.
     reg [3:0] static_request_action;
     always @* begin
         static_request_action = 4'd0;
@@ -1332,111 +1314,9 @@ module rv32_dcache_nonblocking #(
         (prefetch_index != request_index) &&
         !(prefetch_victim_valid && prefetch_victim_dirty);
 
-    genvar update_group, update_row, update_set, update_mshr, update_byte;
-    generate if (STATIC_UPDATES == 0) begin : g_legacy_updates
-        assign valid_bits = legacy_valid_bits;
-        assign dirty_bits = legacy_dirty_bits;
-        assign lru_way_mem = legacy_lru_way_mem;
-        for (update_mshr = 0; update_mshr < MSHR_ENTRIES; update_mshr = update_mshr + 1) begin : g_data_view
-            assign mshr_wdata[update_mshr] = legacy_mshr_wdata[update_mshr];
-        end
-    end else if (STATIC_UPDATES == 1) begin : g_static_updates
-        localparam integer GROUP_ROWS = 16;
-        localparam integer GROUP_COUNT = CACHE_LINES / GROUP_ROWS;
-        reg [CACHE_LINES-1:0] static_valid_bits, static_dirty_bits;
-        reg [CACHE_SETS-1:0] static_lru_way_mem;
-        reg [127:0] static_mshr_wdata [0:MSHR_ENTRIES-1];
-        assign valid_bits = static_valid_bits;
-        assign dirty_bits = static_dirty_bits;
-        assign lru_way_mem = static_lru_way_mem;
-        // These are distinct address-qualified Boolean functions, not aliases
-        // or external buffer cells. Retaining the decoder boundaries bounds
-        // each group's metadata write fanout without adding a pipeline cycle.
-        wire [GROUP_COUNT-1:0] miss_group, prefetch_group;
-        wire [GROUP_COUNT-1:0] store_group, local_group, refill_group;
-        wire [GROUP_ROWS-1:0] miss_row, prefetch_row, store_row;
-        wire [GROUP_ROWS-1:0] local_row, refill_row;
-        wire [CACHE_ENTRY_WIDTH-1:0] local_entry = query_local_mshr_victim_entry;
-        wire [CACHE_ENTRY_WIDTH-1:0] refill_entry = query_response_mshr_victim_entry;
-        for (update_group = 0; update_group < GROUP_COUNT; update_group = update_group + 1) begin : g_group
-            assign miss_group[update_group] = (static_request_action == 4'd8) &&
-                (request_victim_entry / GROUP_ROWS == update_group);
-            assign prefetch_group[update_group] = static_prefetch_allocate &&
-                (prefetch_victim_entry / GROUP_ROWS == update_group);
-            assign store_group[update_group] = (static_request_action == 4'd2) &&
-                (request_hit_entry / GROUP_ROWS == update_group);
-            assign local_group[update_group] = local_array_write &&
-                (local_entry / GROUP_ROWS == update_group);
-            assign refill_group[update_group] = refill_array_write &&
-                (refill_entry / GROUP_ROWS == update_group);
-        end
-        for (update_row = 0; update_row < GROUP_ROWS; update_row = update_row + 1) begin : g_low_row
-            assign miss_row[update_row] = (request_victim_entry[3:0] == update_row);
-            assign prefetch_row[update_row] = (prefetch_victim_entry[3:0] == update_row);
-            assign store_row[update_row] = (request_hit_entry[3:0] == update_row);
-            assign local_row[update_row] = (local_entry[3:0] == update_row);
-            assign refill_row[update_row] = (refill_entry[3:0] == update_row);
-        end
-        for (update_row = 0; update_row < CACHE_LINES; update_row = update_row + 1) begin : g_metadata
-            wire miss_clear = miss_group[update_row / GROUP_ROWS] && miss_row[update_row % GROUP_ROWS];
-            wire prefetch_clear = prefetch_group[update_row / GROUP_ROWS] && prefetch_row[update_row % GROUP_ROWS];
-            wire store_dirty = store_group[update_row / GROUP_ROWS] && store_row[update_row % GROUP_ROWS];
-            wire local_install = local_group[update_row / GROUP_ROWS] && local_row[update_row % GROUP_ROWS];
-            wire refill_install = refill_group[update_row / GROUP_ROWS] && refill_row[update_row % GROUP_ROWS];
-            always @(posedge clk_i) begin
-                if (reset_i) begin
-                    static_valid_bits[update_row] <= 1'b0;
-                    // Preserve the original no-reset dirty-bit semantics.
-                end else begin
-                    // Later original nonblocking assignments win: refill,
-                    // then local fill, then prefetch/miss, then store hit.
-                    if (refill_install) begin
-                        static_valid_bits[update_row] <= 1'b1;
-                        static_dirty_bits[update_row] <= query_response_mshr_store;
-                    end else if (local_install) begin
-                        static_valid_bits[update_row] <= 1'b1;
-                        static_dirty_bits[update_row] <= 1'b1;
-                    end else if (prefetch_clear || miss_clear) begin
-                        static_valid_bits[update_row] <= 1'b0;
-                        static_dirty_bits[update_row] <= 1'b0;
-                    end else if (store_dirty)
-                        static_dirty_bits[update_row] <= 1'b1;
-                end
-            end
-        end
-        for (update_set = 0; update_set < CACHE_SETS; update_set = update_set + 1) begin : g_lru
-            always @(posedge clk_i) begin
-                if (reset_i) static_lru_way_mem[update_set] <= 1'b0;
-                else if (CACHE_WAYS == 2) begin
-                    if (static_prefetch_allocate && prefetch_index == update_set)
-                        static_lru_way_mem[update_set] <= !prefetch_victim_entry[0];
-                    else if (static_request_action == 4'd8 && request_index == update_set)
-                        static_lru_way_mem[update_set] <= !request_victim_entry[0];
-                    else if ((static_request_action == 4'd1 || static_request_action == 4'd2) &&
-                             request_index == update_set)
-                        static_lru_way_mem[update_set] <= !request_hit_entry[0];
-                end
-            end
-        end
-        for (update_mshr = 0; update_mshr < MSHR_ENTRIES; update_mshr = update_mshr + 1) begin : g_mshr_data
-            assign mshr_wdata[update_mshr] = static_mshr_wdata[update_mshr];
-            wire write_zero = static_prefetch_allocate && second_free_index == update_mshr;
-            wire write_word =
-                ((static_request_action == 4'd8 || (STORE_MISS_WRITE_AROUND != 0 && static_request_action == 4'd9)) && free_index == update_mshr) ||
-                ((static_request_action == 4'd6) && matching_index == update_mshr);
-            wire merge_word = (static_request_action == 4'd7) && matching_index == update_mshr;
-            for (update_byte = 0; update_byte < 16; update_byte = update_byte + 1) begin : g_byte
-                wire write_byte = write_word || (merge_word && core_req_mask[update_byte]);
-                always @(posedge clk_i) begin
-                    if (reset_i) static_mshr_wdata[update_mshr][update_byte*8 +: 8] <= 8'd0;
-                    else if (write_zero) static_mshr_wdata[update_mshr][update_byte*8 +: 8] <= 8'd0;
-                    else if (write_byte)
-                        static_mshr_wdata[update_mshr][update_byte*8 +: 8] <= core_req_wdata[update_byte*8 +: 8];
-                end
-            end
-        end
-    end else begin : g_banked_updates
-        localparam integer GROUP_ROWS = 16;
+    genvar update_group, update_mshr;
+    generate begin : g_banked_updates
+        localparam integer GROUP_ROWS = STATIC_UPDATES == 0 ? CACHE_LINES : 16;
         localparam integer GROUP_SETS = GROUP_ROWS / CACHE_WAYS;
         localparam integer GROUP_COUNT = CACHE_LINES / GROUP_ROWS;
 `ifdef CPU2026_WORD_SIM
@@ -1605,7 +1485,6 @@ module rv32_dcache_nonblocking #(
     localparam integer MSHR_DEMAND_WIDTH=TAG_WIDTH+35;
     localparam integer MSHR_VICTIM_WIDTH=CACHE_ENTRY_WIDTH+32;
     localparam integer MSHR_ACTION_WIDTH=17;
-    localparam integer MSHR_ARRAY_INDEX_WIDTH=(MSHR_ENTRIES<=1)?1:$clog2(MSHR_ENTRIES);
     wire [MSHR_PAYLOAD_DOMAINS*MSHR_ACTION_WIDTH-1:0] mshr_action_views;
     rv32_frequency_control_tree #(.WIDTH(MSHR_ACTION_WIDTH),.LEAVES(MSHR_PAYLOAD_DOMAINS)) mshr_action_tree (
         .signal_i({1'b0,reset_i,static_prefetch_allocate,victim_from_sram,
@@ -1972,9 +1851,11 @@ module rv32_dcache_nonblocking #(
         .clk_i(clk_i),.write_i(ack_payload_write),.data_i(ack_payload_next),.data_o(ack_payload_saved));
     assign {ack_lsq_reg,ack_error_reg}=ack_payload_saved;
 
+    wire memory_response_fire = mem_resp_valid_i && mem_resp_ready_o;
+    wire refill_success = !mem_resp_error_i && response_matches;
+
     always @(posedge clk_i) begin
-        if (reset_i)
-        begin
+        if (reset_i) begin
             resp_valid_reg <= 1'b0;
             resp_from_sram <= 1'b0;
             victim_from_sram <= 1'b0;
@@ -1988,19 +1869,8 @@ module rv32_dcache_nonblocking #(
             event_refill_o <= 1'b0;
             event_writeback_o <= 1'b0;
             event_stall_o <= 1'b0;
-            if (STATIC_UPDATES == 0)
-            begin
-                legacy_valid_bits <= {CACHE_LINES{1'b0}};
-                legacy_lru_way_mem <= {CACHE_SETS{1'b0}};
-            end
-            if(STATIC_UPDATES==0)
-                for(reset_index=0;reset_index<MSHR_ENTRIES;reset_index=reset_index+1)
-                    legacy_mshr_wdata[reset_index]<=128'b0;
-        end
-        else
-        begin
-            if (mem_req_valid_o)
-            begin
+        end else begin
+            if (mem_req_valid_o) begin
                 send_locked <= !mem_req_ready_i;
                 if (!mem_req_ready_i)
                     send_locked_index <= send_index[2:0];
@@ -2008,8 +1878,9 @@ module rv32_dcache_nonblocking #(
             resp_from_sram <= 1'b0;
             victim_from_sram <= 1'b0;
             event_request_o <= request_fire;
-            event_hit_o <= 1'b0;
-            event_miss_o <= 1'b0;
+            event_hit_o <= static_request_action == 4'd1 || static_request_action == 4'd2 ||
+                           static_request_action == 4'd3;
+            event_miss_o <= static_request_action >= 4'd4;
             event_refill_o <= 1'b0;
             event_writeback_o <= 1'b0;
             event_stall_o <= core_req_valid && !core_req_ready;
@@ -2017,199 +1888,56 @@ module rv32_dcache_nonblocking #(
                 resp_valid_reg <= 1'b0;
             if (ack_valid_reg && dcache_store_ack_ready_i)
                 ack_valid_reg <= 1'b0;
-            if (request_fire)
-            begin
-                if (request_is_load && request_hit)
-                begin
-                    event_hit_o <= 1'b1;
+
+            case (static_request_action)
+                4'd1: begin
                     resp_valid_reg <= !(bypass_load_hit && dcache_resp_ready_i);
-                    resp_from_sram <= (TAG_SRAM == 0);
-                    if (STATIC_UPDATES == 0 && CACHE_WAYS == 2)
-                        legacy_lru_way_mem[request_index] <= !request_hit_entry[0];
+                    resp_from_sram <= TAG_SRAM == 0;
                 end
-                else
-                    if (request_is_store && request_hit)
-                    begin
-                        event_hit_o <= 1'b1;
-                        if (STATIC_UPDATES == 0)
-                            legacy_dirty_bits[request_hit_entry] <= 1'b1;
-                        if (STATIC_UPDATES == 0 && CACHE_WAYS == 2)
-                            legacy_lru_way_mem[request_index] <= !request_hit_entry[0];
-                        ack_valid_reg <= !(bypass_store_ack && dcache_store_ack_ready_i);
-                    end
-                    else
-                        if (request_is_load && matching_found &&
-                        query_matching_mshr_store &&
-                        matching_store_covers_load)
-                        begin
-                            event_hit_o <= 1'b1;
-                            resp_valid_reg <= 1'b1;
-                        end
-                        else
-                            if (request_is_load && matching_found && matching_prefetch)
-                            begin
-                                event_miss_o <= 1'b1;
-                            end
-                            else
-                                if (request_is_load && matching_found)
-                                begin
-                                    event_miss_o <= 1'b1;
-                                end
-                                else
-                                    if (request_is_store && matching_found &&
-                                    matching_prefetch)
-                                    begin
-                                        event_miss_o <= 1'b1;
-                                        if (STATIC_UPDATES == 0)
-                                            legacy_mshr_wdata[MSHR_ARRAY_INDEX_WIDTH'(matching_index)] <= core_req_wdata;
-                                    end
-                                    else
-                                        if (request_is_store && matching_found &&
-                                        query_matching_mshr_store)
-                                        begin
-                                            event_miss_o <= 1'b1;
-                                            if (STATIC_UPDATES == 0)
-                                                legacy_mshr_wdata[MSHR_ARRAY_INDEX_WIDTH'(matching_index)] <=
-                                                merge_store(query_matching_mshr_wdata,
-                                                core_req_wdata,
-                                                core_req_mask);
-                                        end
-                                        else
-                                        begin
-                                            event_miss_o <= 1'b1;
-                                            if (STATIC_UPDATES == 0)
-                                                legacy_mshr_wdata[MSHR_ARRAY_INDEX_WIDTH'(free_index)] <= core_req_wdata;
-                                            if (request_dirty_victim)
-                                            begin
-                                                if (TAG_SRAM == 0)
-                                                begin
-                                                    victim_from_sram <= 1'b1;
-                                                    victim_mshr_reg <= free_index[2:0];
-                                                end
-                                            end
-                                            if (STATIC_UPDATES == 0 && !request_writearound_new)
-                                            begin
-                                                legacy_valid_bits[request_victim_entry] <= 1'b0;
-                                                legacy_dirty_bits[request_victim_entry] <= 1'b0;
-                                            end
-                                            if (STATIC_UPDATES == 0 && CACHE_WAYS == 2 && !request_writearound_new)
-                                                legacy_lru_way_mem[request_index] <= !request_victim_entry[0];
-                                            if ((PREFETCH != 0) && request_is_load &&
-                                            second_free_found && !prefetch_cache_hit &&
-                                            !prefetch_line_present &&
-                                            !prefetch_index_conflict &&
-                                            (prefetch_index != request_index) &&
-                                            !(prefetch_victim_valid && prefetch_victim_dirty))
-                                            begin
-                                                if (STATIC_UPDATES == 0)
-                                                    legacy_mshr_wdata[MSHR_ARRAY_INDEX_WIDTH'(second_free_index)] <= 128'd0;
-                                                if (STATIC_UPDATES == 0)
-                                                begin
-                                                    legacy_valid_bits[prefetch_victim_entry] <= 1'b0;
-                                                    legacy_dirty_bits[prefetch_victim_entry] <= 1'b0;
-                                                end
-                                                if (STATIC_UPDATES == 0 && CACHE_WAYS == 2)
-                                                    legacy_lru_way_mem[prefetch_index] <= !prefetch_victim_entry[0];
-                                            end
-                                        end
-                if (request_is_store && !request_writearound_new)
-                begin
-                    ack_valid_reg <= !(bypass_store_ack && dcache_store_ack_ready_i);
+                4'd3: resp_valid_reg <= 1'b1;
+                4'd8, 4'd9: if (TAG_SRAM == 0 && request_dirty_victim) begin
+                    victim_from_sram <= 1'b1;
+                    victim_mshr_reg <= free_index[2:0];
                 end
-            end
-            if (local_array_write)
-            begin
-                if (STATIC_UPDATES == 0)
-                begin
-                    legacy_valid_bits[query_local_mshr_victim_entry] <= 1'b1;
-                    legacy_dirty_bits[query_local_mshr_victim_entry] <= 1'b1;
-                end
+                default: begin end
+            endcase
+            if (static_request_action == 4'd2 || (request_fire && request_is_store && !request_writearound_new))
+                ack_valid_reg <= !(bypass_store_ack && dcache_store_ack_ready_i);
+            if (local_array_write) begin
                 if (TAG_SRAM == 0)
-                    tag_mem[query_local_mshr_victim_entry] <=
-                    query_local_mshr_addr[31:CACHE_INDEX_WIDTH+4];
+                    tag_mem[query_local_mshr_victim_entry] <= query_local_mshr_addr[31:CACHE_INDEX_WIDTH+4];
                 event_refill_o <= 1'b1;
             end
-            if (resp_slot_free && waiter_load_ready_found &&
-            !demand_response_fire)
-            begin
+            if (resp_slot_free && waiter_load_ready_found && !demand_response_fire)
                 resp_valid_reg <= 1'b1;
-            end
             if (waiter_store_consume)
-            begin
                 ack_valid_reg <= 1'b1;
-            end
-            if (mem_resp_valid_i && mem_resp_ready_o)
-            begin
+
+            if (memory_response_fire) begin
                 if (query_response_writearound)
-                begin
                     ack_valid_reg <= 1'b1;
-                end
-                else if (query_response_mshr_writeback &&
-                !mem_resp_error_i && response_matches)
-                begin
-                    event_writeback_o <= 1'b1;
-                end
-                else
-                    if (query_response_mshr_writeback)
-                    begin
-                        if (query_response_mshr_store)
-                        begin
-                            ack_valid_reg <= 1'b1;
-                        end
-                        else
-                        begin
-                            resp_valid_reg <= 1'b1;
-                        end
-                    end
+                else if (query_response_mshr_writeback) begin
+                    if (refill_success)
+                        event_writeback_o <= 1'b1;
+                    else if (query_response_mshr_store)
+                        ack_valid_reg <= 1'b1;
                     else
-                        if (query_response_mshr_store)
-                        begin
-                            if (!mem_resp_error_i && response_matches)
-                            begin
-                                if (STATIC_UPDATES == 0)
-                                begin
-                                    legacy_valid_bits[query_response_mshr_victim_entry] <= 1'b1;
-                                    legacy_dirty_bits[query_response_mshr_victim_entry] <= 1'b1;
-                                end
-                                if (TAG_SRAM == 0)
-                                    tag_mem[query_response_mshr_victim_entry] <= query_response_mshr_addr[31:CACHE_INDEX_WIDTH+4];
-                                event_refill_o <= 1'b1;
-                            end
-                        end
-                        else
-                            if (query_response_mshr_prefetch)
-                            begin
-                                if (!mem_resp_error_i && response_matches)
-                                begin
-                                    if (STATIC_UPDATES == 0)
-                                        legacy_valid_bits[query_response_mshr_victim_entry] <= 1'b1;
-                                    if (TAG_SRAM == 0)
-                                        tag_mem[query_response_mshr_victim_entry] <= query_response_mshr_addr[31:CACHE_INDEX_WIDTH+4];
-                                    if (STATIC_UPDATES == 0)
-                                        legacy_dirty_bits[query_response_mshr_victim_entry] <= 1'b0;
-                                    event_refill_o <= 1'b1;
-                                end
-                            end
-                            else
-                            begin
-                                if (!mem_resp_error_i && response_matches)
-                                begin
-                                    if (STATIC_UPDATES == 0)
-                                        legacy_valid_bits[query_response_mshr_victim_entry] <= 1'b1;
-                                    if (TAG_SRAM == 0)
-                                        tag_mem[query_response_mshr_victim_entry] <= query_response_mshr_addr[31:CACHE_INDEX_WIDTH+4];
-                                    if (STATIC_UPDATES == 0)
-                                        legacy_dirty_bits[query_response_mshr_victim_entry] <= 1'b0;
-                                    event_refill_o <= 1'b1;
-                                end
-                                resp_valid_reg <= 1'b1;
-                            end
+                        resp_valid_reg <= 1'b1;
+                end else begin
+                    if (refill_success) begin
+                        if (TAG_SRAM == 0)
+                            tag_mem[query_response_mshr_victim_entry] <= query_response_mshr_addr[31:CACHE_INDEX_WIDTH+4];
+                        event_refill_o <= 1'b1;
+                    end
+                    if (!query_response_mshr_store && !query_response_mshr_prefetch)
+                        resp_valid_reg <= 1'b1;
+                end
             end
         end
     end
 
     initial begin
-        if (TAG_WIDTH < 8 || MSHR_ENTRIES < 2 || MSHR_ENTRIES > 8 ||
+        if (TAG_WIDTH < 8 || MSHR_ENTRIES < 1 || MSHR_ENTRIES > 8 ||
             WAITER_ENTRIES < 1 || WAITER_ENTRIES > 16 ||
             (PREFETCH != 0 && PREFETCH != 1) ||
             (INDEX_HASH != 0 && INDEX_HASH != 1) || CACHE_LINES < 16 ||

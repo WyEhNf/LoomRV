@@ -37,7 +37,6 @@ module rv32_reservation_station #(
     // 0: numeric comparison, 1: cached numeric comparison,
     // 2: relative allocation-order matrix (requires static allocation).
     parameter integer AGE_ORDER_MATRIX = 0,
-    parameter integer LOCAL_PAYLOAD_ROWS = 0,
     // Caller filters recovery-edge issue to retained, live older rows.
     // Allocation stays blocked; accepted retained rows must leave exactly once.
     parameter RECOVERY_ISSUE_RELEASE = 0,
@@ -115,75 +114,21 @@ module rv32_reservation_station #(
 
     reg valid_mem [0:ENTRIES-1];
     wire target_live_mem [0:ENTRIES-1];
-    reg target_live_mem_legacy [0:ENTRIES-1];
-    for (genvar unused_target_live_mem_legacy_row=0; unused_target_live_mem_legacy_row<=ENTRIES-1; unused_target_live_mem_legacy_row=unused_target_live_mem_legacy_row+1) begin : g_unused_target_live_mem_legacy
-        wire unused_target_live_mem_legacy_bits = &{1'b0, target_live_mem_legacy[unused_target_live_mem_legacy_row]};
-    end
-
     wire [OP_WIDTH-1:0] op_mem [0:ENTRIES-1];
-    reg [OP_WIDTH-1:0] op_mem_legacy [0:ENTRIES-1];
-    for (genvar unused_op_mem_legacy_row=0; unused_op_mem_legacy_row<=ENTRIES-1; unused_op_mem_legacy_row=unused_op_mem_legacy_row+1) begin : g_unused_op_mem_legacy
-        wire unused_op_mem_legacy_bits = &{1'b0, op_mem_legacy[unused_op_mem_legacy_row]};
-    end
-
     wire [31:0] pc_mem [0:ENTRIES-1];
-    reg [31:0] pc_mem_legacy [0:ENTRIES-1];
-    for (genvar unused_pc_mem_legacy_row=0; unused_pc_mem_legacy_row<=ENTRIES-1; unused_pc_mem_legacy_row=unused_pc_mem_legacy_row+1) begin : g_unused_pc_mem_legacy
-        wire unused_pc_mem_legacy_bits = &{1'b0, pc_mem_legacy[unused_pc_mem_legacy_row]};
-    end
-
     wire [TAG_WIDTH-1:0] rob_tag_mem [0:ENTRIES-1];
-    reg [TAG_WIDTH-1:0] rob_tag_mem_legacy [0:ENTRIES-1];
-    for (genvar unused_rob_tag_mem_legacy_row=0; unused_rob_tag_mem_legacy_row<=ENTRIES-1; unused_rob_tag_mem_legacy_row=unused_rob_tag_mem_legacy_row+1) begin : g_unused_rob_tag_mem_legacy
-        wire unused_rob_tag_mem_legacy_bits = &{1'b0, rob_tag_mem_legacy[unused_rob_tag_mem_legacy_row]};
-    end
-
     wire [PHYS_ADDR_WIDTH-1:0] phys_rd_mem [0:ENTRIES-1];
-    reg [PHYS_ADDR_WIDTH-1:0] phys_rd_mem_legacy [0:ENTRIES-1];
-    for (genvar unused_phys_rd_mem_legacy_row=0; unused_phys_rd_mem_legacy_row<=ENTRIES-1; unused_phys_rd_mem_legacy_row=unused_phys_rd_mem_legacy_row+1) begin : g_unused_phys_rd_mem_legacy
-        wire unused_phys_rd_mem_legacy_bits = &{1'b0, phys_rd_mem_legacy[unused_phys_rd_mem_legacy_row]};
-    end
-
     wire [31:0] src1_value_mem [0:ENTRIES-1];
-    reg [31:0] src1_value_mem_legacy [0:ENTRIES-1];
-    for (genvar unused_src1_value_mem_legacy_row=0; unused_src1_value_mem_legacy_row<=ENTRIES-1; unused_src1_value_mem_legacy_row=unused_src1_value_mem_legacy_row+1) begin : g_unused_src1_value_mem_legacy
-        wire unused_src1_value_mem_legacy_bits = &{1'b0, src1_value_mem_legacy[unused_src1_value_mem_legacy_row]};
-    end
-
     wire [SOURCE_TAG_WIDTH-1:0] src1_tag_mem [0:ENTRIES-1];
-    reg [SOURCE_TAG_WIDTH-1:0] src1_tag_mem_legacy [0:ENTRIES-1];
     wire src1_ready_mem [0:ENTRIES-1];
-    reg src1_ready_mem_legacy [0:ENTRIES-1];
     wire [31:0] src2_value_mem [0:ENTRIES-1];
-    reg [31:0] src2_value_mem_legacy [0:ENTRIES-1];
-    for (genvar unused_src2_value_mem_legacy_row=0; unused_src2_value_mem_legacy_row<=ENTRIES-1; unused_src2_value_mem_legacy_row=unused_src2_value_mem_legacy_row+1) begin : g_unused_src2_value_mem_legacy
-        wire unused_src2_value_mem_legacy_bits = &{1'b0, src2_value_mem_legacy[unused_src2_value_mem_legacy_row]};
-    end
-
     wire [SOURCE_TAG_WIDTH-1:0] src2_tag_mem [0:ENTRIES-1];
-    reg [SOURCE_TAG_WIDTH-1:0] src2_tag_mem_legacy [0:ENTRIES-1];
     wire src2_ready_mem [0:ENTRIES-1];
-    reg src2_ready_mem_legacy [0:ENTRIES-1];
     wire [STORE_DATA_WIDTH-1:0] store_data_mem [0:ENTRIES-1];
-    reg [STORE_DATA_WIDTH-1:0] store_data_mem_legacy [0:ENTRIES-1];
-    for (genvar unused_store_data_mem_legacy_row=0; unused_store_data_mem_legacy_row<=ENTRIES-1; unused_store_data_mem_legacy_row=unused_store_data_mem_legacy_row+1) begin : g_unused_store_data_mem_legacy
-        wire unused_store_data_mem_legacy_bits = &{1'b0, store_data_mem_legacy[unused_store_data_mem_legacy_row]};
-    end
-
     // Opaque dispatch information follows the same allocation, selection and
     // recovery ownership as the operands. Invalid entry payload is undefined.
     wire [METADATA_WIDTH-1:0] metadata_mem [0:ENTRIES-1];
-    reg [METADATA_WIDTH-1:0] metadata_mem_legacy [0:ENTRIES-1];
-    for (genvar unused_metadata_mem_legacy_row=0; unused_metadata_mem_legacy_row<=ENTRIES-1; unused_metadata_mem_legacy_row=unused_metadata_mem_legacy_row+1) begin : g_unused_metadata_mem_legacy
-        wire unused_metadata_mem_legacy_bits = &{1'b0, metadata_mem_legacy[unused_metadata_mem_legacy_row]};
-    end
-
     wire [AGE_WIDTH-1:0] age_mem [0:ENTRIES-1];
-    reg [AGE_WIDTH-1:0] age_mem_legacy [0:ENTRIES-1];
-    for (genvar unused_age_mem_legacy_row=0; unused_age_mem_legacy_row<=ENTRIES-1; unused_age_mem_legacy_row=unused_age_mem_legacy_row+1) begin : g_unused_age_mem_legacy
-        wire unused_age_mem_legacy_bits = &{1'b0, age_mem_legacy[unused_age_mem_legacy_row]};
-    end
-
     wire src1_ready_effective [0:ENTRIES-1];
     wire [31:0] src1_value_effective [0:ENTRIES-1];
     wire src2_ready_effective [0:ENTRIES-1];
@@ -192,17 +137,11 @@ module rv32_reservation_station #(
     reg [COUNT_WIDTH-1:0] occupancy_reg;
 
     integer lane;
-    integer alloc_slot;
     integer allocation_count;
     integer free_entries;
-    integer reset_slot;
-    integer wake_slot;
-    integer wake_lane;
-    integer issue_slot;
     integer issue_fire_lane;
-    integer alloc_cursor;
-    integer alloc_search;
 
+    wire [ENTRIES-1:0] issue_release_mask;
     wire [COUNT_WIDTH-1:0] remaining_count;
     wire [ENTRIES-1:0] valid_entries;
     generate for (genvar remaining_row=0; remaining_row<ENTRIES; remaining_row=remaining_row+1) begin : g_remaining_entry
@@ -212,7 +151,6 @@ module rv32_reservation_station #(
         ~(flush_kill_mask_i | ((RECOVERY_ISSUE_RELEASE != 0) ? issue_release_mask : {ENTRIES{1'b0}})));
     integer issue_fire_count;
     reg prefix_open;
-    reg alloc_found;
     wire [ENTRIES-1:0] ready_candidates;
     wire [BE_WIDTH-1:0] ready_rank_match [0:ENTRIES-1];
     wire [ENTRIES-1:0] cached_age_precedes [0:ENTRIES-1];
@@ -394,7 +332,6 @@ end
         wire unused_alloc_row_grants_bits = &{1'b0, alloc_row_grants[unused_alloc_row_grants_row]};
     end
 
-    wire [ENTRIES-1:0] issue_release_mask;
     wire [ENTRIES-1:0] allocation_available_rows;
     wire [ENTRIES-1:0] allocation_released_rows=valid_entries & issue_release_mask &
         {ENTRIES{(RELEASE_CREDITS!=0) && !reset_i && !flush_valid_i}};
@@ -404,11 +341,11 @@ end
         $fatal(1,"RS release credits require static row allocation");
     initial if((QUALIFIED_OPERAND_WRITE!=0 && QUALIFIED_OPERAND_WRITE!=1) ||
         (QUALIFIED_OPERAND_WRITE!=0 && (RELEASE_CREDITS!=0 ||
-         ALLOC_STATIC_WRITE==0 || LOCAL_PAYLOAD_ROWS==0)))
+         ALLOC_STATIC_WRITE==0)))
         $fatal(1,"Qualified RS operands require static local no-release rows");
     initial if((INVALID_PAYLOAD_PRELOAD!=0 && INVALID_PAYLOAD_PRELOAD!=1) ||
         (INVALID_PAYLOAD_PRELOAD!=0 && (RELEASE_CREDITS!=0 || ALLOC_STATIC_WRITE==0 ||
-         LOCAL_PAYLOAD_ROWS==0 || QUALIFIED_OPERAND_WRITE!=0 || BE_WIDTH>ENTRIES)))
+         QUALIFIED_OPERAND_WRITE!=0 || BE_WIDTH>ENTRIES)))
         $fatal(1,"RS preload requires static local no-release rows and original operand owners");
     initial if((MDU_CLASS_PRESELECT!=0 && MDU_CLASS_PRESELECT!=1) ||
         (MDU_CLASS_PRESELECT!=0 && (ALLOC_EMPTY_BYPASS!=0 || OP_WIDTH<`RV32IM_OP_WIDTH)))
@@ -447,10 +384,9 @@ end
         end
     endgenerate
 
-    integer alloc_static_row;
 
     genvar ar, al, alloc_word;
-    generate if (ALLOC_STATIC_WRITE != 0) begin : g_static_allocation
+    generate begin : g_static_allocation
         localparam integer SLOT_LEAVES=1<<$clog2(ENTRIES);
         localparam integer LANE_LEAVES=(BE_WIDTH<=1)?1:(1<<$clog2(BE_WIDTH));
         wire [COUNT_WIDTH-1:0] free_before [0:ENTRIES-1];
@@ -517,7 +453,7 @@ end
             assign allocation_slots[local_rank_lane]=slot_tree[1];
         end
         for (al = 0; al < BE_WIDTH; al = al + 1) begin : g_payload
-            wire [AGE_WIDTH-1:0] lane_age = (AGE_ORDER_MATRIX==2) ? 0 : age_counter + al;
+            wire [AGE_WIDTH-1:0] lane_age = (AGE_ORDER_MATRIX==2 && ALLOC_STATIC_WRITE!=0) ? 0 : age_counter + al;
             assign alloc_lane_payload[al] = {
                 alloc_target_live_i[al] && alloc_rob_tag_i[al*TAG_WIDTH],
                 alloc_op_i[al*OP_WIDTH +: OP_WIDTH], alloc_pc_i[al*32 +: 32],
@@ -675,7 +611,7 @@ end
 
     genvar owner_row, owner_lane;
     generate for(owner_row=0;owner_row<ENTRIES;owner_row=owner_row+1) begin:g_payload_owner
-        if(LOCAL_PAYLOAD_ROWS!=0 && ALLOC_STATIC_WRITE!=0) begin:g_local
+        begin:g_local
             wire [BE_WIDTH-1:0] issued_here;
             for(owner_lane=0;owner_lane<BE_WIDTH;owner_lane=owner_lane+1) begin:g_issue
                 assign issued_here[owner_lane]=issue_valid_o[owner_lane] && issue_ready_i[owner_lane] &&
@@ -721,21 +657,6 @@ end
                 .src1_value_o(src1_value_mem[owner_row]),.src1_tag_o(src1_tag_mem[owner_row]),.src1_ready_o(src1_ready_mem[owner_row]),
                 .src2_value_o(src2_value_mem[owner_row]),.src2_tag_o(src2_tag_mem[owner_row]),.src2_ready_o(src2_ready_mem[owner_row]),
                 .store_data_o(store_data_mem[owner_row]),.metadata_o(metadata_mem[owner_row]),.age_o(age_mem[owner_row]));
-        end else begin:g_legacy
-            assign target_live_mem[owner_row]=target_live_mem_legacy[owner_row];
-            assign op_mem[owner_row]=op_mem_legacy[owner_row];
-            assign pc_mem[owner_row]=pc_mem_legacy[owner_row];
-            assign rob_tag_mem[owner_row]=rob_tag_mem_legacy[owner_row];
-            assign phys_rd_mem[owner_row]=phys_rd_mem_legacy[owner_row];
-            assign src1_value_mem[owner_row]=src1_value_mem_legacy[owner_row];
-            assign src1_tag_mem[owner_row]=src1_tag_mem_legacy[owner_row];
-            assign src1_ready_mem[owner_row]=src1_ready_mem_legacy[owner_row];
-            assign src2_value_mem[owner_row]=src2_value_mem_legacy[owner_row];
-            assign src2_tag_mem[owner_row]=src2_tag_mem_legacy[owner_row];
-            assign src2_ready_mem[owner_row]=src2_ready_mem_legacy[owner_row];
-            assign store_data_mem[owner_row]=store_data_mem_legacy[owner_row];
-            assign metadata_mem[owner_row]=metadata_mem_legacy[owner_row];
-            assign age_mem[owner_row]=age_mem_legacy[owner_row];
         end
     end endgenerate
 
@@ -1218,171 +1139,31 @@ end
     end endgenerate
 
     always @(posedge clk_i) begin
-        if (reset_i)
-        begin
+        if (reset_i) begin
             occupancy_reg <= 0;
             age_counter <= 0;
-            for (reset_slot = 0; reset_slot < ENTRIES; reset_slot = reset_slot + 1)
-            begin
-                valid_mem[reset_slot] <= 1'b0;
-                target_live_mem_legacy[reset_slot] <= 1'b0;
-                src1_ready_mem_legacy[reset_slot] <= 1'b0;
-                src2_ready_mem_legacy[reset_slot] <= 1'b0;
-                age_mem_legacy[reset_slot] <= 0;
+        end else if (flush_valid_i) begin
+            occupancy_reg <= COUNT_WIDTH'(remaining_count);
+        end else begin
+            age_counter <= AGE_WIDTH'(32'(age_counter) + allocation_count);
+            occupancy_reg <= normal_occupancy_next;
+        end
+    end
+
+    // An empty-queue bypass can allocate and consume the same row.
+    for (genvar slot=0; slot<ENTRIES; slot=slot+1) begin:g_valid_row
+        always @(posedge clk_i) begin
+            if (reset_i)
+                valid_mem[slot] <= 1'b0;
+            else if (flush_valid_i) begin
+                if (flush_kill_mask_i[slot] || (RECOVERY_ISSUE_RELEASE!=0 && issue_release_mask[slot]))
+                    valid_mem[slot] <= 1'b0;
+            end else if (alloc_row_write[slot] && (ALLOC_EMPTY_BYPASS==0 || !issue_release_mask[slot])) begin
+                valid_mem[slot] <= 1'b1;
+            end else if (issue_release_mask[slot]) begin
+                valid_mem[slot] <= 1'b0;
             end
         end
-        else
-            if (flush_valid_i)
-            begin
-                for (reset_slot = 0; reset_slot < ENTRIES; reset_slot = reset_slot + 1)
-                begin
-                    if (flush_kill_mask_i[reset_slot] ||
-                    ((RECOVERY_ISSUE_RELEASE!=0) && issue_release_mask[reset_slot]))
-                    begin
-                        valid_mem[reset_slot] <= 1'b0;
-                        target_live_mem_legacy[reset_slot] <= 1'b0;
-                    end
-                    else
-                        if (valid_mem[reset_slot])
-                        begin
-                            if (WAKE_MUX_IMPL != 0)
-                            begin
-                                if (!src1_ready_mem_legacy[reset_slot] && (|wake1_match[reset_slot]))
-                                begin
-                                    src1_ready_mem_legacy[reset_slot] <= 1'b1;
-                                    src1_value_mem_legacy[reset_slot] <= wake1_last[reset_slot];
-                                end
-                                if (!src2_ready_mem_legacy[reset_slot] && (|wake2_match[reset_slot]))
-                                begin
-                                    src2_ready_mem_legacy[reset_slot] <= 1'b1;
-                                    src2_value_mem_legacy[reset_slot] <= wake2_last[reset_slot];
-                                end
-                            end
-                            else
-                            begin
-                                for (wake_lane = 0; wake_lane < WAKE_WIDTH; wake_lane = wake_lane + 1)
-                                begin
-                                    if (!src1_ready_mem_legacy[reset_slot] && wake_valid_i[wake_lane] &&
-                                    wake_tag_i[(wake_lane*SOURCE_TAG_WIDTH) +: SOURCE_TAG_WIDTH] == src1_tag_mem_legacy[reset_slot] &&
-                                    wake_tag_i[(wake_lane*SOURCE_TAG_WIDTH)] && src1_tag_mem_legacy[reset_slot][0])
-                                    begin
-                                        src1_ready_mem_legacy[reset_slot] <= 1'b1;
-                                        src1_value_mem_legacy[reset_slot] <= wake_value_i[(wake_lane*32) +: 32];
-                                    end
-                                    if (!src2_ready_mem_legacy[reset_slot] && wake_valid_i[wake_lane] &&
-                                    wake_tag_i[(wake_lane*SOURCE_TAG_WIDTH) +: SOURCE_TAG_WIDTH] == src2_tag_mem_legacy[reset_slot] &&
-                                    wake_tag_i[(wake_lane*SOURCE_TAG_WIDTH)] && src2_tag_mem_legacy[reset_slot][0])
-                                    begin
-                                        src2_ready_mem_legacy[reset_slot] <= 1'b1;
-                                        src2_value_mem_legacy[reset_slot] <= wake_value_i[(wake_lane*32) +: 32];
-                                    end
-                                end
-                            end
-                        end
-                end
-                occupancy_reg <= COUNT_WIDTH'(remaining_count);
-            end
-            else
-            begin
-                for (wake_slot = 0; wake_slot < ENTRIES; wake_slot = wake_slot + 1)
-                begin
-                    if (valid_mem[wake_slot])
-                    begin
-                        if (WAKE_MUX_IMPL != 0)
-                        begin
-                            if (!src1_ready_mem_legacy[wake_slot] && (|wake1_match[wake_slot]))
-                            begin
-                                src1_ready_mem_legacy[wake_slot] <= 1'b1;
-                                src1_value_mem_legacy[wake_slot] <= wake1_last[wake_slot];
-                            end
-                            if (!src2_ready_mem_legacy[wake_slot] && (|wake2_match[wake_slot]))
-                            begin
-                                src2_ready_mem_legacy[wake_slot] <= 1'b1;
-                                src2_value_mem_legacy[wake_slot] <= wake2_last[wake_slot];
-                            end
-                        end
-                        else
-                        begin
-                            for (wake_lane = 0; wake_lane < WAKE_WIDTH; wake_lane = wake_lane + 1)
-                            begin
-                                if (!src1_ready_mem_legacy[wake_slot] && wake_valid_i[wake_lane] && wake_tag_i[(wake_lane*SOURCE_TAG_WIDTH) +: SOURCE_TAG_WIDTH] == src1_tag_mem_legacy[wake_slot] && wake_tag_i[(wake_lane*SOURCE_TAG_WIDTH)] && src1_tag_mem_legacy[wake_slot][0])
-                                begin
-                                    src1_ready_mem_legacy[wake_slot] <= 1'b1;
-                                    src1_value_mem_legacy[wake_slot] <= wake_value_i[(wake_lane*32) +: 32];
-                                end
-                                if (!src2_ready_mem_legacy[wake_slot] && wake_valid_i[wake_lane] && wake_tag_i[(wake_lane*SOURCE_TAG_WIDTH) +: SOURCE_TAG_WIDTH] == src2_tag_mem_legacy[wake_slot] && wake_tag_i[(wake_lane*SOURCE_TAG_WIDTH)] && src2_tag_mem_legacy[wake_slot][0])
-                                begin
-                                    src2_ready_mem_legacy[wake_slot] <= 1'b1;
-                                    src2_value_mem_legacy[wake_slot] <= wake_value_i[(wake_lane*32) +: 32];
-                                end
-                            end
-                        end
-                    end
-                end
-                if (ALLOC_STATIC_WRITE != 0)
-                begin
-                    for (alloc_static_row = 0; alloc_static_row < ENTRIES; alloc_static_row = alloc_static_row + 1)
-                    begin
-                        if (alloc_row_write[alloc_static_row])
-                        begin
-                            valid_mem[alloc_static_row] <= 1'b1;
-                            {target_live_mem_legacy[alloc_static_row], op_mem_legacy[alloc_static_row],
-                            pc_mem_legacy[alloc_static_row], rob_tag_mem_legacy[alloc_static_row], phys_rd_mem_legacy[alloc_static_row],
-                            src1_value_mem_legacy[alloc_static_row], src1_tag_mem_legacy[alloc_static_row], src1_ready_mem_legacy[alloc_static_row],
-                            src2_value_mem_legacy[alloc_static_row], src2_tag_mem_legacy[alloc_static_row], src2_ready_mem_legacy[alloc_static_row],
-                            store_data_mem_legacy[alloc_static_row], metadata_mem_legacy[alloc_static_row], age_mem_legacy[alloc_static_row]}
-                            <= alloc_row_payload[alloc_static_row];
-                        end
-                    end
-                end
-                else
-                begin
-                    alloc_cursor = 0;
-                    for (lane = 0; lane < BE_WIDTH; lane = lane + 1)
-                    begin
-                        if (alloc_fire_o[lane])
-                        begin
-                            alloc_slot = 0;
-                            alloc_found = 1'b0;
-                            for (alloc_search = 0; alloc_search < ENTRIES; alloc_search = alloc_search + 1)
-                            begin
-                                if (!alloc_found && (alloc_search >= alloc_cursor) && !valid_mem[alloc_search])
-                                begin
-                                    alloc_slot = alloc_search;
-                                    alloc_found = 1'b1;
-                                end
-                            end
-                            alloc_cursor = alloc_slot + 1;
-                            valid_mem[alloc_slot] <= 1'b1;
-                            target_live_mem_legacy[alloc_slot] <= alloc_target_live_i[lane] && alloc_rob_tag_i[(lane*TAG_WIDTH)];
-                            op_mem_legacy[alloc_slot] <= alloc_op_i[(lane*OP_WIDTH) +: OP_WIDTH];
-                            pc_mem_legacy[alloc_slot] <= alloc_pc_i[(lane*32) +: 32];
-                            rob_tag_mem_legacy[alloc_slot] <= alloc_rob_tag_i[(lane*TAG_WIDTH) +: TAG_WIDTH];
-                            phys_rd_mem_legacy[alloc_slot] <= alloc_phys_rd_i[(lane*PHYS_ADDR_WIDTH) +: PHYS_ADDR_WIDTH];
-                            src1_value_mem_legacy[alloc_slot] <= alloc_src1_value_i[(lane*32) +: 32];
-                            src1_tag_mem_legacy[alloc_slot] <= alloc_src1_tag_i[(lane*SOURCE_TAG_WIDTH) +: SOURCE_TAG_WIDTH];
-                            src1_ready_mem_legacy[alloc_slot] <= alloc_src1_ready_i[lane];
-                            src2_value_mem_legacy[alloc_slot] <= alloc_src2_value_i[(lane*32) +: 32];
-                            src2_tag_mem_legacy[alloc_slot] <= alloc_src2_tag_i[(lane*SOURCE_TAG_WIDTH) +: SOURCE_TAG_WIDTH];
-                            src2_ready_mem_legacy[alloc_slot] <= alloc_src2_ready_i[lane];
-                            store_data_mem_legacy[alloc_slot] <= alloc_store_data_i[(lane*STORE_DATA_WIDTH) +: STORE_DATA_WIDTH];
-                            metadata_mem_legacy[alloc_slot] <= alloc_metadata_i[(lane*METADATA_WIDTH) +: METADATA_WIDTH];
-                            age_mem_legacy[alloc_slot] <= AGE_WIDTH'(32'(age_counter) + lane);
-                        end
-                    end
-                end
-                for (issue_slot = 0; issue_slot < BE_WIDTH; issue_slot = issue_slot + 1)
-                begin
-                    if (issue_valid_o[issue_slot] && issue_ready_i[issue_slot] &&
-                        !((RELEASE_CREDITS!=0) && alloc_row_write[issue_slot_o[(issue_slot*SLOT_WIDTH) +: SLOT_WIDTH]]))
-                    begin
-                        valid_mem[issue_slot_o[(issue_slot*SLOT_WIDTH) +: SLOT_WIDTH]] <= 1'b0;
-                        target_live_mem_legacy[issue_slot_o[(issue_slot*SLOT_WIDTH) +: SLOT_WIDTH]] <= 1'b0;
-                    end
-                end
-                age_counter <= AGE_WIDTH'(32'(age_counter) + allocation_count);
-                occupancy_reg <= normal_occupancy_next;
-            end
     end
 
     function automatic [COUNT_WIDTH-1:0] count_remaining_bits;

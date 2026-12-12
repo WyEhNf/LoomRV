@@ -34,7 +34,7 @@ def main():
                           ("rob-entries", 64), ("rs-entries", 16), ("lsq-entries", 16),
                           ("int-issue-width", 4), ("cdb-width", 4),
                           ("icache-mshrs", 16), ("dcache-mshrs", 8), ("dcache-lines", 2048),
-                          ("fetch-queue-depth", 16), ("completion-depth", 16),
+                          ("fetch-queue-depth", 16),
                           ("cache-stats", 1), ("checkpoint-impl", 0),
                           ("dcache-index-hash", 0),
                           ("dcache-request-pipeline", 0), ("dcache-ways", 1),
@@ -56,9 +56,9 @@ def main():
     env = dict(os.environ)
     env["PATH"] = str(suite / "bin") + os.pathsep + str(suite / "lib") + os.pathsep + env["PATH"]
     config = [args.fe_width, args.be_width, args.phys_regs, args.rob_entries,
-              out.as_posix(), args.rs_entries, args.lsq_entries, args.cache_stats, 0, 1, 1,
-              args.fetch_queue_depth, args.completion_depth, 0, 0, 8,
-              args.checkpoint_impl, 0, 0,
+              out.as_posix(), args.rs_entries, args.lsq_entries, args.cache_stats, 2, 1, 1,
+              args.fetch_queue_depth, 0, 0, 0, 8,
+              args.checkpoint_impl, 2, 0,
               args.int_issue_width, args.cdb_width, args.icache_mshrs, args.dcache_mshrs,
               args.dcache_lines, args.dcache_index_hash, args.dcache_request_pipeline,
               args.dcache_ways, args.ram_size_bytes, args.legacy_sentinel_halt,
