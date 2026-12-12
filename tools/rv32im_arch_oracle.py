@@ -44,8 +44,18 @@ def m_result(op, a, b):
     return (quotient if op == 'div' else sa - quotient * sb) & MASK
 
 
-def execute(code, max_steps=200000):
-    regs, memory, pc = [0] + [None] * 31, {}, 0
+def execute(code, max_steps=200000, *, course_ram=None):
+    # Stand-alone unit programs use strict initialized-register/memory checks.
+    # A supplied course RAM image models the course loader's zero-filled RAM,
+    # including initialized data linked in the same address space as code.
+    if course_ram is None:
+        regs, memory = [0] + [None] * 31, {}
+        data_base, data_limit = len(code), 0x10000000
+    else:
+        regs, memory = [0] * 32, bytearray(course_ram)
+        code = memory
+        data_base, data_limit = 0, len(memory)
+    pc = 0
     coverage, events = Counter(), Counter()
     trace = hashlib.sha256()
 
@@ -127,10 +137,10 @@ def execute(code, max_steps=200000):
                 exit_value = reg(rs2)
                 store = [addr, width, exit_value]
             else:
-                if not len(code) <= addr <= 0x10000000 - width:
+                if not data_base <= addr <= data_limit - width:
                     raise ValueError(f'RAM/code boundary violation {op} at {addr:x}')
                 if load:
-                    if any(addr + n not in memory for n in range(width)):
+                    if course_ram is None and any(addr + n not in memory for n in range(width)):
                         raise ValueError(f'uninitialized memory load at {addr:x}')
                     value = sum(memory[addr + n] << (8 * n) for n in range(width))
                     if f3 < 4: value = signed(value, width * 8)
