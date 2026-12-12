@@ -1,0 +1,16 @@
+{
+  "freeze_sha256": "1852f67e1d480c754bf4500397eab606c883465e498f9a7ff0e0d91f77dc880b",
+  "primary_flow": "partition",
+  "flat_reference": "Big-Big-p0-shared",
+  "flat_reference_um2": 65788.83595171086,
+  "flat_reference_mhz": 455.92163846838827,
+  "flat_candidate": "BigQ8-Little-Little-LittleD64-LittleD64-p1-shared",
+  "flat_candidate_um2": 65549.90947966256,
+  "flat_candidate_mhz": 416.260162601626,
+  "flat_headroom_um2": 238.92647204830428,
+  "flat_candidate_fits": true,
+  "flat_candidate_meets_300mhz": true,
+  "reference_netlist_sha256": "5cab4cb06222197933d5cb7cb857690459bd8de3268be1bf4d982e5ea02665cb",
+  "candidate_netlist_sha256": "8f1e75a17b6dcceb1b4356502bd2b00eaff7b127aac0bb78ca172499764442f8",
+  "scope": "Course whole-design flattening on the frozen candidate and identical-feature budget reference. No flat-flow throughput superiority claim over other homogeneous designs."
+}

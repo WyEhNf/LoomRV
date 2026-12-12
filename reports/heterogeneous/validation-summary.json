@@ -1,0 +1,474 @@
+{
+  "freeze_sha256": "1852f67e1d480c754bf4500397eab606c883465e498f9a7ff0e0d91f77dc880b",
+  "sensitivity": [
+    {
+      "foreground_bound": 1.0,
+      "primary_feasible": false,
+      "best_feasible_frozen_homogeneous": "Big-p1-shared@aware",
+      "paired_geomean": 2.7521221848731936,
+      "paired_range": [
+        2.570858617834705,
+        2.808069588605036
+      ],
+      "meets_improvement_threshold": false
+    },
+    {
+      "foreground_bound": 1.1,
+      "primary_feasible": true,
+      "best_feasible_frozen_homogeneous": "BigQ8-BigQ8-p1-shared@balanced",
+      "paired_geomean": 1.3807496322211354,
+      "paired_range": [
+        1.2935508693322944,
+        1.4082138555883241
+      ],
+      "meets_improvement_threshold": true
+    },
+    {
+      "foreground_bound": 1.2,
+      "primary_feasible": true,
+      "best_feasible_frozen_homogeneous": "BigQ8-BigQ8-p1-shared@balanced",
+      "paired_geomean": 1.3807496322211354,
+      "paired_range": [
+        1.2935508693322944,
+        1.4082138555883241
+      ],
+      "meets_improvement_threshold": true
+    }
+  ],
+  "secondary_mixes": {
+    "sort-heavy": {
+      "BigQ8-Little-Little-LittleD64-LittleD64-p1-shared@balanced": {
+        "geometric_cycles": 966913.2985535236,
+        "worst_foreground_ratio": 1.000057123272021,
+        "by_foreground": {
+          "median": 972383,
+          "multiply": 1013625,
+          "qsort": 940599,
+          "rsort": 935846,
+          "towers": 939773,
+          "vvadd": 1002256
+        }
+      },
+      "Big-p1-shared@aware": {
+        "geometric_cycles": 2438426.000000005,
+        "worst_foreground_ratio": 1.0,
+        "by_foreground": {
+          "median": 2438426,
+          "multiply": 2438426,
+          "qsort": 2438426,
+          "rsort": 2438426,
+          "towers": 2438426,
+          "vvadd": 2438426
+        }
+      },
+      "BigQ8-BigQ8-p1-shared@balanced": {
+        "geometric_cycles": 1222153.5630230284,
+        "worst_foreground_ratio": 1.000057123272021,
+        "by_foreground": {
+          "median": 1225477,
+          "multiply": 1221861,
+          "qsort": 1221696,
+          "rsort": 1220942,
+          "towers": 1221603,
+          "vvadd": 1221348
+        }
+      },
+      "Big-Big-p0-shared@balanced": {
+        "geometric_cycles": 1227051.1984745902,
+        "worst_foreground_ratio": 1.0368423458426659,
+        "by_foreground": {
+          "median": 1223561,
+          "multiply": 1222285,
+          "qsort": 1221355,
+          "rsort": 1251557,
+          "towers": 1221337,
+          "vvadd": 1222503
+        }
+      },
+      "BigQ8-BigQ8-p0-shared@balanced": {
+        "geometric_cycles": 1222767.0857777216,
+        "worst_foreground_ratio": 1.0367901057209463,
+        "by_foreground": {
+          "median": 1223296,
+          "multiply": 1221893,
+          "qsort": 1221250,
+          "rsort": 1226340,
+          "towers": 1221297,
+          "vvadd": 1222534
+        }
+      },
+      "BigQ8-BigQ8-p1-shared@aware": {
+        "geometric_cycles": 1223998.9496476552,
+        "worst_foreground_ratio": 1.000057123272021,
+        "by_foreground": {
+          "median": 1225477,
+          "multiply": 1221784,
+          "qsort": 1226586,
+          "rsort": 1223970,
+          "towers": 1223111,
+          "vvadd": 1223072
+        }
+      },
+      "BigQ8-BigQ8-p1-shared@runtime-fifo": {
+        "geometric_cycles": 1234904.5174866708,
+        "worst_foreground_ratio": 1.000057123272021,
+        "by_foreground": {
+          "median": 1229551,
+          "multiply": 1230165,
+          "qsort": 1242182,
+          "rsort": 1250883,
+          "towers": 1228633,
+          "vvadd": 1228192
+        }
+      },
+      "Big-LittleD256-LittleD256-LittleD256-p1-shared@balanced": {
+        "geometric_cycles": 945472.6691852205,
+        "worst_foreground_ratio": 1.0,
+        "by_foreground": {
+          "median": 932988,
+          "multiply": 942812,
+          "qsort": 1016081,
+          "rsort": 924345,
+          "towers": 930441,
+          "vvadd": 929269
+        }
+      }
+    },
+    "short-heavy": {
+      "BigQ8-Little-Little-LittleD64-LittleD64-p1-shared@balanced": {
+        "geometric_cycles": 242304.40619472717,
+        "worst_foreground_ratio": 1.000057123272021,
+        "by_foreground": {
+          "median": 232629,
+          "multiply": 232967,
+          "qsort": 296394,
+          "rsort": 232955,
+          "towers": 232534,
+          "vvadd": 232585
+        }
+      },
+      "Big-p1-shared@aware": {
+        "geometric_cycles": 435785.0000000001,
+        "worst_foreground_ratio": 1.0,
+        "by_foreground": {
+          "median": 435785,
+          "multiply": 435785,
+          "qsort": 435785,
+          "rsort": 435785,
+          "towers": 435785,
+          "vvadd": 435785
+        }
+      },
+      "BigQ8-BigQ8-p1-shared@balanced": {
+        "geometric_cycles": 219621.48692999073,
+        "worst_foreground_ratio": 1.000057123272021,
+        "by_foreground": {
+          "median": 219823,
+          "multiply": 219598,
+          "qsort": 220060,
+          "rsort": 219141,
+          "towers": 219544,
+          "vvadd": 219564
+        }
+      },
+      "Big-Big-p0-shared@balanced": {
+        "geometric_cycles": 219723.2405259367,
+        "worst_foreground_ratio": 1.0153020134228188,
+        "by_foreground": {
+          "median": 219868,
+          "multiply": 219565,
+          "qsort": 220111,
+          "rsort": 219633,
+          "towers": 219591,
+          "vvadd": 219572
+        }
+      },
+      "BigQ8-BigQ8-p0-shared@balanced": {
+        "geometric_cycles": 219763.0815917099,
+        "worst_foreground_ratio": 1.0153020134228188,
+        "by_foreground": {
+          "median": 219830,
+          "multiply": 219665,
+          "qsort": 220114,
+          "rsort": 219835,
+          "towers": 219515,
+          "vvadd": 219620
+        }
+      },
+      "BigQ8-BigQ8-p1-shared@aware": {
+        "geometric_cycles": 221014.40056379692,
+        "worst_foreground_ratio": 1.000057123272021,
+        "by_foreground": {
+          "median": 222204,
+          "multiply": 221196,
+          "qsort": 221560,
+          "rsort": 220559,
+          "towers": 219870,
+          "vvadd": 220705
+        }
+      },
+      "BigQ8-BigQ8-p1-shared@runtime-fifo": {
+        "geometric_cycles": 241987.59360508082,
+        "worst_foreground_ratio": 1.000057123272021,
+        "by_foreground": {
+          "median": 242720,
+          "multiply": 237853,
+          "qsort": 220684,
+          "rsort": 219929,
+          "towers": 267332,
+          "vvadd": 268065
+        }
+      },
+      "Big-LittleD256-LittleD256-LittleD256-p1-shared@balanced": {
+        "geometric_cycles": 227145.3693610515,
+        "worst_foreground_ratio": 1.0,
+        "by_foreground": {
+          "median": 215158,
+          "multiply": 215566,
+          "qsort": 296918,
+          "rsort": 215221,
+          "towers": 215014,
+          "vvadd": 215525
+        }
+      }
+    },
+    "software-multiply-heavy": {
+      "BigQ8-Little-Little-LittleD64-LittleD64-p1-shared@balanced": {
+        "geometric_cycles": 333225.78686583816,
+        "worst_foreground_ratio": 1.000057123272021,
+        "by_foreground": {
+          "median": 315020,
+          "multiply": 324465,
+          "qsort": 449834,
+          "rsort": 306566,
+          "towers": 312258,
+          "vvadd": 311054
+        }
+      },
+      "Big-p1-shared@aware": {
+        "geometric_cycles": 869984.0000000003,
+        "worst_foreground_ratio": 1.0,
+        "by_foreground": {
+          "median": 869984,
+          "multiply": 869984,
+          "qsort": 869984,
+          "rsort": 869984,
+          "towers": 869984,
+          "vvadd": 869984
+        }
+      },
+      "BigQ8-BigQ8-p1-shared@balanced": {
+        "geometric_cycles": 436090.6075610769,
+        "worst_foreground_ratio": 1.000057123272021,
+        "by_foreground": {
+          "median": 436120,
+          "multiply": 435868,
+          "qsort": 436487,
+          "rsort": 436114,
+          "towers": 436172,
+          "vvadd": 435783
+        }
+      },
+      "Big-Big-p0-shared@balanced": {
+        "geometric_cycles": 438191.2459570996,
+        "worst_foreground_ratio": 1.0483153210425937,
+        "by_foreground": {
+          "median": 436345,
+          "multiply": 436013,
+          "qsort": 437139,
+          "rsort": 446546,
+          "towers": 436141,
+          "vvadd": 437059
+        }
+      },
+      "BigQ8-BigQ8-p0-shared@balanced": {
+        "geometric_cycles": 438259.2268654681,
+        "worst_foreground_ratio": 1.0483153210425937,
+        "by_foreground": {
+          "median": 436278,
+          "multiply": 436461,
+          "qsort": 437235,
+          "rsort": 446535,
+          "towers": 436079,
+          "vvadd": 437061
+        }
+      },
+      "BigQ8-BigQ8-p1-shared@aware": {
+        "geometric_cycles": 436218.82280983357,
+        "worst_foreground_ratio": 1.000057123272021,
+        "by_foreground": {
+          "median": 435941,
+          "multiply": 436956,
+          "qsort": 436487,
+          "rsort": 436114,
+          "towers": 436033,
+          "vvadd": 435783
+        }
+      },
+      "BigQ8-BigQ8-p1-shared@runtime-fifo": {
+        "geometric_cycles": 448824.5506940995,
+        "worst_foreground_ratio": 1.000057123272021,
+        "by_foreground": {
+          "median": 442041,
+          "multiply": 439861,
+          "qsort": 471980,
+          "rsort": 467166,
+          "towers": 436766,
+          "vvadd": 436554
+        }
+      },
+      "Big-LittleD256-LittleD256-LittleD256-p1-shared@balanced": {
+        "geometric_cycles": 326251.28482254053,
+        "worst_foreground_ratio": 1.0,
+        "by_foreground": {
+          "median": 314521,
+          "multiply": 324489,
+          "qsort": 397183,
+          "rsort": 306612,
+          "towers": 311620,
+          "vvadd": 311357
+        }
+      }
+    },
+    "small-batch": {
+      "BigQ8-Little-Little-LittleD64-LittleD64-p1-shared@balanced": {
+        "geometric_cycles": 241572.4839687974,
+        "worst_foreground_ratio": 1.000057123272021,
+        "by_foreground": {
+          "median": 231767,
+          "multiply": 231762,
+          "qsort": 296394,
+          "rsort": 232096,
+          "towers": 231847,
+          "vvadd": 231981
+        }
+      },
+      "Big-p1-shared@aware": {
+        "geometric_cycles": 329917.0000000003,
+        "worst_foreground_ratio": 1.0,
+        "by_foreground": {
+          "median": 329917,
+          "multiply": 329917,
+          "qsort": 329917,
+          "rsort": 329917,
+          "towers": 329917,
+          "vvadd": 329917
+        }
+      },
+      "BigQ8-BigQ8-p1-shared@balanced": {
+        "geometric_cycles": 165966.0330035397,
+        "worst_foreground_ratio": 1.000057123272021,
+        "by_foreground": {
+          "median": 165933,
+          "multiply": 166044,
+          "qsort": 166059,
+          "rsort": 165547,
+          "towers": 165975,
+          "vvadd": 166239
+        }
+      },
+      "Big-Big-p0-shared@balanced": {
+        "geometric_cycles": 166211.63957066784,
+        "worst_foreground_ratio": 1.0483153210425937,
+        "by_foreground": {
+          "median": 166231,
+          "multiply": 166055,
+          "qsort": 166316,
+          "rsort": 166316,
+          "towers": 166225,
+          "vvadd": 166127
+        }
+      },
+      "BigQ8-BigQ8-p0-shared@balanced": {
+        "geometric_cycles": 166179.82581999878,
+        "worst_foreground_ratio": 1.0483153210425937,
+        "by_foreground": {
+          "median": 166231,
+          "multiply": 166075,
+          "qsort": 166206,
+          "rsort": 166206,
+          "towers": 166181,
+          "vvadd": 166180
+        }
+      },
+      "BigQ8-BigQ8-p1-shared@aware": {
+        "geometric_cycles": 166425.98182006204,
+        "worst_foreground_ratio": 1.000057123272021,
+        "by_foreground": {
+          "median": 168752,
+          "multiply": 166044,
+          "qsort": 166059,
+          "rsort": 165547,
+          "towers": 165935,
+          "vvadd": 166239
+        }
+      },
+      "BigQ8-BigQ8-p1-shared@runtime-fifo": {
+        "geometric_cycles": 180230.28667010137,
+        "worst_foreground_ratio": 1.000057123272021,
+        "by_foreground": {
+          "median": 182007,
+          "multiply": 181904,
+          "qsort": 187008,
+          "rsort": 176940,
+          "towers": 176888,
+          "vvadd": 176869
+        }
+      },
+      "Big-LittleD256-LittleD256-LittleD256-p1-shared@balanced": {
+        "geometric_cycles": 226401.2578170487,
+        "worst_foreground_ratio": 1.0,
+        "by_foreground": {
+          "median": 214460,
+          "multiply": 214165,
+          "qsort": 296425,
+          "rsort": 214751,
+          "towers": 214544,
+          "vvadd": 214690
+        }
+      }
+    }
+  },
+  "by_system": {
+    "BigQ8-Little-Little-LittleD64-LittleD64-p1-shared@balanced": {
+      "unique_manifests": 6,
+      "max_foreground_ratio": 1.000057123272021,
+      "geomean_cycles": 479515.77413733385
+    },
+    "Big-p1-shared@aware": {
+      "unique_manifests": 6,
+      "max_foreground_ratio": 1.0,
+      "geomean_cycles": 1319686.000000001
+    },
+    "BigQ8-BigQ8-p1-shared@balanced": {
+      "unique_manifests": 6,
+      "max_foreground_ratio": 1.000057123272021,
+      "geomean_cycles": 662091.2287843573
+    },
+    "Big-Big-p0-shared@balanced": {
+      "unique_manifests": 6,
+      "max_foreground_ratio": 1.0368423458426659,
+      "geomean_cycles": 663454.6317543853
+    },
+    "BigQ8-BigQ8-p0-shared@balanced": {
+      "unique_manifests": 6,
+      "max_foreground_ratio": 1.0153020134228188,
+      "geomean_cycles": 662216.669478007
+    },
+    "BigQ8-BigQ8-p1-shared@aware": {
+      "unique_manifests": 6,
+      "max_foreground_ratio": 1.000057123272021,
+      "geomean_cycles": 662732.9029122863
+    },
+    "BigQ8-BigQ8-p1-shared@runtime-fifo": {
+      "unique_manifests": 60,
+      "max_foreground_ratio": 1.000057123272021,
+      "geomean_cycles": 681690.0331915201
+    },
+    "Big-LittleD256-LittleD256-LittleD256-p1-shared@balanced": {
+      "unique_manifests": 6,
+      "max_foreground_ratio": 1.0,
+      "geomean_cycles": 498086.45339925244
+    }
+  }
+}

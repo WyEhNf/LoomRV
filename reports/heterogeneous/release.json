@@ -1,0 +1,8 @@
+{
+  "primary_success": true,
+  "freeze_sha256": "1852f67e1d480c754bf4500397eab606c883465e498f9a7ff0e0d91f77dc880b",
+  "report_sha256": "738b2f87ab5bc7691f770838edb3db6bcbc13895bd1a2726d4a74ee387056d38",
+  "source_archive_sha256": "c6a74ad053478f879baac45c9ff50279215feb746e69757ae3bc67143119c4e9",
+  "independent_replay_sha256": "65931c70630f5c598ec800bccdcf978a01db975cce2603f93c95b05c497de165",
+  "validation_sha256": "83eaa78c7c666debd616e672deeb1f460761391e4c8c88fc575ae83c93cf529a"
+}

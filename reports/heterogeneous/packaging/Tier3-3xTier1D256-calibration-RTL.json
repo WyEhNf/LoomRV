@@ -1,0 +1,19 @@
+{
+  "archive": "Tier3-3xTier1D256-calibration-RTL.zip",
+  "archive_sha256": "53ba935cc572da48d6fd27a66621b7d76590e7fc51adaf62048dd02f4e933b33",
+  "started_utc": "2026-12-11T17:46:52.085936+00:00",
+  "ended_utc": "2026-12-11T17:50:36.527750+00:00",
+  "model": "Big-LittleD256-LittleD256-LittleD256-p1-shared",
+  "complete_physical_netlist_sha256": "2ed35de1485c1cd370db56b401a0951213d57272fb7eea62551c7c1537e1e120",
+  "source_measurement": "batch-balanced-101-rsort.json",
+  "fresh_extracted_directory": "F:\\CPU2026CourseRuns\\heterogeneous-20261212\\portable-replay\\verify-y4nwmdj6",
+  "standalone_replay": {
+    "pass": true,
+    "cycles": 478985,
+    "jobs": 24,
+    "source_measurement_sha256": "64850e201effc76734f21341347a11654807fc8d455be73014c806d82d103c8f",
+    "comparison": "whole measurement, including per-job result, worker, completion, total cycles, bus counts and drain"
+  },
+  "compiler_log_sha256": "d817ccc56bebe23226e65f7d9604a44b37f485fb25e8a47fd2573ebae47426a2",
+  "fresh_simulator_sha256": "f191a00c2196e915211e8b330539d7d1e45c9993b5e6a565cb1388b19ee2310f"
+}

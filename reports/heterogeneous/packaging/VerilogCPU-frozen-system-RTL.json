@@ -1,0 +1,19 @@
+{
+  "archive": "VerilogCPU-frozen-system-RTL.zip",
+  "archive_sha256": "c6a74ad053478f879baac45c9ff50279215feb746e69757ae3bc67143119c4e9",
+  "started_utc": "2026-12-11T19:16:44.375420+00:00",
+  "ended_utc": "2026-12-11T19:19:41.181274+00:00",
+  "model": "BigQ8-Little-Little-LittleD64-LittleD64-p1-shared",
+  "complete_physical_netlist_sha256": "9eca3de07e9c66d663fc550df5b2b609b7104667ed100b48d29ed4ba9c5a7f8a",
+  "source_measurement": "batch-balanced-501-rsort.json",
+  "fresh_extracted_directory": "F:\\CPU2026CourseRuns\\heterogeneous-20261212\\portable-replay\\verify-ae63ln_4",
+  "standalone_replay": {
+    "pass": true,
+    "cycles": 470428,
+    "jobs": 24,
+    "source_measurement_sha256": "f0c124f4bc8de4d2f86dd1f862636e15b6a244d9fc2f57e53f1d243fde5d07b7",
+    "comparison": "whole measurement, including per-job result, worker, completion, total cycles, bus counts and drain"
+  },
+  "compiler_log_sha256": "2155f705132e91dd0a2bd931ce4f9963cca7d13535901ce1dd5ae91b4623f769",
+  "fresh_simulator_sha256": "56f39bbce9b3c9b662384766501ac2aee7c24d14e3d2f012fbc496adab8286b7"
+}

@@ -1,0 +1,10 @@
+{
+  "freeze_sha256": "1852f67e1d480c754bf4500397eab606c883465e498f9a7ff0e0d91f77dc880b",
+  "model": "BigQ8-Little-Little-LittleD64-LittleD64-p1-shared",
+  "cooperative_checks": 126,
+  "independent_port_workloads": [
+    "rsort",
+    "vvadd"
+  ],
+  "cold_worker_smoke": true
+}

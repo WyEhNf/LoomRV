@@ -1,0 +1,25 @@
+{
+  "all_checks_passed": true,
+  "primary_success": true,
+  "freeze_sha256": "1852f67e1d480c754bf4500397eab606c883465e498f9a7ff0e0d91f77dc880b",
+  "release_sha256": "a1e234265ef0191e622f843fc88e86845150d697cb69c31b07460638d050ca80",
+  "calibration_topologies_in_snapshot": 67,
+  "frozen_system_policy_pairs": 8,
+  "primary_rows_verified": 480,
+  "secondary_rows_verified": 192,
+  "direct_rtl_runs_across_both_suites": 294,
+  "primary_distinct_manifests_by_system": {
+    "BigQ8-Little-Little-LittleD64-LittleD64-p1-shared@balanced": 6,
+    "Big-p1-shared@aware": 6,
+    "BigQ8-BigQ8-p1-shared@balanced": 6,
+    "Big-Big-p0-shared@balanced": 6,
+    "BigQ8-BigQ8-p0-shared@balanced": 6,
+    "BigQ8-BigQ8-p1-shared@aware": 6,
+    "BigQ8-BigQ8-p1-shared@runtime-fifo": 60,
+    "Big-LittleD256-LittleD256-LittleD256-p1-shared@balanced": 6
+  },
+  "cooperative_cases": 126,
+  "flat_candidate_fits": true,
+  "flat_timing_passes": true,
+  "standalone_frozen_replay_cycles": 470428
+}
