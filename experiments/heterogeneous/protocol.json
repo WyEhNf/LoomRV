@@ -1,0 +1,16 @@
+{
+  "status": "prospectively specified before holdout evaluation",
+  "clock_mhz": 300,
+  "memory_latency_cycles": 10,
+  "area_budget": "measured complete 2x Tier3 system, same interface features and standard-cell flow; never the sum of two old single-core areas",
+  "batch": {"programs":["median","multiply","qsort","rsort","towers","vvadd"],"copies_each":4,"release":"all ready together; one designated foreground, the others background","foreground_selection":"each of the six program types in turn"},
+  "calibration_seeds":[101,103],
+  "held_out_seeds":[501,502,503,504,505,506,507,508,509,510],
+  "frontend_latency_bound":"each designated foreground duration <= 1.10x same binary running alone on baseline Tier3, including dispatch after release",
+  "main_score":"geometric mean of paired batch throughput ratios at common clock; +5% versus best feasible homogeneous competitor",
+  "sensitivity_frontend_latency_bounds":[1.0,1.10,1.20],
+  "conditions":"same binaries, startup, costs, one shared AXI4-Lite port and cache state protocol; separate diagnostics never count as main scores",
+  "topology_search":"1B+N*L with N=0..4 initially; continue beyond four when marginal throughput improves and area permits; whole-number homogeneous controls under measured budget",
+  "anti_leakage":"freeze hardware and mapping at calibration before using held-out batch times; equivalent static schedules are not independent trials",
+  "retire_rule":"All results correct and system quiescent. Timed makespan is the last checked result becoming globally visible, not an average of per-core IPC."
+}

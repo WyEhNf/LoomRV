@@ -1,0 +1,14 @@
+{
+  "Big": {"tier": 3, "overrides": {}},
+  "Little": {"tier": 1, "overrides": {}},
+  "BigF2": {"tier": 3, "overrides": {"FE_WIDTH": 2}},
+  "BigQ8": {"tier": 3, "overrides": {"FETCH_QUEUE_DEPTH": 8}},
+  "LittleD64": {"tier": 1, "overrides": {"DCACHE_LINES": 64}},
+  "LittleD256": {"tier": 1, "overrides": {"DCACHE_LINES": 256}},
+  "LittleF8": {"tier": 1, "overrides": {"ICACHE_LOOP_LINES": 8}},
+  "LittleQ4": {"tier": 1, "overrides": {"FETCH_QUEUE_DEPTH": 4}},
+  "BigF2Q8": {"tier": 3, "overrides": {"FE_WIDTH": 2, "FETCH_QUEUE_DEPTH": 8}},
+  "LittleD256F8": {"tier": 1, "overrides": {"DCACHE_LINES": 256, "ICACHE_LOOP_LINES": 8}},
+  "LittleD256Q4": {"tier": 1, "overrides": {"DCACHE_LINES": 256, "FETCH_QUEUE_DEPTH": 4}},
+  "LittleD64F8": {"tier": 1, "overrides": {"DCACHE_LINES": 64, "ICACHE_LOOP_LINES": 8}}
+}

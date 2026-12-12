@@ -1,0 +1,28 @@
+{
+  "stage": "search specification; calibration and pilot measurements exist; no held-out selection",
+  "primary_protocol": "protocol.json",
+  "reference_implementation": "complete shared top, private caches, shared read-only input aperture, uncached publication aperture, runtime-selectable static lists and block pool, one 32-bit external port; homogeneous and heterogeneous systems pay for identical named features",
+  "big_first_round": {"FE_WIDTH":[4,2],"FETCH_QUEUE_DEPTH":[16,8]},
+  "little_first_round": {"DCACHE_LINES":[128,64,256],"ICACHE_LOOP_LINES":[16,8],"FETCH_QUEUE_DEPTH":[2,4]},
+  "screening": "one factor at a time on isolated kernels, then combined and unmodified profiles around the count/area boundary; evaluate homogeneous controls with the same tuning opportunities. A local search confers no global optimality.",
+  "calibration_extensions_before_holdout": [
+    "Pair a two-wide big-core fetch path with the eight-entry queue; combine the small data-cache variants with the smaller instruction-line filter or the four-entry queue. Include a five-small-core compact point to test the area boundary.",
+    "For known fixed batches, measure an integer assignment using only isolated service times, alongside the greedy mapping and runtime FIFO. Report the offline planning latency and measured solver gap. Keep the same option available to homogeneous systems. Unknown arrivals and online decision time are not included in fixed-manifest RTL speedups.",
+    "Keep the four supplementary workload compositions below out of hardware and policy selection. They change job multiplicities even when deterministic sorting neutralizes seed permutations.",
+    "As a bounded cache-allocation experiment, compare four uniform 128-line small caches to [256,128,64,64] on the same small-core count and total of 512 lines. Also measure a [256,64,64,64] compact alternative. Isolated service costs for each distinct core are available to both the greedy and integer schedulers; charge actual mapped area including private cache tags.",
+    "After the default 1B4L exceeded the linked area budget, but before accessing any held-out timings, add a local search across the 15 unordered allocations of four unchanged-filter little caches using 64, 128, or 256 lines, separately for BigQ8 and BigF2Q8. Rank by the better of the two fixed static policies using only isolated execution times; record all modeled alternatives. For each big profile, test the highest-ranked new mixed allocation whose actual complete linked area fits. Limit this follow-up to two new full performance candidates. Modeling a point does not establish its observed throughput or eligibility."
+  ],
+  "selection": "filter pass/fail from correctness, measured full-top area and STA, and per-foreground bound before throughput ranking. Exact ties go to lower complete area and then lower maximum foreground latency. A homogeneous comparator is one fixed system across cases.",
+  "primary_physical_flow": "partition",
+  "frozen_homogeneous_controls": "Include the best calibration-qualified fixed homogeneous system at every foreground tolerance with a feasible comparator, the reference dual-default-big topology, near tied physically qualified homogeneous policies within 0.5% of the fastest at the primary tolerance, and the strongest feasible measured runtime FIFO homogeneous policy. The latter sees genuine arrival-order permutations even when sorted fixed schedules collapse most seeds. Never create a scenario-specific oracle from these controls.",
+  "strict_zero_secondary": "Before validation, optionally freeze the fastest calibration-qualified heterogeneous alternative at exactly zero foreground slowdown when it differs from the main 10%-tolerance design. Mark it as a secondary system and replay it unchanged. It cannot replace the main configuration, rescue a failed primary comparison, or enter the homogeneous denominator.",
+  "physical_flow_scope": "Decision recorded before any held-out replay, after initial calibration and measurement of the complete fixed-hierarchy reference area. The primary comparison uses the same separately mapped real tile types, mapped full shell and linked full-chip area and STA for every system. This choice makes the parameter sweep reproducible and permits exact fixed-partition tile-area lower bounds. Independently flattened course-flow results are an implementation sensitivity check. They cannot replace a failed primary result, qualify an untimed system, or be combined with a reference budget from the other flow.",
+  "secondary_mixes_in_program_order_median_multiply_qsort_rsort_towers_vvadd": {
+    "sort-heavy":[2,2,8,8,2,2],
+    "short-heavy":[6,2,1,1,7,7],
+    "software-multiply-heavy":[2,14,2,2,2,2],
+    "small-batch":[1,1,1,1,1,1]
+  },
+  "sensitivity_interpretation": "generalization checks are separate from primary ranking. Report unique execution manifests and paired results. Do not treat ten permutations of identical binaries after deterministic type sorting as independent evidence.",
+  "cooperative_diagnostics": "measure serial per-tile, static equal, rate-proportional using calibration input, and runtime block acquisition. Include static cyclic blocks at identical block boundaries to isolate the dynamic grant effect. Verify every output and require it to be visible before its writer's completion."
+}
