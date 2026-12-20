@@ -2,7 +2,7 @@
 
 The LoomRV Core is a **four-wide fetch, dual-issue, out-of-order RV32IM processor** written in Verilog. Across six benchmarks it achieves a geometric mean of **1.12 retired instructions per cycle** using a single 32-bit external memory port.
 
-The [default build](#quick-start) runs a single Core. A separate [heterogeneous cluster experiment](#heterogeneous-cluster) pairs one Core with four single-issue small cores to improve batch throughput while preserving foreground response time.
+The [default build](#quick-start) runs a single Core. 
 
 <p align="center">
   <img src="docs/images/loomrv-core.svg" width="760" alt="LoomRV Core with a fetch and rename path, integer and multiply/divide units, in-order retirement, and separate instruction and data caches">
@@ -82,27 +82,6 @@ In single-feature ablations, reducing result bandwidth caused the largest loss. 
 | Halve the fetch queue from 16 to 8 entries | Less than 0.01% |
 
 Halving the fetch queue barely changed IPC. The cluster therefore uses an eight-entry queue on the Core and keeps both integer issue lanes and both completion ports.
-
-## Heterogeneous cluster
-
-The five-core design fits within the mapped area of two standard Core instances and their interconnect. In addition to shortening the Core's fetch queue, we halved the private data cache capacity on two of the four small cores. A fifth small core would exceed the budget even with the smallest configurations we evaluated.
-
-<p align="center">
-  <img src="docs/images/loomrv-cluster.svg" width="860" alt="One LoomRV Core and four single-issue small cores with private data caches, a job sequencer, and one shared AXI4-Lite memory arbiter">
-</p>
-
-The Core starts the foreground job first. The arbiter gives that job priority on the shared memory port. An offline scheduler uses measured runtimes on each core type to assign independent jobs and minimize the predicted finish time of the last job.
-
-We compared the cluster with the fastest dual-core system that met the same area budget and foreground latency limit. Both systems ran at 300 MHz with the same offline scheduling method. Each benchmark took a turn as the foreground job. We timed each batch from launch to the last visible result, including hardware dispatch and memory stalls but excluding offline planning.
-
-| Workload | Throughput vs. dual-core baseline |
-| --- | ---: |
-| 24 jobs, four copies of each benchmark | **+38.1%** |
-| 6 jobs, one copy of each benchmark | **−31.3%** |
-
-In the 24-job batches, the foreground job took at most one extra cycle compared with an isolated Core, within the 10% slowdown limit. In the six-job batch with `rsort` in the foreground, `qsort` finished last on a small core. The dual-core system could run both long sorts on separate Core instances.
-
-The cluster results come from a separate RTL experiment. The cluster top and scheduling harness are outside this checkout. The commands above reproduce the single-core evaluation.
 
 ## Further reading
 
