@@ -1,4 +1,4 @@
-# LoomRV: An Out-of-Order RISC-V Core and Its Heterogeneous Cluster
+# LoomRV: An Out-of-Order RISC-V Core 
 
 The LoomRV Core is a **four-wide fetch, dual-issue, out-of-order RV32IM processor** written in Verilog. Across six benchmarks it achieves a geometric mean of **1.12 retired instructions per cycle** using a single 32-bit external memory port.
 
